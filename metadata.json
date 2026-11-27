@@ -1,0 +1,6 @@
+{
+  "name": "Шлейф симулятор 2.0",
+  "description": "Мобильная 2D-аркада в стиле GTA: бегай по 7 локациям, меть и шлифуй NPC носком, собирай шлейфмонетки, прокачивай броню, артефакты и пэтов, и победи секретного босса в комнате 320.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

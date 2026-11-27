@@ -5,11 +5,13 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
@@ -69,10 +71,10 @@ fun GameWebViewHost() {
   val layoutDirection = LocalLayoutDirection.current
   val safePadding = WindowInsets.safeDrawing.asPaddingValues()
 
-  val topInsetDp = safePadding.calculateTopPadding().value
-  val bottomInsetDp = safePadding.calculateBottomPadding().value
-  val leftInsetDp = safePadding.calculateLeftPadding(layoutDirection).value
-  val rightInsetDp = safePadding.calculateRightPadding(layoutDirection).value
+  val topInsetDp = safePadding.calculateTopPadding().value.toInt()
+  val bottomInsetDp = safePadding.calculateBottomPadding().value.toInt()
+  val leftInsetDp = safePadding.calculateLeftPadding(layoutDirection).value.toInt()
+  val rightInsetDp = safePadding.calculateRightPadding(layoutDirection).value.toInt()
 
   var webViewRef by remember { mutableStateOf<WebView?>(null) }
   var pageLoaded by remember { mutableStateOf(false) }
@@ -87,6 +89,7 @@ fun GameWebViewHost() {
         r.setProperty('--sab', '${bottomInsetDp}px');
         r.setProperty('--sal', '${leftInsetDp}px');
         r.setProperty('--sar', '${rightInsetDp}px');
+        window.dispatchEvent(new Event('resize'));
       })();
       """
         .trimIndent()
@@ -132,48 +135,72 @@ fun GameWebViewHost() {
     AndroidView(
       modifier = Modifier.fillMaxSize().testTag("game_webview"),
       factory = { context ->
-        WebView(context).apply {
-          setBackgroundColor(Color.parseColor("#141024"))
-          overScrollMode = View.OVER_SCROLL_NEVER
-          isHapticFeedbackEnabled = true
-          isVerticalScrollBarEnabled = false
-          isHorizontalScrollBarEnabled = false
-
-          settings.apply {
-            javaScriptEnabled = true
-            domStorageEnabled = true
-            @Suppress("DEPRECATION")
-            databaseEnabled = true
-            allowFileAccess = true
-            allowContentAccess = true
-            mediaPlaybackRequiresUserGesture = false
-            useWideViewPort = true
-            loadWithOverviewMode = true
-            setSupportZoom(false)
-            builtInZoomControls = false
-            displayZoomControls = false
-            cacheMode = WebSettings.LOAD_DEFAULT
+        val container =
+          FrameLayout(context).apply {
+            layoutParams =
+              ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT,
+              )
+            setBackgroundColor(Color.parseColor("#141024"))
           }
 
-          addJavascriptInterface(AndroidGameBridge { this }, "AndroidBridge")
+        val wv =
+          WebView(context).apply {
+            layoutParams =
+              FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+              )
+            setBackgroundColor(Color.parseColor("#141024"))
+            overScrollMode = View.OVER_SCROLL_NEVER
+            isHapticFeedbackEnabled = true
+            isVerticalScrollBarEnabled = false
+            isHorizontalScrollBarEnabled = false
 
-          webChromeClient = WebChromeClient()
-          webViewClient =
-            object : WebViewClient() {
-              override fun onPageFinished(view: WebView?, url: String?) {
-                super.onPageFinished(view, url)
-                pageLoaded = true
-                pushSafeInsets(view)
-              }
+            settings.apply {
+              javaScriptEnabled = true
+              domStorageEnabled = true
+              @Suppress("DEPRECATION")
+              databaseEnabled = true
+              allowFileAccess = true
+              allowContentAccess = true
+              mediaPlaybackRequiresUserGesture = false
+              useWideViewPort = true
+              loadWithOverviewMode = false
+              setSupportZoom(false)
+              builtInZoomControls = false
+              displayZoomControls = false
+              cacheMode = WebSettings.LOAD_DEFAULT
             }
 
-          webViewRef = this
-          loadUrl("file:///android_asset/www/index.html")
-        }
+            addJavascriptInterface(AndroidGameBridge { this }, "AndroidBridge")
+
+            webChromeClient = WebChromeClient()
+            webViewClient =
+              object : WebViewClient() {
+                override fun onPageFinished(view: WebView?, url: String?) {
+                  super.onPageFinished(view, url)
+                  pageLoaded = true
+                  pushSafeInsets(view)
+                }
+              }
+
+            webViewRef = this
+            loadUrl("file:///android_asset/www/index.html")
+          }
+
+        container.addView(wv)
+        container
       },
-      onRelease = { wv ->
-        wv.evaluateJavascript("window.__onAppPause && window.__onAppPause();", null)
-        wv.destroy()
+      onRelease = { container ->
+        val wv = webViewRef
+        if (wv != null) {
+          wv.evaluateJavascript("window.__onAppPause && window.__onAppPause();", null)
+          container.removeView(wv)
+          wv.destroy()
+          webViewRef = null
+        }
       },
     )
   }

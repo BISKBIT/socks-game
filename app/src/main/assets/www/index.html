@@ -38,6 +38,7 @@
 html, body {
   width: 100%;
   height: 100%;
+  min-height: 100%;
   overflow: hidden;
   background: var(--bg);
   color: var(--text);
@@ -47,9 +48,12 @@ html, body {
 
 #gameCanvas {
   position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   display: block;
   touch-action: none;
 }
@@ -219,7 +223,8 @@ html, body {
 #bossBarWrap {
   display: none;
   align-self: center;
-  width: min(440px, 92vw);
+  width: 92%;
+  max-width: 440px;
   background: rgba(20, 8, 22, 0.88);
   border: 2px solid #ef4444;
   border-radius: 14px;
@@ -259,7 +264,10 @@ html, body {
 /* Yarik screen border aura */
 #yarikBorder {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   z-index: 15;
   border: 5px solid transparent;
@@ -275,7 +283,10 @@ html, body {
 /* ===== MOBILE CONTROLS ===== */
 #controlsLayer {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   z-index: 25;
 }
@@ -292,7 +303,10 @@ html, body {
 
 .joy-base {
   position: absolute;
-  inset: 10px;
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(15,11,30,0.68) 100%);
   border: 3px solid rgba(255, 255, 255, 0.24);
@@ -384,7 +398,10 @@ html, body {
 
 .cd-overlay {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: rgba(0, 0, 0, 0.68);
   display: none;
   align-items: center;
@@ -398,7 +415,10 @@ html, body {
 
 #polishRing {
   position: absolute;
-  inset: -4px;
+  top: -4px;
+  right: -4px;
+  bottom: -4px;
+  left: -4px;
   width: calc(100% + 8px);
   height: calc(100% + 8px);
   transform: rotate(-90deg);
@@ -458,7 +478,8 @@ html, body {
   gap: 6px;
   pointer-events: none;
   z-index: 60;
-  width: min(92vw, 380px);
+  width: 92%;
+  max-width: 380px;
 }
 
 .toast {
@@ -485,9 +506,11 @@ html, body {
   left: 50%;
   transform: translate(-50%, -50%) scale(0.8);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   z-index: 70;
-  width: min(92vw, 430px);
+  width: 92%;
+  max-width: 430px;
   background: linear-gradient(135deg, #1e1038, #3b0764 55%, #b45309);
   border: 4px solid #fde047;
   border-radius: 22px;
@@ -499,13 +522,19 @@ html, body {
 
 #eventBanner.show {
   opacity: 1;
+  visibility: visible;
   transform: translate(-50%, -50%) scale(1);
 }
 
 /* ===== GTA DIALOG BOX ===== */
 #dialogOverlay {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background: rgba(6, 4, 15, 0.58);
   display: none;
   align-items: flex-end;
@@ -517,7 +546,8 @@ html, body {
 #dialogOverlay.open { display: flex; }
 
 .gta-dialog {
-  width: min(560px, 96vw);
+  width: 96%;
+  max-width: 560px;
   background: linear-gradient(180deg, #1a1333, #0e0a1f);
   border: 3.5px solid var(--gold);
   border-radius: 20px;
@@ -572,8 +602,13 @@ html, body {
 /* ===== MODALS (INTRO, SHOP, MAP) ===== */
 .modal-backdrop {
   position: fixed;
-  inset: 0;
-  background: rgba(8, 5, 20, 0.82);
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 5, 20, 0.84);
   backdrop-filter: blur(6px);
   display: none;
   align-items: center;
@@ -585,8 +620,9 @@ html, body {
 .modal-backdrop.open { display: flex; }
 
 .modal-card {
-  width: min(680px, 96vw);
-  max-height: 88vh;
+  width: 100%;
+  max-width: 680px;
+  max-height: 100%;
   background: linear-gradient(180deg, #1b1436, #100c22);
   border: 3px solid var(--gold);
   border-radius: 22px;
@@ -604,6 +640,7 @@ html, body {
   padding: 12px 16px;
   background: linear-gradient(90deg, rgba(255, 206, 68, 0.16), rgba(168, 85, 247, 0.18));
   border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
 }
 
 .modal-title {
@@ -632,7 +669,16 @@ html, body {
   padding: 14px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  flex: 1;
+  touch-action: pan-y;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.modal-footer {
+  padding: 10px 14px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(12, 8, 28, 0.9);
+  flex-shrink: 0;
 }
 
 /* Intro GTA Splash */
@@ -696,6 +742,7 @@ html, body {
   gap: 6px;
   padding: 10px 12px 6px;
   overflow-x: auto;
+  touch-action: pan-x;
   flex-shrink: 0;
   scrollbar-width: none;
 }
@@ -992,11 +1039,13 @@ html, body {
           </div>
         </div>
       </div>
-      <div class="intro-story">
+      <div class="intro-story" style="margin-bottom:0">
         <b>ПРЕДЫСТОРИЯ:</b><br>
         Сабир и Нурик рубились в карты <b>УНО</b> на 3-м этаже общаги. Нурик словил +4 и проиграл, а Сабир загадал безумное желание — <b>чтобы всё вокруг стало «шлифованным»!</b><br><br>
         Теперь Сабир восседает на финальной арене <b>МК</b> как <b>Главный Шлифованный Босс</b>, а Нурик помогает тебе советами. Хватай свой носок, бегай по 7 локациям, <b>меть</b> и <b>шлифуй</b> всё до <b>Легендарного блеска</b>, закупайся в «Шкафе Туза» и открой тайну <b>комнаты 320</b>!
       </div>
+    </div>
+    <div class="modal-footer">
       <button class="cta-big" id="startGameBtn">🔥 НАЧАТЬ ШЛИФОВКУ!</button>
     </div>
   </div>
@@ -1464,11 +1513,18 @@ html, body {
 
   function resizeCanvas() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth;
-    H = window.innerHeight;
+    W = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 360);
+    H = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 640);
     canvas.width = Math.floor(W * DPR);
     canvas.height = Math.floor(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function ensureCanvasSize() {
+    const cw = window.innerWidth || document.documentElement.clientWidth || 0;
+    const ch = window.innerHeight || document.documentElement.clientHeight || 0;
+    if (cw > 0 && ch > 0 && (cw !== W || ch !== H)) {
+      resizeCanvas();
+    }
   }
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
@@ -2213,7 +2269,8 @@ html, body {
 
     if (world.boss && dist(originX, originY, world.boss.x, world.boss.y) <= rad + world.boss.r) {
       hitAny = true;
-      const markDmg = 24 * getArmor().markMult * (getPet()?.id === 'ladya' ? 2.2 : 1);
+      const activePet = getPet();
+      const markDmg = 24 * getArmor().markMult * (activePet && activePet.id === 'ladya' ? 2.2 : 1);
       damageBoss(markDmg, false);
       addCombo();
     }
@@ -3506,6 +3563,7 @@ html, body {
   }
 
   function render() {
+    ensureCanvasSize();
     ctx.fillStyle = '#141024';
     ctx.fillRect(0, 0, W, H);
 

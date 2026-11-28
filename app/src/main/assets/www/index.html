@@ -1166,6 +1166,201 @@ html, body {
   text-shadow: 0 2px 12px rgba(250, 204, 21, 0.55);
 }
 
+/* Update 4.0 HUD buttons & new modals */
+.btn-hero { background: linear-gradient(180deg, #0ea5e9, #1d4ed8); color: #fff; }
+.btn-settings { background: linear-gradient(180deg, #475569, #1e293b); color: #fff; }
+.hero-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hero-card.equipped { border-color: #fde047; background: rgba(250, 204, 21, 0.12); }
+.hero-card.locked-hero { opacity: 0.72; border-style: dashed; }
+.settings-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.journal-card {
+  background: rgba(30, 27, 75, 0.72);
+  border: 2px solid rgba(168, 85, 247, 0.55);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+/* Mini-Game: Sock Wash Duel (Умывашка носком у Нурислама) */
+.wash-arena {
+  background: radial-gradient(circle at center, #3b0764 0%, #140826 100%);
+  border: 3px solid #f472b6;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wash-bar-wrap { display: flex; flex-direction: column; gap: 4px; }
+.wash-track {
+  width: 100%;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+.wash-fill-p { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #fde047); transition: width 0.12s linear; }
+.wash-fill-e { height: 100%; width: 0%; background: linear-gradient(90deg, #f97316, #ef4444); transition: width 0.12s linear; }
+.wash-gauge {
+  position: relative;
+  width: 100%;
+  height: 36px;
+  border-radius: 12px;
+  background: #0f172a;
+  border: 2px solid #94a3b8;
+  overflow: hidden;
+}
+.wash-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #22c55e, #15803d);
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+}
+.wash-cursor {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 8px;
+  margin-left: -4px;
+  background: #fde047;
+  border: 2px solid #000;
+  border-radius: 4px;
+}
+.wash-strike-btn {
+  padding: 14px;
+  border-radius: 14px;
+  border: 3px solid #fef08a;
+  background: linear-gradient(180deg, #22c55e, #15803d);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  min-height: 54px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
+}
+.wash-strike-btn:active { transform: translateY(2px); }
+
+/* Mini-Game: Taimasov Football Box */
+.fb-stage {
+  background: #0b1913;
+  border: 3px solid #22c55e;
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.fb-hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#footballCanvas {
+  width: 100%;
+  max-width: 440px;
+  height: 240px;
+  border-radius: 10px;
+  border: 2px solid #86efac;
+  background: #14532d;
+  touch-action: none;
+  display: block;
+}
+.fb-controls {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fb-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(2, 42px);
+  gap: 4px;
+}
+.fb-dir-btn {
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(30, 41, 59, 0.9);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: none;
+}
+.fb-kick-btn {
+  flex: 1;
+  min-height: 64px;
+  border-radius: 14px;
+  border: 3px solid #fde047;
+  background: linear-gradient(180deg, #f59e0b, #b45309);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* Mini-Game: Wheel of Fortune */
+.wheel-stage {
+  background: radial-gradient(circle at center, #3b1c5a 0%, #120822 100%);
+  border: 3px solid #facc15;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.wheel-wrap {
+  position: relative;
+  width: 248px;
+  height: 248px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wheel-pointer {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-top: 24px solid #fde047;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.85));
+  z-index: 4;
+}
+#wheelCanvas {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.35);
+}
+
 /* Portrait compact adjustments */
 @media (max-width: 520px) {
   .hud-pill { font-size: 11.5px; padding: 4px 8px; }
@@ -1216,12 +1411,12 @@ html, body {
       <div class="hud-pill" id="gearPill">🧦 <span id="gearText">Дырявый</span></div>
     </div>
     <div class="hud-group">
-      <div class="hud-pill yarik" id="yarikPill">⚡ Ярик: <span id="yarikTimer">10:00</span></div>
+      <div class="hud-pill yarik" id="yarikPill">⚡ Ярик: <span id="yarikTimer">4% шанс</span></div>
+      <button class="hud-btn btn-hero" id="openHeroBtn">🦸 Герои</button>
       <button class="hud-btn btn-fun" id="openFunBtn">🎲 Развлечения</button>
       <button class="hud-btn btn-map" id="openMapBtn">🗺️ Карта</button>
       <button class="hud-btn btn-shop" id="openShopBtn">🛒 Шкаф Туза</button>
-      <button class="hud-btn btn-credits" id="openCreditsBtn">🎬 Титры</button>
-      <button class="hud-btn btn-sound" id="soundBtn" aria-label="Звук">🔊</button>
+      <button class="hud-btn btn-settings" id="openSettingsBtn" aria-label="Настройки">⚙️ Настройки</button>
     </div>
   </div>
   <div class="hud-row">
@@ -1238,6 +1433,8 @@ html, body {
     </div>
     <div class="hud-group">
       <div class="hud-pill" id="boostPill" style="display:none;border-color:#fb923c;color:#fed7aa">🐟 Котлета: <span id="boostTimer">0с</span></div>
+      <div class="hud-pill" id="washBuffPill" style="display:none;border-color:#f472b6;color:#fbcfe8">🧦 Умывашка: <span id="washBuffTimer">0с</span></div>
+      <div class="hud-pill" id="speedBuffPill" style="display:none;border-color:#38bdf8;color:#bae6fd">⚡ Турбо: <span id="speedBuffTimer">0с</span></div>
     </div>
   </div>
   <div id="bossBarWrap">
@@ -1253,8 +1450,8 @@ html, body {
     <div class="portrait-frame" id="bannerPortrait1" style="width:66px;height:66px"></div>
     <div class="portrait-frame" id="bannerPortrait2" style="width:66px;height:66px"></div>
   </div>
-  <div id="bannerTitle" style="font-size:20px;font-weight:900;color:#fde047;text-shadow:0 2px 0 #000">⚡ ЯРИК-ИВЕНТ! x20 МОНЕТ!</div>
-  <div id="bannerSub" style="font-size:13px;color:#fff;margin-top:4px">Тимур запустил ивент! 45 секунд легендарного шлейфа!</div>
+  <div id="bannerTitle" style="font-size:20px;font-weight:900;color:#fde047;text-shadow:0 2px 0 #000">⚡ ЯРИК-ИВЕНТ! x10 МОНЕТ!</div>
+  <div id="bannerSub" style="font-size:13px;color:#fff;margin-top:4px">Редкий прок сработал! 45 секунд легендарного шлейфа x10!</div>
 </div>
 
 <!-- MOBILE TOUCH CONTROLS -->
@@ -1314,8 +1511,8 @@ html, body {
 <div class="modal-backdrop" id="introModal">
   <div class="modal-card">
     <div class="modal-header">
-      <div class="modal-title">🧦 ШЛЕЙФ СИМУЛЯТОР 3.0</div>
-      <span class="tag drop">ХАРДКОР • МИНИ-ИГРЫ</span>
+      <div class="modal-title">🧦 ШЛЕЙФ СИМУЛЯТОР 4.0</div>
+      <span class="tag drop">РЕБАЛАНС • ГЕРОИ • МИНИ-ИГРЫ</span>
     </div>
     <div class="modal-scroll">
       <div class="intro-hero">
@@ -1323,28 +1520,25 @@ html, body {
           <div class="portrait-frame" id="introSabir" style="width:68px;height:68px"></div>
           <div>
             <div style="font-weight:900;color:#fde047">САБИР</div>
-            <div style="font-size:11px;color:#cbd5e1">Главный Шлифованный Босс. Загадал желание после победы в УНО — и готов сыграть с тобой 1 на 1!</div>
+            <div style="font-size:11px;color:#cbd5e1">Лидер Комнаты 321 и Главный Шлифованный Босс на МК!</div>
           </div>
         </div>
         <div class="intro-char-card">
           <div class="portrait-frame" id="introNurik" style="width:68px;height:68px"></div>
           <div>
             <div style="font-weight:900;color:#38bdf8">НУРИК</div>
-            <div style="font-size:11px;color:#cbd5e1">Проиграл в УНО, но стал твоим верным NPC-наставником.</div>
+            <div style="font-size:11px;color:#cbd5e1">Твой стартовый герой №1! Открывай Ярика, Таймасова и Сабира!</div>
           </div>
         </div>
       </div>
       <div class="intro-story" style="margin-bottom:0">
-        <b>ПРЕДЫСТОРИЯ (ОБНОВЛЕНИЕ 3.0):</b><br>
-        Сабир и Нурик рубились в карты <b>УНО</b> на 3-м этаже общаги. Нурик словил +4 и проиграл, а Сабир загадал безумное желание — <b>чтобы всё вокруг стало «шлифованным»!</b><br><br>
-        В обновлении <b>3.0 Хардкор</b> экономика стала суровее, враги и боссы опаснее, а локации открываются строго по уровню шлейфа и монетам. Зарабатывай на комбо, артефактах или заглядывай в <b>«Развлечения»</b> (<b>УНО с Сабиром</b> и <b>Напёрстки у Туза</b>)!
+        <b>ОБНОВЛЕНИЕ 4.0:</b><br>
+        Сабир и Нурик рубились в <b>УНО</b> на 3-м этаже общаги, и теперь весь мир стал «шлифованным»!<br><br>
+        В 4.0: перебалансированы боссы (честный радиус удара и КД стана 7с), добавлено <b>переключение героев №1–№4</b>, обновлены комнаты общаги (<b>312 Нурислам</b>, <b>319 К. Арслан</b>, <b>320 Таймасов</b>, <b>321 Сабир</b>), открыт <b>Актовый зал</b> в Школе, редкий <b>Ярик-ивент x10</b>, а также <b>«Умывашка носком»</b>, <b>«Таймасов футбол»</b> и <b>«Колесо фортуны»</b>!
       </div>
     </div>
     <div class="modal-footer">
-      <div class="intro-footer-row">
-        <button class="cta-big" id="startGameBtn">🔥 НАЧАТЬ ШЛИФОВКУ!</button>
-        <button class="cta-secondary" id="introCreditsBtn">🎬 Титры</button>
-      </div>
+      <button class="cta-big" id="startGameBtn">🔥 НАЧАТЬ ШЛИФОВКУ!</button>
     </div>
   </div>
 </div>
@@ -1363,7 +1557,7 @@ html, body {
       <div class="portrait-frame" id="shopTuzPortrait" style="width:56px;height:56px"></div>
       <div>
         <div style="font-weight:900;color:#fde047;font-size:13px">ТУЗ • БАРЫГА ШЛЕЙФ-ТОВАРАМИ</div>
-        <div id="tuzQuote" style="font-size:12px;color:#e2e8f0">«Цены выросли, брат! Зато товар легендарный!»</div>
+        <div id="tuzQuote" style="font-size:12px;color:#e2e8f0">«Цены честные и жёсткие, брат! Топовая броня — только для богачей!»</div>
       </div>
     </div>
     <div class="shop-tabs" id="shopTabs">
@@ -1397,19 +1591,53 @@ html, body {
   </div>
 </div>
 
-<!-- ENTERTAINMENT MODAL: UNO & THIMBLES -->
+<!-- HERO SWITCHER MODAL -->
+<div class="modal-backdrop" id="heroModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">🦸 ВЫБОР ПЕРСОНАЖА (№1–№4)</div>
+      <button class="close-btn" id="closeHeroBtn">✕</button>
+    </div>
+    <div class="modal-scroll">
+      <div class="item-grid" id="heroGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS & JOURNAL MODAL -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">⚙️ НАСТРОЙКИ И ЖУРНАЛ</div>
+      <button class="close-btn" id="closeSettingsBtn">✕</button>
+    </div>
+    <div class="modal-scroll">
+      <div class="settings-box">
+        <button class="item-btn equip" id="settingsSoundBtn">🔊 ЗВУК: ВКЛЮЧЁН</button>
+        <button class="item-btn buy" id="settingsCreditsBtn">🎬 СМОТРЕТЬ ТИТРЫ СОЗДАТЕЛЕЙ</button>
+        <div class="journal-card" id="settingsJournal"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ENTERTAINMENT MODAL: UNO, THIMBLES, SOCK WASH, FOOTBALL, WHEEL -->
 <div class="modal-backdrop" id="funModal">
   <div class="modal-card">
     <div class="modal-header">
       <div class="modal-title">🎲 РАЗВЛЕЧЕНИЯ</div>
       <div style="display:flex;align-items:center;gap:8px">
         <div class="hud-pill gold" style="padding:4px 9px">🪙 <span id="funCoins">0</span></div>
+        <div class="hud-pill" style="padding:4px 8px;border-color:#a855f7;color:#e9d5ff">🎟️ <span id="funTickets">0</span></div>
         <button class="close-btn" id="closeFunBtn">✕</button>
       </div>
     </div>
     <div class="shop-tabs" id="funTabs">
-      <button class="tab-btn active" data-funtab="uno">🃏 УНО с Сабиром</button>
-      <button class="tab-btn" data-funtab="thimbles">🥤 Напёрстки у Туза</button>
+      <button class="tab-btn active" data-funtab="uno">🃏 УНО</button>
+      <button class="tab-btn" data-funtab="thimbles">🥤 Напёрстки</button>
+      <button class="tab-btn" data-funtab="wash">🧦 Умывашка</button>
+      <button class="tab-btn" data-funtab="football">⚽ Футбол</button>
+      <button class="tab-btn" data-funtab="wheel">🎡 Колесо</button>
     </div>
     <div class="modal-scroll">
       <!-- UNO PANEL -->
@@ -1497,6 +1725,87 @@ html, body {
           <div style="font-size:11px;color:#cbd5e1;text-align:center">Чем выше ставка, тем быстрее крутит руки Туз!</div>
         </div>
       </div>
+
+      <!-- SOCK WASH DUEL PANEL (УМЫВАШКА НОСКОМ У НУРИСЛАМА) -->
+      <div class="fun-panel" id="funWashPanel">
+        <div class="shop-dealer" style="margin:0;border-radius:12px">
+          <div class="portrait-frame" id="washNurislamPortrait" style="width:54px;height:54px"></div>
+          <div style="flex:1">
+            <div style="font-weight:900;color:#f472b6;font-size:13px">НУРИСЛАМ (КОМНАТА 312) • УМЫВАШКА НОСКОМ</div>
+            <div id="washQuote" style="font-size:12px;color:#e2e8f0;margin-top:2px">«Попадай в зелёную зону, чтобы умыть меня носком! За победу — монеты и бафф +35% силы!»</div>
+          </div>
+        </div>
+        <div class="wash-arena">
+          <div class="wash-bar-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#6ee7b7">
+              <span>🧦 Твоя умывашка</span><span id="washPlayerPct">0%</span>
+            </div>
+            <div class="wash-track"><div class="wash-fill-p" id="washPlayerFill"></div></div>
+          </div>
+          <div class="wash-bar-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#fca5a5">
+              <span>😤 Умывашка Нурислама</span><span id="washEnemyPct">0%</span>
+            </div>
+            <div class="wash-track"><div class="wash-fill-e" id="washEnemyFill"></div></div>
+          </div>
+          <div id="washStatus" style="font-size:13px;font-weight:900;color:#fde047;text-align:center">Нажми «СТАРТ ДУЭЛИ», затем жми кнопку, когда бегунок в зелёной зоне!</div>
+          <div class="wash-gauge">
+            <div class="wash-zone" id="washZone" style="left:38%;width:24%"></div>
+            <div class="wash-cursor" id="washCursor" style="left:50%"></div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="item-btn buy" id="washStartBtn" style="flex:1;min-height:50px">🥊 СТАРТ ДУЭЛИ</button>
+            <button class="wash-strike-btn" id="washStrikeBtn" style="flex:1.4;display:none">🧦 УМЫТЬ НОСКОМ!</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAIMASOV FOOTBALL PANEL -->
+      <div class="fun-panel" id="funFootballPanel">
+        <div class="shop-dealer" style="margin:0;border-radius:12px">
+          <div class="portrait-frame" id="fbTamasekPortrait" style="width:54px;height:54px"></div>
+          <div style="flex:1">
+            <div style="font-weight:900;color:#86efac;font-size:13px">⚽ ТАЙМАСОВ ФУТБОЛ • ДВОРОВАЯ КОРОБКА</div>
+            <div id="fbQuote" style="font-size:12px;color:#e2e8f0;margin-top:2px">«Веди мяч за Таймасова, обводи защитников и забей 3 гола за 45 сек!»</div>
+          </div>
+        </div>
+        <div class="fb-stage">
+          <div class="fb-hud">
+            <span class="tag boss-ok">⚽ Голы: <b id="fbGoals">0</b>/3</span>
+            <span class="tag drop">⏱️ Время: <b id="fbTime">45</b>с</span>
+            <button class="item-btn buy" id="fbStartBtn" style="width:auto;padding:6px 14px">▶ СТАРТ МАТЧА</button>
+          </div>
+          <canvas id="footballCanvas" width="440" height="240"></canvas>
+          <div class="fb-controls">
+            <div class="fb-dpad" id="fbDpad">
+              <div></div>
+              <button class="fb-dir-btn" data-fbdir="up">▲</button>
+              <div></div>
+              <button class="fb-dir-btn" data-fbdir="left">◀</button>
+              <button class="fb-dir-btn" data-fbdir="down">▼</button>
+              <button class="fb-dir-btn" data-fbdir="right">▶</button>
+            </div>
+            <button class="fb-kick-btn" id="fbKickBtn">🦵 УДАР ПО ВОРОТАМ!</button>
+          </div>
+          <div style="font-size:11px;color:#cbd5e1;text-align:center">Управление: стрелки ниже, свайп/тап по полю или WASD + Пробел.</div>
+        </div>
+      </div>
+
+      <!-- WHEEL OF FORTUNE PANEL -->
+      <div class="fun-panel" id="funWheelPanel">
+        <div class="wheel-stage">
+          <div style="font-weight:900;font-size:15px;color:#fde047;text-align:center">🎡 КОЛЕСО ФОРТУНЫ • ВЫСОКИЙ РИСК!</div>
+          <div id="wheelStatus" style="font-size:12px;color:#e2e8f0;text-align:center">Цена кручения: <b>100 000 🪙</b> (или бесплатно раз в 5 минут / по билету 🎟️). Внимание: может выпасть <b>-100 000 🪙</b>!</div>
+          <div class="wheel-wrap">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheelCanvas" width="240" height="240"></canvas>
+          </div>
+          <div style="display:flex;gap:8px;width:100%;flex-wrap:wrap">
+            <button class="item-btn buy" id="wheelSpinPaidBtn" style="flex:1;min-width:140px">🎡 КРУТИТЬ • 100 000 🪙</button>
+            <button class="item-btn equip" id="wheelSpinFreeBtn" style="flex:1;min-width:140px">🎁 БЕСПЛАТНО (ГОТОВО)</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1511,8 +1820,8 @@ html, body {
     <div class="credits-viewport">
       <div class="credits-roll" id="creditsRoll">
         <div id="creditsVictoryBadge" class="tag drop" style="display:none;font-size:13px;padding:6px 12px">🏆 ЛЕГЕНДАРНАЯ ПОБЕДА! МИР ОТШЛИФОВАН! 🏆</div>
-        <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 10px rgba(250,204,21,0.5)">🧦 ШЛЕЙФ СИМУЛЯТОР 3.0</div>
-        <div style="font-size:12px;color:#c4b5fd">ХАРДКОР • МИНИ-ИГРЫ • ЛЕГЕНДАРНЫЙ БЛЕСК</div>
+        <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 10px rgba(250,204,21,0.5)">🧦 ШЛЕЙФ СИМУЛЯТОР 4.0</div>
+        <div style="font-size:12px;color:#c4b5fd">РЕБАЛАНС • ГЕРОИ • МИНИ-ИГРЫ • ЛЕГЕНДАРНЫЙ БЛЕСК</div>
 
         <div class="credit-person">
           <div class="credit-role">Главный разработчик и автор проекта</div>
@@ -1530,12 +1839,12 @@ html, body {
         </div>
 
         <div style="margin-top:8px;font-size:13px;color:#e2e8f0;max-width:400px;line-height:1.5">
-          Спасибо за игру! Продолжай отшлифовывать общагу, обыгрывать Сабира в УНО и ставить новые рекорды! ✨
+          Спасибо за игру! Продолжай отшлифовывать общагу, открывать новых героев, гонять в Таймасов футбол и крутить Колесо фортуны! ✨
         </div>
       </div>
     </div>
     <div class="modal-footer">
-      <button class="cta-big" id="creditsDoneBtn">✨ ВЕРНУТЬСЯ В ИГРУ</button>
+      <button class="cta-big" id="creditsDoneBtn">✨ ПРОДОЛЖИТЬ ИГРУ</button>
     </div>
   </div>
 </div>
@@ -1576,6 +1885,8 @@ html, body {
       streetboss: ['#0d9488', '#042f2e'],
       hitboss: ['#e11d48', '#4c0519'],
       tamasek: ['#a855f7', '#090214'],
+      nurislam: ['#d946ef', '#4c1d95'],
+      k_arslan: ['#10b981', '#064e3b'],
       hero: ['#10b981', '#064e3b']
     };
     const [c1, c2] = bgMap[id] || ['#6366f1', '#1e1b4b'];
@@ -1632,7 +1943,26 @@ html, body {
         <polygon points="24,35 42,35 39,45 27,45" fill="#fef08a" stroke="#000" stroke-width="2"/>
         <polygon points="46,35 64,35 61,45 49,45" fill="#fef08a" stroke="#000" stroke-width="2"/>
         <path d="M33 52 Q44 62 55 52 Z" fill="#fff" stroke="#000" stroke-width="2"/>
-        <text x="72" y="24" font-size="14" font-weight="900" fill="#fff" stroke="#000" stroke-width="0.6">x20</text>
+        <text x="72" y="24" font-size="14" font-weight="900" fill="#fff" stroke="#000" stroke-width="0.6">x10</text>
+      `;
+    } else if (id === 'nurislam') {
+      shirt = '#c026d3'; hair = '#18181b';
+      extra = `
+        <rect x="23" y="25" width="42" height="7" rx="3" fill="#38bdf8" stroke="#000" stroke-width="2"/>
+        <circle cx="35" cy="40" r="3.5" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="36" cy="40" r="1.6" fill="#000"/>
+        <circle cx="53" cy="40" r="3.5" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="52" cy="40" r="1.6" fill="#000"/>
+        <path d="M35 51 Q44 59 53 51 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+        <text x="71" y="68" font-size="16" text-anchor="middle">🧦</text>
+      `;
+    } else if (id === 'k_arslan') {
+      shirt = '#059669'; hair = '#0f172a';
+      extra = `
+        <rect x="24" y="34" width="18" height="9" rx="3" fill="#064e3b" stroke="#fde047" stroke-width="2"/>
+        <rect x="46" y="34" width="18" height="9" rx="3" fill="#064e3b" stroke="#fde047" stroke-width="2"/>
+        <line x1="42" y1="38" x2="46" y2="38" stroke="#fde047" stroke-width="2"/>
+        <path d="M36 52 Q44 57 52 51" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M38 56 Q44 61 50 56" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="71" y="25" font-size="14" text-anchor="middle">⭐</text>
       `;
     } else if (id === 'fishmage') {
       shirt = '#1d4ed8'; skin = '#bae6fd';
@@ -1778,6 +2108,16 @@ html, body {
       levelUp() {
         [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => tone(f, 'triangle', 0.19, 0.12, f * 1.02, i * 0.06));
       },
+      wheelTick() {
+        tone(680, 'triangle', 0.035, 0.08, 420);
+      },
+      whistle() {
+        tone(1750, 'sine', 0.18, 0.09, 1980);
+        tone(1980, 'sine', 0.22, 0.09, 1680, 0.14);
+      },
+      goal() {
+        [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 'sawtooth', 0.20, 0.09, f * 1.03, i * 0.07));
+      },
       creditsMelody() {
         this.stopCreditsMelody();
         const notes = [
@@ -1815,7 +2155,7 @@ html, body {
   }
 
   // =========================================================================
-  // 3. GAME CATALOGS (HARDCORE 3.0: 5-10x PRICES & PROGRESSION LOCKS)
+  // 3. GAME CATALOGS (HARDCORE 4.0: STRICT ARMOR PRICES, HEROES & REBALANCE)
   // =========================================================================
   const BOSS_LABELS = {
     dorm3: 'Дежурный по этажу',
@@ -1827,38 +2167,70 @@ html, body {
     mk: 'Сабир (МК)'
   };
 
+  const HEROES = [
+    {
+      id: 'nurik', order: 1, name: 'Нурик', title: 'Стартовый шлифовщик',
+      portrait: 'nurik', bodyColor: '#0ea5e9', badge: '№1',
+      speedMult: 1.0, dmgMult: 1.0, coinMult: 1.0, luckBonus: 0,
+      reqText: 'Открыт с самого начала',
+      desc: 'Надёжный герой с балансом скорости и урона. После проигрыша в УНО идёт мстить носком!'
+    },
+    {
+      id: 'yarik', order: 2, name: 'Ярик (Ярослав)', title: 'Магнат удачи x10',
+      portrait: 'yarik', bodyColor: '#facc15', badge: '№2',
+      speedMult: 1.08, dmgMult: 1.15, coinMult: 1.25, luckBonus: 0.03,
+      reqText: 'Победи Дежурного (Общага) и Магистра Гульфару (Школа)',
+      desc: '+25% к монетам, +8% скорость и повышенный шанс (+3%) призвать Ярик-ивент x10!'
+    },
+    {
+      id: 'tamasek', order: 3, name: 'Таймасов (Тамасек)', title: 'Легенда 320-й и футбола',
+      portrait: 'tamasek', bodyColor: '#a855f7', badge: '№3',
+      speedMult: 1.25, dmgMult: 1.42, coinMult: 1.22, luckBonus: 0.01,
+      reqText: 'Открой №2 Ярика + победи Тамасека в Комнате 320',
+      desc: 'Молниеносный спринтер: +25% скорость бега, +42% урон по боссам и фирменный стиль 320-й!'
+    },
+    {
+      id: 'sabir', order: 4, name: 'Сабир', title: 'Самый главный Сабир',
+      portrait: 'sabir', bodyColor: '#f59e0b', badge: '№4', hasCrown: true,
+      speedMult: 1.35, dmgMult: 1.75, coinMult: 1.65, luckBonus: 0.04,
+      reqText: 'Открой №3 Таймасова + победи всех 7 боссов и Комнату 320',
+      desc: 'Финальный босс в твоих руках! +35% скорость, +75% урон, +65% монет, +4% шанс Ярика и золотая аура!'
+    }
+  ];
+
   const SOCKS = [
     { id: 'holey', name: 'Обычный дырявый носок', price: 0, reqLevel: 1, color: '#94a3b8', stripe: '#475569', speedMult: 1.0, coinMult: 1.0, radiusBonus: 0, stun: false, desc: 'Стартовый боевой носок с вентиляцией на пятке.' },
-    { id: 'cotton', name: 'Хлопковый спортивный', price: 1200, reqLevel: 2, color: '#f8fafc', stripe: '#2563eb', speedMult: 1.38, coinMult: 1.15, radiusBonus: 6, stun: false, desc: '+38% скорость шлифовки и лёгкий плюс к доходу.' },
-    { id: 'terry', name: 'Махровый тёплый', price: 4500, reqLevel: 4, reqBoss: 'dorm3', color: '#fbbf24', stripe: '#b45309', speedMult: 1.25, coinMult: 1.65, radiusBonus: 10, stun: false, desc: '+65% доход шлейфмонеток с каждого обтирания!' },
-    { id: 'wool', name: 'Шерстяной колючий', price: 12000, reqLevel: 6, reqBoss: 'banya', color: '#ea580c', stripe: '#7c2d12', speedMult: 1.45, coinMult: 1.9, radiusBonus: 14, stun: true, desc: 'Колется так сильно, что оглушает цель на 2.2с при шлифовке!' },
-    { id: 'neon', name: 'Неоновый турбо-шлифовальщик', price: 32000, reqLevel: 9, reqBoss: 'street', color: '#22d3ee', stripe: '#d946ef', speedMult: 2.1, coinMult: 2.6, radiusBonus: 34, stun: true, desc: 'Огромный радиус, оглушение и молниеносная полировка!' }
+    { id: 'cotton', name: 'Хлопковый спортивный', price: 1600, reqLevel: 2, color: '#f8fafc', stripe: '#2563eb', speedMult: 1.38, coinMult: 1.15, radiusBonus: 6, stun: false, desc: '+38% скорость шлифовки и лёгкий плюс к доходу.' },
+    { id: 'terry', name: 'Махровый тёплый', price: 6000, reqLevel: 4, reqBoss: 'dorm3', color: '#fbbf24', stripe: '#b45309', speedMult: 1.25, coinMult: 1.65, radiusBonus: 10, stun: false, desc: '+65% доход шлейфмонеток с каждого обтирания!' },
+    { id: 'wool', name: 'Шерстяной колючий', price: 18000, reqLevel: 6, reqBoss: 'banya', color: '#ea580c', stripe: '#7c2d12', speedMult: 1.45, coinMult: 1.9, radiusBonus: 14, stun: true, desc: 'Колется так сильно, что оглушает цель на 2.2с при шлифовке!' },
+    { id: 'neon', name: 'Неоновый турбо-шлифовальщик', price: 55000, reqLevel: 9, reqBoss: 'street', color: '#22d3ee', stripe: '#d946ef', speedMult: 2.1, coinMult: 2.6, radiusBonus: 34, stun: true, desc: 'Огромный радиус, оглушение и молниеносная полировка!' }
   ];
 
   const TRAILS = [
     { id: 'none', name: 'Базовый след', price: 0, reqLevel: 1, dropOnly: false, color: '#cbd5e1', glow: '#94a3b8', polishMult: 1.0, coinMult: 1.0, style: 'basic', desc: 'Обычный пыльный след от носка.' },
-    { id: 'curd', name: 'Творожочный шлейф', price: 5500, reqLevel: 3, reqBoss: 'dorm3', dropOnly: false, color: '#fffbeb', glow: '#fef3c7', polishMult: 1.75, coinMult: 1.35, style: 'curd', desc: 'Бело-кремовый след с частицами творога. Мощный бонус к шлифовке!' },
+    { id: 'curd', name: 'Творожочный шлейф', price: 8500, reqLevel: 3, reqBoss: 'dorm3', dropOnly: false, color: '#fffbeb', glow: '#fef3c7', polishMult: 1.75, coinMult: 1.35, style: 'curd', desc: 'Бело-кремовый след с частицами творога. Мощный бонус к шлифовке!' },
     { id: 'glow', name: 'Светящийся шлейф', price: 0, reqLevel: 6, dropOnly: true, dropHint: 'Редкий дроп на карте «Улица»', color: '#38bdf8', glow: '#22d3ee', polishMult: 1.9, coinMult: 2.1, style: 'glow', desc: 'Неоновое свечение и x2.1 к шлейфмонеткам!' },
-    { id: 'chinese', name: 'Китайский', price: 0, reqLevel: 5, reqBoss: 'school', dropOnly: true, dropHint: 'Открывается «Волшебной пропиткой» (15 000 🪙 в «Особом»)', color: '#ef4444', glow: '#facc15', polishMult: 2.35, coinMult: 2.5, style: 'chinese', desc: 'Красно-золотой след с иероглифами 光福龍 и огромным блеском!' },
+    { id: 'chinese', name: 'Китайский', price: 0, reqLevel: 5, reqBoss: 'school', dropOnly: true, dropHint: 'Открывается «Волшебной пропиткой» (25 000 🪙 в «Особом»)', color: '#ef4444', glow: '#facc15', polishMult: 2.35, coinMult: 2.5, style: 'chinese', desc: 'Красно-золотой след с иероглифами 光福龍 и огромным блеском!' },
     { id: 'mukhametovich', name: 'Шлейф Мухаметовича', price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается с Босса на карте «МК»', color: '#10b981', glow: '#fde047', polishMult: 3.1, coinMult: 3.2, style: 'mukhametovich', antiTamasek: true, desc: 'Королевский след с молниями. Критически важен для босса в 320 комнате!' },
     { id: 'secret', name: 'Секретный шлейф', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за победу над Тамасеком в комнате 320', color: '#f472b6', glow: '#a855f7', polishMult: 5.0, coinMult: 5.0, style: 'secret', antiTamasek: true, desc: 'Призматический легендарный шлейф! x5 ко всему блеску и монетам!' }
   ];
 
   const SKILLS = [
-    { id: 'power', name: 'Сила обтирания', icon: '💪', max: 10, baseCost: 800, desc: '+30% шлейфмонеток и урона по боссам за уровень.' },
-    { id: 'speed', name: 'Скорость бега', icon: '👟', max: 10, baseCost: 700, desc: '+10% к скорости передвижения героя за уровень.' },
-    { id: 'radius', name: 'Радиус шлифовки', icon: '🌀', max: 10, baseCost: 900, desc: '+12px радиуса — обтирай сразу толпу NPC!' },
-    { id: 'dash', name: 'Рывок (Dash)', icon: '⚡', max: 10, baseCost: 1000, desc: 'Дальше подкат ногой, больше урон и быстрее перезарядка.' },
-    { id: 'stealth', name: 'Скрытность', icon: '🕶️', max: 10, baseCost: 850, desc: 'Сужает угол и дальность обзора NPC и боссов.' }
+    { id: 'power', name: 'Сила обтирания', icon: '💪', max: 10, baseCost: 1100, desc: '+30% шлейфмонеток и урона по боссам за уровень.' },
+    { id: 'speed', name: 'Скорость бега', icon: '👟', max: 10, baseCost: 1000, desc: '+10% к скорости передвижения героя за уровень.' },
+    { id: 'radius', name: 'Радиус шлифовки', icon: '🌀', max: 10, baseCost: 1200, desc: '+12px радиуса — обтирай сразу толпу NPC!' },
+    { id: 'dash', name: 'Рывок (Dash)', icon: '⚡', max: 10, baseCost: 1400, desc: 'Дальше подкат ногой, больше урон и быстрее перезарядка.' },
+    { id: 'stealth', name: 'Скрытность', icon: '🕶️', max: 10, baseCost: 1150, desc: 'Сужает угол и дальность обзора NPC и боссов.' }
   ];
 
+  // Strictly ascending durability & shop prices: 0 -> 10 (1 500) -> 100 (9 500) -> 350 (drop) -> 600 (drop) -> 1000 (65 000) -> 2500 (drop)
   const ARMORS = [
     { id: 'none', name: 'Без брони', maxHp: 0, price: 0, reqLevel: 1, dropOnly: false, color: '#475569', markMult: 1.0, antiStun: false, desc: 'Обычная футболка. Боссы легко оглушают!' },
-    { id: 'curd_armor', name: 'Творожочная броня', maxHp: 10, price: 950, reqLevel: 2, dropOnly: false, color: '#fef3c7', markMult: 1.0, antiStun: false, desc: '10 прочности. Мягкая, но спасает от первого удара.' },
-    { id: 'gold_armor', name: 'Голдовая броня', maxHp: 100, price: 7500, reqLevel: 5, reqBoss: 'school', dropOnly: false, color: '#facc15', markMult: 1.15, antiStun: false, desc: '100 прочности и блестящий золотой статус.' },
-    { id: 'elpatron_armor', name: 'Броня Эль-Патрона', maxHp: 1000, price: 40000, reqLevel: 9, reqBoss: 'street', dropOnly: false, color: '#f59e0b', markMult: 1.35, antiStun: false, desc: '1000 прочности! Мощнейшая донатно-золотая защита.' },
+    { id: 'curd_armor', name: 'Творожочная броня', maxHp: 10, price: 1500, reqLevel: 2, dropOnly: false, color: '#fef3c7', markMult: 1.0, antiStun: false, desc: '10 прочности. Мягкая, но спасает от первого удара.' },
+    { id: 'gold_armor', name: 'Голдовая броня', maxHp: 100, price: 9500, reqLevel: 5, reqBoss: 'school', dropOnly: false, color: '#facc15', markMult: 1.15, antiStun: false, desc: '100 прочности и блестящий золотой статус.' },
     { id: 'strike_armor', name: 'Ударная броня', maxHp: 350, price: 0, reqLevel: 8, reqBoss: 'embankment', dropOnly: true, dropHint: 'Выпадает с Босса Ударов на «Набережных ударах»', color: '#f43f5e', markMult: 2.5, antiStun: false, desc: '350 прочности. Усиливает «Метить» в 2.5 раза!' },
     { id: 'mukhametovich_armor', name: 'Броня Мухаметовича', maxHp: 600, price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается на карте «МК»', color: '#10b981', markMult: 1.6, antiStun: true, desc: '600 прочности. Полная защита от оглушения в 320 комнате!' },
+    { id: 'elpatron_armor', name: 'Броня Эль-Патрона', maxHp: 1000, price: 65000, reqLevel: 9, reqBoss: 'street', dropOnly: false, color: '#f59e0b', markMult: 1.35, antiStun: false, desc: '1000 прочности! Самая дорогая и прочная броня в Шкафе Туза.' },
     { id: 'secret_armor', name: 'Секретная броня', maxHp: 2500, price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за победу над боссом в 320 комнате', color: '#a855f7', markMult: 3.0, antiStun: true, regen: 18, desc: '2500 прочности, иммунитет к стану, авто-реген и x3 мечение!' }
   ];
 
@@ -1869,8 +2241,8 @@ html, body {
   ];
 
   const PETS = [
-    { id: 'nurik_cat', name: 'Нурик-кот', icon: '🐱', price: 3200, reqLevel: 3, dropOnly: false, color: '#fb923c', desc: 'Собирает шлейфмонетки вокруг и авто-метит ближайших NPC!' },
-    { id: 'shamiburger', name: 'Шамибургер', icon: '🍔', price: 9500, reqLevel: 6, reqBoss: 'stairs', dropOnly: false, color: '#f59e0b', desc: '+22% скорости бега и постоянно восстанавливает прочность брони!' },
+    { id: 'nurik_cat', name: 'Нурик-кот', icon: '🐱', price: 4500, reqLevel: 3, dropOnly: false, color: '#fb923c', desc: 'Собирает шлейфмонетки вокруг и авто-метит ближайших NPC!' },
+    { id: 'shamiburger', name: 'Шамибургер', icon: '🍔', price: 16000, reqLevel: 6, reqBoss: 'stairs', dropOnly: false, color: '#f59e0b', desc: '+22% скорости бега и постоянно восстанавливает прочность брони!' },
     { id: 'ladya', name: 'Ладья-Челн', icon: '⛵', price: 0, reqLevel: 8, reqBoss: 'embankment', dropOnly: true, dropHint: 'Редкий дроп с Босса Ударов на «Набережных ударах»', color: '#38bdf8', desc: 'Стильный кораблик! Умножает награду за «Метить» в 3 раза!' },
     { id: 'ball', name: 'Мяч', icon: '⚽', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Секретный пэт за победу в комнате 320', color: '#f8fafc', desc: 'Отскакивает рядом, +35% скорость и двойная длительность комбо!' },
     { id: 'tecno', name: 'Tecno Spark Go 1', icon: '📱', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Секретный пэт за победу в комнате 320', color: '#22d3ee', desc: 'Легендарный смартфон! x2.5 ко всем монетам и авто-импульс блеска!' },
@@ -1880,43 +2252,43 @@ html, body {
   const MAPS = [
     {
       id: 'dorm3', name: 'Общежитие — 3 этаж', icon: '🏢', unlockBoss: null, reqLevel: 1, unlockCost: 0,
-      bossId: 'dezhurny', bossName: 'Дежурный по этажу', bossHp: 650, bossReward: 650,
-      coinBase: 5, desc: 'Коридор со шкафчиками, Комнаты 319 и 321, стол УНО, Нурик и дверь в секретную 320!',
-      drops: ['Доступ в Школу', 'Стол УНО', 'Тайная дверь 320']
+      bossId: 'dezhurny', bossName: 'Дежурный по этажу', bossHp: 950, bossReward: 800,
+      coinBase: 5, desc: 'Комнаты 312 (Нурислам), 319 (К. Арслан), тайная 320 и 321 (Сабир), стол УНО и Нурик!',
+      drops: ['Комната 312: Умывашка', 'Комната 319: Квесты Арслана', 'Тайная дверь 320']
     },
     {
-      id: 'school', name: 'Школа', icon: '🏫', unlockBoss: 'dorm3', reqLevel: 3, unlockCost: 2500,
-      bossId: 'gulfara', bossName: 'Магистр Гульфара', bossHp: 1500, bossReward: 1500,
-      coinBase: 10, desc: 'Школьный коридор, классы с партами и доской, спортзал и Рыбный маг.',
-      drops: ['Артефакт: Творожочный ошмёток']
+      id: 'school', name: 'Школа + Актовый зал', icon: '🏫', unlockBoss: 'dorm3', reqLevel: 3, unlockCost: 3500,
+      bossId: 'gulfara', bossName: 'Магистр Гульфара', bossHp: 2200, bossReward: 1900,
+      coinBase: 10, desc: 'Классы, спортзал, Рыбный маг и новый вход в Актовый зал со сценой и зрителями!',
+      drops: ['Актовый зал (новая зона)', 'Артефакт: Творожочный ошмёток']
     },
     {
-      id: 'banya', name: 'Банька', icon: '🧖', unlockBoss: 'school', reqLevel: 5, unlockCost: 7000,
-      bossId: 'bathboss', bossName: 'Босс Баньки', bossHp: 2800, bossReward: 2800,
+      id: 'banya', name: 'Банька', icon: '🧖', unlockBoss: 'school', reqLevel: 5, unlockCost: 9500,
+      bossId: 'bathboss', bossName: 'Босс Баньки', bossHp: 4200, bossReward: 3600,
       coinBase: 18, desc: 'Горячая парная, деревянные лавки, тазики, веники и клубы пара!',
       drops: ['Артефакт: Творожочный ошмёток']
     },
     {
-      id: 'stairs', name: 'Лестница', icon: '🪜', unlockBoss: 'banya', reqLevel: 7, unlockCost: 16000,
-      bossId: 'stairboss', bossName: 'Босс Лестницы', bossHp: 4600, bossReward: 4600,
+      id: 'stairs', name: 'Лестница', icon: '🪜', unlockBoss: 'banya', reqLevel: 7, unlockCost: 22000,
+      bossId: 'stairboss', bossName: 'Босс Лестницы', bossHp: 6800, bossReward: 5800,
       coinBase: 28, desc: 'Пролёты общежития с перилами и суровый Гладиатор на площадках.',
       drops: ['Артефакт: Голдовый слиток']
     },
     {
-      id: 'street', name: 'Улица', icon: '🌃', unlockBoss: 'stairs', reqLevel: 9, unlockCost: 35000,
-      bossId: 'streetboss', bossName: 'Босс Улицы', bossHp: 7200, bossReward: 7200,
-      coinBase: 42, desc: 'Вечерний двор, лавочки, фонари, Тимур и шанс выбить Светящийся шлейф!',
-      drops: ['Светящийся шлейф', 'Голдовый слиток']
+      id: 'street', name: 'Улица', icon: '🌃', unlockBoss: 'stairs', reqLevel: 9, unlockCost: 48000,
+      bossId: 'streetboss', bossName: 'Босс Улицы', bossHp: 10500, bossReward: 9200,
+      coinBase: 42, desc: 'Вечерний двор, футбольная коробка Таймасова, Тимур и Светящийся шлейф!',
+      drops: ['Футбол Таймасова', 'Светящийся шлейф', 'Голдовый слиток']
     },
     {
-      id: 'embankment', name: 'Набережные удары', icon: '🌊', unlockBoss: 'street', reqLevel: 11, unlockCost: 75000,
-      bossId: 'hitboss', bossName: 'Босс Ударов', bossHp: 11500, bossReward: 11500,
+      id: 'embankment', name: 'Набережные удары', icon: '🌊', unlockBoss: 'street', reqLevel: 11, unlockCost: 105000,
+      bossId: 'hitboss', bossName: 'Босс Ударов', bossHp: 17000, bossReward: 15000,
       coinBase: 62, desc: 'Набережная у реки. Босс Ударов — мастер мечения с редким лутом!',
       drops: ['Ударная броня', 'Пэт: Ладья-Челн', 'Осколки Эль-Патрона']
     },
     {
-      id: 'mk', name: 'МК (Финал)', icon: '🏟️', unlockBoss: 'embankment', reqLevel: 13, unlockCost: 150000,
-      bossId: 'sabir', bossName: 'Сабир — Шлифованный Босс', bossHp: 19000, bossReward: 22000,
+      id: 'mk', name: 'МК (Финал)', icon: '🏟️', unlockBoss: 'embankment', reqLevel: 13, unlockCost: 220000,
+      bossId: 'sabir', bossName: 'Сабир — Шлифованный Босс', bossHp: 28000, bossReward: 28000,
       coinBase: 95, desc: 'Финальная арена Сабира! Здесь добывается сет Мухаметовича для 320 комнаты.',
       drops: ['Броня Мухаметовича', 'Шлейф Мухаметовича', 'Осколки Эль-Патрона']
     }
@@ -1933,6 +2305,7 @@ html, body {
       coins: 0,
       shleifLevel: 1,
       shleifXp: 0,
+      hero: 'nurik',
       unlockedMaps: ['dorm3'],
       unoWinStreak: 0,
       unoTotalWins: 0,
@@ -1953,9 +2326,17 @@ html, body {
       currentMap: 'dorm3',
       defeatedBosses: [],
       tamasekWins: 0,
-      yarikCountdown: 600,
+      room320Cleared: false,
       yarikActiveLeft: 0,
       cutletLeft: 0,
+      washBuffLeft: 0,
+      speedBoostLeft: 0,
+      freeTickets: 0,
+      wheelFreeCd: 0,
+      arslanQuest: null,
+      arslanCompleted: 0,
+      washWins: 0,
+      footballWins: 0,
       soundOn: true
     };
   }
@@ -1981,10 +2362,23 @@ html, body {
       if (S.currentMap && MAPS.some(m => m.id === S.currentMap) && !S.unlockedMaps.includes(S.currentMap)) {
         S.unlockedMaps.push(S.currentMap);
       }
+      if (S.currentMap === 'school_hall' && !S.unlockedMaps.includes('school')) {
+        S.currentMap = 'dorm3';
+      }
       S.shleifLevel = Math.max(1, Number(S.shleifLevel) || 1);
       S.shleifXp = Math.max(0, Number(S.shleifXp) || 0);
       S.unoWinStreak = Math.max(0, Number(S.unoWinStreak) || 0);
       S.unoTotalWins = Math.max(0, Number(S.unoTotalWins) || 0);
+      S.tamasekWins = Math.max(0, Number(S.tamasekWins) || 0);
+      if (S.tamasekWins > 0) S.room320Cleared = true;
+      S.freeTickets = Math.max(0, Number(S.freeTickets) || 0);
+      S.wheelFreeCd = Math.max(0, Number(S.wheelFreeCd) || 0);
+      S.washBuffLeft = Math.max(0, Number(S.washBuffLeft) || 0);
+      S.speedBoostLeft = Math.max(0, Number(S.speedBoostLeft) || 0);
+      S.washWins = Math.max(0, Number(S.washWins) || 0);
+      S.footballWins = Math.max(0, Number(S.footballWins) || 0);
+      S.arslanCompleted = Math.max(0, Number(S.arslanCompleted) || 0);
+      if (!HEROES.some(h => h.id === S.hero)) S.hero = 'nurik';
       AudioEngine.setEnabled(S.soundOn !== false);
     } catch (_) {
       S = defaultState();
@@ -1997,7 +2391,19 @@ html, body {
     } catch (_) {}
   }
 
-  // Helpers for equipment & Hardcore 3.0 progression
+  // Helpers for equipment, Heroes & Hardcore 4.0 progression
+  function isHeroUnlocked(idx) {
+    if (idx === 0) return true;
+    if (idx === 1) return S.defeatedBosses.includes('dorm3') && S.defeatedBosses.includes('school');
+    if (idx === 2) return isHeroUnlocked(1) && (S.room320Cleared || S.tamasekWins > 0);
+    if (idx === 3) return isHeroUnlocked(2) && allMainBossesDone() && (S.room320Cleared || S.tamasekWins > 0);
+    return false;
+  }
+  function getHero() {
+    const idx = HEROES.findIndex(h => h.id === S.hero);
+    if (idx >= 0 && isHeroUnlocked(idx)) return HEROES[idx];
+    return HEROES[0];
+  }
   const getSock = () => SOCKS.find(x => x.id === S.sock) || SOCKS[0];
   const getTrail = () => TRAILS.find(x => x.id === S.trail) || TRAILS[0];
   const getArmor = () => ARMORS.find(x => x.id === S.armor) || ARMORS[0];
@@ -2081,6 +2487,9 @@ html, body {
     storyNpcs: [],
     door320: null,
     unoTable: null,
+    hallDoor: null,
+    hallExitDoor: null,
+    footballPitch: null,
     yarikEntity: null,
     coins: [],
     particles: [],
@@ -2106,6 +2515,7 @@ html, body {
     heliActive: 0,
     heliAngle: 0,
     stunLeft: 0,
+    stunImmunity: 0,
     invuln: 0,
     combo: 0,
     comboTimer: 0,
@@ -2123,6 +2533,9 @@ html, body {
     world.storyNpcs = [];
     world.door320 = null;
     world.unoTable = null;
+    world.hallDoor = null;
+    world.hallExitDoor = null;
+    world.footballPitch = null;
     world.boss = null;
     world.coins = [];
     world.particles = [];
@@ -2131,6 +2544,9 @@ html, body {
     world.rings = [];
     world.ambient = [];
     world.yarikEntity = null;
+    player.stunLeft = 0;
+    player.polishing = false;
+    player.polishHold = 0;
 
     const mapMeta = MAPS.find(m => m.id === mapId);
 
@@ -2151,7 +2567,7 @@ html, body {
       );
       player.x = 180; player.y = 320;
       player.petX = 140; player.petY = 320;
-      spawnBoss('tamasek', 'Тамасек (Таймасов)', 560, 310, 14500, 35000);
+      spawnBoss('tamasek', 'Тамасек (Таймасов)', 560, 310, 22000, 45000);
       if (world.boss) {
         world.boss.speech = 'НЕЕЕЕЕЕЕТ!';
         world.boss.speechTimer = 3.2;
@@ -2160,7 +2576,51 @@ html, body {
       return;
     }
 
-    world.w = 1560;
+    if (mapId === 'school_hall') {
+      world.w = 1480; world.h = 920;
+      const t = 28;
+      world.walls.push(
+        { x: 0, y: 0, w: world.w, h: t },
+        { x: 0, y: world.h - t, w: world.w, h: t },
+        { x: 0, y: 0, w: t, h: world.h },
+        { x: world.w - t, y: 0, w: t, h: world.h }
+      );
+      world.zones.push(
+        { x: 28, y: 28, w: 1424, h: 864, label: 'АКТОВЫЙ ЗАЛ • ШКОЛА', floor: '#2a1b2e' },
+        { x: 320, y: 40, w: 840, h: 215, label: 'СЦЕНА • ЗАНАВЕС', floor: '#5c3317' }
+      );
+      world.props.push(
+        { x: 320, y: 42, w: 84, h: 195, type: 'curtain', label: 'Левый занавес', shine: 0, cd: 0 },
+        { x: 1076, y: 42, w: 84, h: 195, type: 'curtain', label: 'Правый занавес', shine: 0, cd: 0 },
+        { x: 430, y: 66, w: 620, h: 48, type: 'stage', label: 'Главная сцена', shine: 0, cd: 0 },
+        { x: 716, y: 158, w: 48, h: 48, type: 'mic', label: 'Микрофон', shine: 0, cd: 0 },
+        // 4 rows of auditorium seats (left & right blocks)
+        { x: 250, y: 340, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 1', shine: 0, cd: 0 },
+        { x: 840, y: 340, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 1', shine: 0, cd: 0 },
+        { x: 250, y: 470, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 2', shine: 0, cd: 0 },
+        { x: 840, y: 470, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 2', shine: 0, cd: 0 },
+        { x: 250, y: 600, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 3', shine: 0, cd: 0 },
+        { x: 840, y: 600, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 3', shine: 0, cd: 0 },
+        { x: 250, y: 730, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 4', shine: 0, cd: 0 },
+        { x: 840, y: 730, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 4', shine: 0, cd: 0 }
+      );
+      world.hallExitDoor = { x: 86, y: 460, r: 64 };
+      addNpc('Ведущий концерта', 640, 175, 'walk', '#fde047', 1.8);
+      addNpc('Гитарист на сцене', 850, 175, 'phone', '#f472b6', 1.8);
+      addNpc('Зритель 1 ряда', 420, 415, 'phone', '#60a5fa', 1.6);
+      addNpc('Зритель 2 ряда', 1020, 415, 'sleep', '#34d399', 1.6);
+      addNpc('Звукач', 740, 660, 'walk', '#a78bfa', 1.7);
+      addNpc('Танцор', 740, 440, 'walk', '#fb923c', 1.7);
+      addNpc('Рыбный маг (зал)', 1290, 320, 'fishmage', '#22d3ee', 2.4);
+      addNpc('Гладиатор-актёр', 1290, 680, 'gladiator', '#ef4444', 2.5);
+      player.x = 180; player.y = 460;
+      player.petX = 140; player.petY = 472;
+      if (S.yarikActiveLeft > 0) spawnYarikEntity();
+      updateHud();
+      return;
+    }
+
+    world.w = (mapId === 'dorm3') ? 1760 : 1560;
     world.h = 980;
     const t = 28;
     // Outer boundary walls
@@ -2172,59 +2632,66 @@ html, body {
     );
 
     if (mapId === 'dorm3') {
-      // Top rooms: Room 319 (left), Room 320 (center sealed door), Room 321 (right)
+      // Top rooms: 312 (Nurislam), 319 (K. Arslan), 320 (Secret Tamasek), 321 (Sabir)
       world.zones.push(
-        { x: 28, y: 28, w: 460, h: 330, label: 'КОМНАТА 319', floor: '#3b2c26' },
-        { x: 510, y: 28, w: 500, h: 250, label: 'КОМНАТА 320 (СЕКРЕТ)', floor: '#1c102e', secret: true },
-        { x: 1032, y: 28, w: 500, h: 330, label: 'КОМНАТА 321', floor: '#2c353d' },
-        { x: 28, y: 380, w: 1504, h: 572, label: 'КОРИДОР • 3 ЭТАЖ', floor: '#28213d' }
+        { x: 28, y: 28, w: 382, h: 330, label: 'КОМНАТА 312 • НУРИСЛАМ', floor: '#31233f' },
+        { x: 432, y: 28, w: 388, h: 330, label: 'КОМНАТА 319 • К. АРСЛАН', floor: '#1e352d' },
+        { x: 842, y: 28, w: 338, h: 250, label: 'КОМНАТА 320 (СЕКРЕТ)', floor: '#1c102e', secret: true },
+        { x: 1202, y: 28, w: 530, h: 330, label: 'КОМНАТА 321 • САБИР', floor: '#3c2b1e' },
+        { x: 28, y: 380, w: 1704, h: 572, label: 'КОРИДОР • 3 ЭТАЖ', floor: '#28213d' }
       );
-      // Partition walls with doorways for 319 & 321, sealed wall for 320
+      // Partition walls with doorways for 312, 319, 321 and sealed wall for 320
       world.walls.push(
-        { x: 488, y: 28, w: 22, h: 340 },
-        { x: 1010, y: 28, w: 22, h: 340 },
-        // Room 319 bottom wall with door gap 230..330
-        { x: 28, y: 358, w: 200, h: 22 },
-        { x: 335, y: 358, w: 175, h: 22 },
+        { x: 410, y: 28, w: 22, h: 340 },
+        { x: 820, y: 28, w: 22, h: 340 },
+        { x: 1180, y: 28, w: 22, h: 340 },
+        // Room 312 bottom wall (door gap 165..275)
+        { x: 28, y: 358, w: 137, h: 22 },
+        { x: 275, y: 358, w: 157, h: 22 },
+        // Room 319 bottom wall (door gap 570..680)
+        { x: 432, y: 358, w: 138, h: 22 },
+        { x: 680, y: 358, w: 162, h: 22 },
         // Room 320 sealed wall
-        { x: 510, y: 278, w: 500, h: 26 },
-        // Room 321 bottom wall with door gap 1180..1290
-        { x: 1032, y: 358, w: 150, h: 22 },
-        { x: 1290, y: 358, w: 242, h: 22 }
+        { x: 842, y: 278, w: 338, h: 26 },
+        // Room 321 bottom wall (door gap 1400..1515)
+        { x: 1202, y: 358, w: 198, h: 22 },
+        { x: 1515, y: 358, w: 217, h: 22 }
       );
-      world.door320 = { x: 760, y: 318, r: 58 };
-      world.unoTable = { x: 640, y: 740, r: 66 };
+      world.door320 = { x: 1010, y: 318, r: 58 };
+      world.unoTable = { x: 760, y: 740, r: 66 };
 
-      // Furniture in 319, 321, and corridor
+      // Furniture in 312, 319, 321, and corridor
       world.props.push(
-        { x: 64, y: 64, w: 125, h: 64, type: 'bed', label: 'Кровать 319', shine: 0, cd: 0 },
-        { x: 210, y: 64, w: 52, h: 52, type: 'nightstand', label: 'Тумбочка', shine: 0, cd: 0 },
-        { x: 340, y: 74, w: 115, h: 60, type: 'table', label: 'Стол 319', shine: 0, cd: 0 },
-        { x: 1068, y: 64, w: 128, h: 64, type: 'bed', label: 'Кровать 321', shine: 0, cd: 0 },
-        { x: 1220, y: 64, w: 52, h: 52, type: 'nightstand', label: 'Тумбочка', shine: 0, cd: 0 },
-        { x: 1360, y: 80, w: 120, h: 60, type: 'table', label: 'Стол 321', shine: 0, cd: 0 },
+        { x: 56, y: 62, w: 115, h: 60, type: 'bed', label: 'Кровать 312', shine: 0, cd: 0 },
+        { x: 275, y: 64, w: 110, h: 56, type: 'table', label: 'Стол 312', shine: 0, cd: 0 },
+        { x: 458, y: 62, w: 118, h: 60, type: 'bed', label: 'Кровать 319', shine: 0, cd: 0 },
+        { x: 684, y: 64, w: 112, h: 58, type: 'table', label: 'Стол 319', shine: 0, cd: 0 },
+        { x: 1236, y: 64, w: 128, h: 64, type: 'bed', label: 'Кровать 321', shine: 0, cd: 0 },
+        { x: 1555, y: 72, w: 136, h: 64, type: 'table', label: 'Тронный стол 321', shine: 0, cd: 0 },
         // Corridor lockers & sofas
         { x: 80, y: 830, w: 150, h: 62, type: 'sofa', label: 'Диван общаги', shine: 0, cd: 0 },
         { x: 380, y: 845, w: 140, h: 55, type: 'locker', label: 'Шкафчики', shine: 0, cd: 0 },
-        { x: 700, y: 830, w: 165, h: 62, type: 'sofa', label: 'Диван УНО', shine: 0, cd: 0 },
-        { x: 1050, y: 845, w: 145, h: 55, type: 'locker', label: 'Шкафчики', shine: 0, cd: 0 },
-        { x: 1320, y: 830, w: 150, h: 62, type: 'sofa', label: 'Диван 321', shine: 0, cd: 0 }
+        { x: 820, y: 830, w: 165, h: 62, type: 'sofa', label: 'Диван УНО', shine: 0, cd: 0 },
+        { x: 1160, y: 845, w: 145, h: 55, type: 'locker', label: 'Шкафчики', shine: 0, cd: 0 },
+        { x: 1460, y: 830, w: 150, h: 62, type: 'sofa', label: 'Диван 321', shine: 0, cd: 0 }
       );
 
-      // Friendly story NPCs: Nurik & Tuz stand
+      // Friendly story NPCs: Nurislam (312), K. Arslan (319), Sabir (321), Nurik & Tuz (corridor)
       world.storyNpcs.push(
+        { id: 'nurislam', name: 'Нурислам (312)', x: 215, y: 200, color: '#d946ef', role: 'Умывашка 🧦' },
+        { id: 'k_arslan', name: 'К. Арслан (319)', x: 625, y: 200, color: '#10b981', role: 'Квесты и советы' },
+        { id: 'sabir_room', name: 'Сабир (321)', x: 1455, y: 195, color: '#f59e0b', role: 'Хозяин 321 • УНО' },
         { id: 'nurik', name: 'Нурик', x: 240, y: 540, color: '#0ea5e9', role: 'Подсказки' },
         { id: 'tuz', name: 'Туз (Шкаф)', x: 130, y: 720, color: '#8b5cf6', role: 'Магазин' }
       );
 
       // Roommates: sleeping, on phone, patrolling
-      addNpc('Сосед (спит)', 125, 165, 'sleep', '#60a5fa', 1);
-      addNpc('Сосед в телефоне', 395, 175, 'phone', '#f472b6', 1);
-      addNpc('Студент 321', 1130, 165, 'sleep', '#34d399', 1);
-      addNpc('Геймер 321', 1410, 185, 'phone', '#fbbf24', 1);
+      addNpc('Сосед 312 (спит)', 105, 195, 'sleep', '#c084fc', 1);
+      addNpc('Сосед 319 в телефоне', 750, 210, 'phone', '#34d399', 1);
+      addNpc('Свита Сабира 321', 1295, 210, 'phone', '#fbbf24', 1.1);
       addNpc('Первокурсник', 520, 560, 'walk', '#a78bfa', 1);
-      addNpc('Сосед с чайником', 860, 620, 'walk', '#38bdf8', 1);
-      addNpc('Дежурный-стажёр', 1160, 580, 'walk', '#fb7185', 1);
+      addNpc('Сосед с чайником', 960, 620, 'walk', '#38bdf8', 1);
+      addNpc('Дежурный-стажёр', 1290, 590, 'walk', '#fb7185', 1);
 
       player.x = 260; player.y = 640;
     } else if (mapId === 'school') {
@@ -2253,6 +2720,7 @@ html, body {
         { x: 980, y: 855, w: 180, h: 54, type: 'locker', label: 'Раздевалка', shine: 0, cd: 0 }
       );
       world.storyNpcs.push({ id: 'nurik', name: 'Нурик', x: 180, y: 540, color: '#0ea5e9', role: 'Подсказки' });
+      world.hallDoor = { x: 1468, y: 660, r: 64 };
       addNpc('Отличник', 310, 230, 'phone', '#60a5fa', 1.4);
       addNpc('Школьник', 520, 620, 'walk', '#34d399', 1.4);
       addNpc('Физрук', 950, 260, 'walk', '#fb923c', 1.5);
@@ -2322,7 +2790,8 @@ html, body {
         { x: 1020, y: 710, w: 40, h: 40, type: 'lamp', label: 'Фонарь', shine: 0, cd: 0 },
         { x: 700, y: 800, w: 150, h: 52, type: 'bench', label: 'Дворовая лавка', shine: 0, cd: 0 }
       );
-      world.storyNpcs.push({ id: 'timur', name: 'Тимур (Ивенты)', x: 260, y: 380, color: '#ec4899', role: 'Ярик-ивент' });
+      world.storyNpcs.push({ id: 'timur', name: 'Тимур (Ивенты)', x: 260, y: 380, color: '#ec4899', role: 'Ярик-ивент x10' });
+      world.footballPitch = { x: 1330, y: 805, r: 74 };
       addNpc('Прохожий', 540, 440, 'walk', '#38bdf8', 2.2);
       addNpc('Скейтер', 880, 520, 'walk', '#fde047', 2.2);
       addNpc('Гладиатор', 680, 350, 'gladiator', '#ef4444', 3.0);
@@ -2370,7 +2839,8 @@ html, body {
     player.petY = player.y + 12;
 
     if (mapMeta && !S.defeatedBosses.includes(mapId)) {
-      spawnBoss(mapMeta.bossId, mapMeta.bossName, 1260, 520, mapMeta.bossHp, mapMeta.bossReward);
+      const bx = (mapId === 'dorm3') ? 1480 : 1260;
+      spawnBoss(mapMeta.bossId, mapMeta.bossName, bx, 560, mapMeta.bossHp, mapMeta.bossReward);
     }
 
     if (S.yarikActiveLeft > 0) spawnYarikEntity();
@@ -2378,11 +2848,15 @@ html, body {
   }
 
   function addNpc(name, x, y, behavior, color, mult = 1) {
+    const isFighter = behavior === 'gladiator' || behavior === 'fishmage';
+    const maxHp = isFighter ? Math.round((behavior === 'gladiator' ? 300 : 230) * Math.max(1, mult * 0.65)) : 0;
     world.npcs.push({
       name, x, y, startX: x, startY: y,
       vx: 0, vy: 0, facing: Math.random() * 6.28,
       behavior, color, mult,
       r: behavior === 'gladiator' ? 22 : 19,
+      hp: maxHp, maxHp,
+      respawnTimer: 0,
       shine: 0,
       polishedCd: 0,
       stun: 0,
@@ -2390,7 +2864,7 @@ html, body {
       emoji: behavior === 'sleep' ? '💤' : (behavior === 'phone' ? '📱' : ''),
       emojiTimer: 0,
       aiTimer: Math.random() * 2,
-      attackCd: 1.5
+      attackCd: 1.6
     });
   }
 
@@ -2402,6 +2876,7 @@ html, body {
       hp, maxHp: hp,
       reward,
       stun: 0,
+      stunCd: 0,
       attackCd: 2.0,
       telegraph: 0,
       speech: '',
@@ -2468,6 +2943,7 @@ html, body {
     const pet = getPet();
 
     let m = 1 + S.skills.power * 0.30;
+    m *= getHero().coinMult;
     m *= sock.coinMult;
     m *= trail.coinMult;
     if (isPolish) {
@@ -2475,6 +2951,7 @@ html, body {
       if (hasArtifact('curd_chunk')) {
         m *= (trail.id === 'curd' ? 2.15 : 1.45);
       }
+      if (S.washBuffLeft > 0) m *= 1.35;
     }
     if (isMark) {
       m *= armor.markMult;
@@ -2484,7 +2961,7 @@ html, body {
     if (pet && pet.id === 'tecno') m *= 2.5;
     if (pet && pet.id === 'tamasyonok' && isPolish) m *= 2.5;
     if (S.cutletLeft > 0) m *= 2.5;
-    if (S.yarikActiveLeft > 0) m *= 20.0;
+    if (S.yarikActiveLeft > 0) m *= 10.0;
     m *= getComboMultiplier();
     return m;
   }
@@ -2544,6 +3021,7 @@ html, body {
   }
 
   function fmtNum(n) {
+    if (n < 0) return '-' + fmtNum(-n);
     if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
     if (n >= 1e4) return (n / 1e3).toFixed(1) + 'K';
     return Math.floor(n).toLocaleString('ru-RU');
@@ -2572,11 +3050,33 @@ html, body {
     }
   }
 
+  function damageFighterNpc(n, rawDmg, isPolish) {
+    if (!n || n.maxHp <= 0 || n.respawnTimer > 0) return;
+    let dmg = rawDmg * (1 + S.skills.power * 0.28) * getHero().dmgMult * 0.78;
+    if (S.washBuffLeft > 0 && isPolish) dmg *= 1.35;
+    if (S.cutletLeft > 0) dmg *= 1.6;
+    n.hp = Math.max(0, n.hp - dmg);
+    addFloatText(n.x, n.y - 42, `⚔️ -${Math.round(dmg)}`, '#fb7185', 13);
+    if (n.hp <= 0) {
+      n.respawnTimer = 14;
+      const mapMeta = MAPS.find(m => m.id === (world.mapId === 'school_hall' ? 'school' : world.mapId));
+      const baseC = mapMeta ? mapMeta.coinBase : 20;
+      const bonus = Math.round(baseC * n.mult * 5.5 * getGlobalCoinMult(isPolish, !isPolish));
+      spawnCoins(n.x, n.y, bonus, 7);
+      grantXp(28);
+      addBurst(n.x, n.y, '#fde047', 18, 190);
+      addFloatText(n.x, n.y - 52, `💥 ПОБЕЖДЁН! +${fmtNum(bonus)}`, '#fde047', 15);
+      advanceArslanQuest('fighter', 1);
+      tryTriggerYarikEvent(0.03);
+    }
+  }
+
   function damageBoss(dmg, isPolish, isDash = false) {
     const b = world.boss;
     if (!b || b.hp <= 0) return;
 
-    let finalDmg = dmg * (1 + S.skills.power * 0.30);
+    let finalDmg = dmg * (1 + S.skills.power * 0.30) * getHero().dmgMult * 0.85;
+    if (S.washBuffLeft > 0 && isPolish) finalDmg *= 1.35;
     if (hasArtifact('elpatron_shards')) finalDmg *= 1.7;
     if (isDash && hasArtifact('elpatron_shards')) finalDmg *= 1.5;
     if (S.cutletLeft > 0) finalDmg *= 2.0;
@@ -2598,7 +3098,7 @@ html, body {
     // Dorm 3 boss: bonus from behind!
     if (b.id === 'dezhurny') {
       const angToPlayer = Math.atan2(player.y - b.y, player.x - b.x);
-      const inFront = angleDiff(b.facing, angToPlayer) < 1.1;
+      const inFront = angleDiff(b.facing, angToPlayer) < 1.05;
       if (!inFront) {
         finalDmg *= 2.2;
         addFloatText(b.x, b.y - 44, 'СО СПИНЫ! x2.2', '#34d399', 14);
@@ -2632,14 +3132,16 @@ html, body {
     addBurst(b.x, b.y, '#fde047', 38, 260);
     world.rings.push({ x: b.x, y: b.y, r: 10, maxR: 180, color: '#fde047', life: 0.65, maxLife: 0.65 });
 
-    const mult = S.yarikActiveLeft > 0 ? 20 : 1;
+    const mult = S.yarikActiveLeft > 0 ? 10 : 1;
     const reward = Math.round(b.reward * mult);
     spawnCoins(b.x, b.y, reward, 14);
-    const bossXp = b.id === 'tamasek' ? 800 : (b.id === 'sabir' ? 650 : Math.round(140 + b.maxHp * 0.04));
+    const bossXp = b.id === 'tamasek' ? 850 : (b.id === 'sabir' ? 700 : Math.round(150 + b.maxHp * 0.035));
     grantXp(bossXp);
+    tryTriggerYarikEvent(0.06);
 
     if (b.id === 'tamasek') {
       S.tamasekWins += 1;
+      S.room320Cleared = true;
       const rewards = [];
       if (!S.ownedTrails.includes('secret')) { S.ownedTrails.push('secret'); S.trail = 'secret'; rewards.push('Секретный шлейф'); }
       if (!S.ownedArmors.includes('secret_armor')) { S.ownedArmors.push('secret_armor'); S.armor = 'secret_armor'; S.armorHp = 2500; rewards.push('Секретная броня'); }
@@ -2653,15 +3155,20 @@ html, body {
         rewards.push('Пэт: ' + pObj.name);
       }
       world.boss = null;
+      player.stunLeft = 0;
+      player.stunImmunity = 0;
+      player.polishing = false;
+      joy.dx = 0; joy.dy = 0;
       saveGame();
       updateHud();
       openDialog('tamasek', 'ТАМАСЕК (ТАЙМАСОВ)',
-        `«СДАЮСЬ!! Ты отшлифовал даже тайную комнату 320! Забирай награду: ${rewards.length ? rewards.join(', ') : 'гора шлейфмонеток'} (+${fmtNum(reward)} 🪙, +${bossXp} XP)!»`,
+        `«СДАЮСЬ!! Ты прошёл комнату 320! Забирай награду: ${rewards.length ? rewards.join(', ') : 'гора шлейфмонеток'} (+${fmtNum(reward)} 🪙, +${bossXp} XP)! Также в меню «🦸 Герои» открылся Таймасов (№3), а после титров тебя ждёт продолжение на 3-м этаже!»`,
         () => {
           S.currentMap = 'dorm3';
           buildWorld('dorm3');
-          showToast('🏆 Победа в комнате 320! Легендарная награда твоя!');
-          openCredits(true, '🏆 ПОБЕДА НАД ТАМАСЕКОМ (КОМНАТА 320)!');
+          saveGame();
+          showToast('🏆 Комната 320 пройдена! Загляни в «🦸 Герои» и «⚙️ Настройки»!');
+          openCredits(true, '🏆 ПОБЕДА НАД ТАМАСЕКОМ (КОМНАТА 320 ПРОЙДЕНА)!');
         }
       );
       return;
@@ -2731,6 +3238,9 @@ html, body {
     updateHud();
 
     let extraTxt = dropNotes.length ? '\nПолучен лут: ' + dropNotes.join(', ') + '!' : '';
+    if (world.mapId === 'school' && isHeroUnlocked(1)) {
+      extraTxt += '\n🦸 В меню «Герои» открыт Ярик (№2)!';
+    }
     if (allMainBossesDone()) {
       extraTxt += '\n🚪 СЕКРЕТНАЯ КОМНАТА 320 на 3-м этаже Общежития ОТКРЫТА! Надень сет Мухаметовича и заходи!';
     }
@@ -2747,7 +3257,6 @@ html, body {
     AudioEngine.hit();
     haptic(true);
 
-    // Hardcore 3.0: Wardens, fighters & bosses ALWAYS break combo on detection/hit!
     if (player.combo > 0) {
       player.combo = 0;
       player.comboTimer = 0;
@@ -2764,15 +3273,19 @@ html, body {
       if (S.armorHp === 0) showToast('🛡️ Броня сломана! Почини в «Шкафе Туза»!');
     } else {
       causesStun = true;
-      stunDur = Math.max(stunDur, 1.5);
+      stunDur = Math.max(stunDur, 1.4);
       addFloatText(player.x, player.y - 34, 'ОЙ! БЕЗ БРОНИ!', '#f43f5e', 15);
     }
 
+    // Strict 7-second stun cooldown (Update 4.0 fix — no chain-stunning!)
     if (causesStun) {
       if (armor.antiStun && S.armorHp > 0) {
         addFloatText(player.x, player.y - 52, '🛡️ ЗАЩИТА ОТ СТАНА!', '#34d399', 14);
+      } else if (player.stunImmunity > 0) {
+        addFloatText(player.x, player.y - 52, `🛡️ КД СТАНА (${Math.ceil(player.stunImmunity)}с)`, '#38bdf8', 13);
       } else {
         player.stunLeft = Math.max(player.stunLeft, stunDur);
+        player.stunImmunity = 7.0;
         addFloatText(player.x, player.y - 52, '💫 ОГЛУШЁН!', '#f43f5e', 16);
       }
     }
@@ -2789,12 +3302,12 @@ html, body {
       haptic(false);
     }
     const rad = fromPet ? 85 : getActionRadius();
-    const mapMeta = MAPS.find(m => m.id === world.mapId);
+    const mapMeta = MAPS.find(m => m.id === (world.mapId === 'school_hall' ? 'school' : world.mapId));
     const baseCoin = mapMeta ? mapMeta.coinBase : 120;
     let hitAny = false;
 
     for (const n of world.npcs) {
-      if (n.polishedCd > 0) continue;
+      if (n.respawnTimer > 0 || n.polishedCd > 0) continue;
       if (dist(originX, originY, n.x, n.y) <= rad + n.r) {
         hitAny = true;
         n.polishedCd = 1.6;
@@ -2805,6 +3318,7 @@ html, body {
         spawnCoins(n.x, n.y, val, 3);
         addFloatText(n.x, n.y - 26, `🧦 Мечен! +${fmtNum(val)}`, '#34d399', 13);
         addBurst(n.x, n.y, getSock().color, 8, 100);
+        if (n.maxHp > 0) damageFighterNpc(n, 38 * getArmor().markMult, false);
         addCombo();
         checkStreetGlowDrop(false);
       }
@@ -2845,7 +3359,7 @@ html, body {
     const rad = getActionRadius() * (isLegendaryBurst ? 1.45 : 1.15);
     const sock = getSock();
     const trail = getTrail();
-    const mapMeta = MAPS.find(m => m.id === world.mapId);
+    const mapMeta = MAPS.find(m => m.id === (world.mapId === 'school_hall' ? 'school' : world.mapId));
     const baseCoin = mapMeta ? mapMeta.coinBase : 140;
     const rewardMult = isLegendaryBurst ? 5.0 : 3.6;
 
@@ -2865,6 +3379,7 @@ html, body {
 
     let hitCount = 0;
     for (const n of world.npcs) {
+      if (n.respawnTimer > 0) continue;
       if (dist(player.x, player.y, n.x, n.y) <= rad + n.r) {
         hitCount++;
         n.polishedCd = 2.4;
@@ -2876,6 +3391,7 @@ html, body {
         spawnCoins(n.x, n.y, val, isLegendaryBurst ? 8 : 5);
         addFloatText(n.x, n.y - 30, `✨ ОТШЛИФОВАН! +${fmtNum(val)}`, '#fde047', 14);
         addBurst(n.x, n.y, trail.glow, 16, 170);
+        if (n.maxHp > 0) damageFighterNpc(n, (isLegendaryBurst ? 130 : 78) * trail.polishMult, true);
         addCombo();
         checkStreetGlowDrop(false);
       }
@@ -2903,6 +3419,8 @@ html, body {
 
     if (hitCount > 0) {
       grantXp(isLegendaryBurst ? 35 : 14);
+      advanceArslanQuest('polish', hitCount);
+      tryTriggerYarikEvent(isLegendaryBurst ? 0.02 : 0);
     }
 
     if (!isLegendaryBurst && hitCount > 0) {
@@ -3059,11 +3577,20 @@ html, body {
   }
 
   // =========================================================================
-  // 9. YARIK EVENT (EVERY 10 MIN = 600s -> 45s x20 COINS)
+  // 9. YARIK EVENT (UPDATE 4.0: RARE % CHANCE ON POLISH/DEFEAT -> 45s x10)
   // =========================================================================
+  function tryTriggerYarikEvent(extraChance = 0) {
+    if (S.yarikActiveLeft > 0) return false;
+    const chance = 0.04 + (getHero().luckBonus || 0) + extraChance;
+    if (Math.random() < chance) {
+      triggerYarikEvent();
+      return true;
+    }
+    return false;
+  }
+
   function triggerYarikEvent() {
     S.yarikActiveLeft = 45;
-    S.yarikCountdown = 600;
     spawnYarikEntity();
     AudioEngine.yarik();
     haptic(true);
@@ -3074,8 +3601,26 @@ html, body {
     ban.classList.add('show');
     document.getElementById('yarikBorder').classList.add('active');
     setTimeout(() => ban.classList.remove('show'), 3600);
-    showToast('⚡ ЯРИК НА КАРТЕ! 45 секунд x20 ШЛЕЙФМОНЕТОК!');
+    showToast('⚡ РЕДКИЙ ШАНС! ЯРИК НА КАРТЕ: 45 секунд x10 ШЛЕЙФМОНЕТОК!');
     saveGame();
+    updateHud();
+  }
+
+  // K. Arslan mini-quests (Room 319)
+  const ARSLAN_QUESTS = [
+    { type: 'polish', goal: 8, reward: 2200, xp: 80, label: 'Отшлифуй 8 целей на любой карте' },
+    { type: 'fighter', goal: 3, reward: 5500, xp: 150, label: 'Победи 3 бойцов (Гладиаторов или Рыбных магов)' },
+    { type: 'polish', goal: 18, reward: 6500, xp: 180, label: 'Отшлифуй 18 целей до зеркального блеска' },
+    { type: 'fighter', goal: 6, reward: 14000, xp: 300, label: 'Победи 6 бойцов по всей игре' }
+  ];
+  function advanceArslanQuest(type, count = 1) {
+    if (!S.arslanQuest || S.arslanQuest.type !== type) return;
+    if (S.arslanQuest.prog >= S.arslanQuest.goal) return;
+    S.arslanQuest.prog = Math.min(S.arslanQuest.goal, S.arslanQuest.prog + count);
+    if (S.arslanQuest.prog >= S.arslanQuest.goal) {
+      showToast('⭐ Квест К. Арслана выполнен! Зайди в Комнату 319 за наградой!');
+      saveGame();
+    }
   }
 
   // =========================================================================
@@ -3099,10 +3644,10 @@ html, body {
   document.getElementById('dialogNextBtn').addEventListener('click', closeDialog);
 
   const TUZ_QUOTES = [
-    '«Цены подскочили в 3.0, брат! Держи комбо или заглядывай в УНО и Напёрстки!»',
-    '«Возьми Пропитку за 15 000 — откроешь Китайский шлейф с иероглифами!»',
+    '«В 4.0 экономика жёсткая, но честная: Броня Эль-Патрона — топ-защита за топ-цену!»',
+    '«Возьми Пропитку за 25 000 — откроешь Китайский шлейф с иероглифами!»',
     '«Без Брони и Шлейфа Мухаметовича в 320-ю комнату лучше не суйся!»',
-    '«Сперва прокачай уровень шлейфа и побеждай боссов — раньше времени топ-шмот не отдам!»'
+    '«Сперва прокачай уровень шлейфа и побеждай боссов — или испытай удачу в Колесе фортуны!»'
   ];
 
   let activeShopTab = 'socks';
@@ -3184,7 +3729,7 @@ html, body {
     } else if (activeShopTab === 'skills') {
       SKILLS.forEach(sk => {
         const lvl = S.skills[sk.id] || 0;
-        const cost = Math.round(sk.baseCost * Math.pow(2.05, lvl));
+        const cost = Math.round(sk.baseCost * Math.pow(2.15, lvl));
         const maxed = lvl >= sk.max;
         const card = document.createElement('div');
         card.className = 'item-card' + (maxed ? ' equipped' : '');
@@ -3289,8 +3834,8 @@ html, body {
         grid.appendChild(card);
       });
     } else if (activeShopTab === 'special') {
-      // 1. Рыбные котлеты (Hardcore 3.0 price: 1100)
-      const cutletPrice = 1100;
+      // 1. Рыбные котлеты (Hardcore 4.0 price: 1500)
+      const cutletPrice = 1500;
       const c1 = document.createElement('div');
       c1.className = 'item-card';
       c1.innerHTML = `
@@ -3299,7 +3844,7 @@ html, body {
           <div><div class="item-name">Рыбные котлеты (у тебя: ${S.cutlets})</div><div class="item-sub">Расходник: на 30с ускоряет бег на +40% и усиливает обтирание в 2.5 раза!</div></div>
         </div>
         <div style="display:flex;gap:6px">
-          <button class="item-btn ${S.coins >= cutletPrice ? 'buy' : 'disabled'}" id="buyCutlet">КУПИТЬ • 1 100 🪙</button>
+          <button class="item-btn ${S.coins >= cutletPrice ? 'buy' : 'disabled'}" id="buyCutlet">КУПИТЬ • 1 500 🪙</button>
           ${S.cutlets > 0 ? '<button class="item-btn active" id="eatCutlet">СЪЕСТЬ</button>' : ''}
         </div>`;
       c1.querySelector('#buyCutlet').onclick = () => {
@@ -3311,8 +3856,8 @@ html, body {
       }
       grid.appendChild(c1);
 
-      // 2. Волшебная пропитка для ткани (15 000 + lvl 5 + school boss -> Китайский шлейф)
-      const propPrice = 15000;
+      // 2. Волшебная пропитка для ткани (25 000 + lvl 5 + school boss -> Китайский шлейф)
+      const propPrice = 25000;
       const propReq = checkGearReq({ reqLevel: 5, reqBoss: 'school' });
       const boughtProp = S.magicImpregnationBought || S.ownedTrails.includes('chinese');
       const c2 = document.createElement('div');
@@ -3320,15 +3865,15 @@ html, body {
       c2.innerHTML = `
         <div class="item-head">
           <div class="item-swatch" style="background:linear-gradient(135deg,#dc2626,#facc15)">🧪</div>
-          <div><div class="item-name">Волшебная пропитка для ткани</div><div class="item-sub">Стоит 15 000 шлейфмонеток. Мгновенно открывает красно-золотой <b>«Китайский»</b> шлейф с иероглифами!${!boughtProp && !propReq.ok ? '<br><span class="tag lock">🔒 Требуется: ' + propReq.reason + '</span>' : ''}</div></div>
+          <div><div class="item-name">Волшебная пропитка для ткани</div><div class="item-sub">Стоит 25 000 шлейфмонеток. Мгновенно открывает красно-золотой <b>«Китайский»</b> шлейф с иероглифами!${!boughtProp && !propReq.ok ? '<br><span class="tag lock">🔒 Требуется: ' + propReq.reason + '</span>' : ''}</div></div>
         </div>
         <button class="item-btn ${boughtProp ? 'active' : (!propReq.ok ? 'disabled' : (S.coins >= propPrice ? 'buy' : 'disabled'))}">
-          ${boughtProp ? '✓ ПРОПИТКА КУПЛЕНА (КИТАЙСКИЙ ОТКРЫТ)' : (!propReq.ok ? '🔒 ' + propReq.reason : 'КУПИТЬ • 15 000 🪙')}
+          ${boughtProp ? '✓ ПРОПИТКА КУПЛЕНА (КИТАЙСКИЙ ОТКРЫТ)' : (!propReq.ok ? '🔒 ' + propReq.reason : 'КУПИТЬ • 25 000 🪙')}
         </button>`;
       c2.querySelector('button').onclick = () => {
         if (boughtProp) return;
         if (!propReq.ok) { showToast('🔒 Нужно: ' + propReq.reason); return; }
-        if (S.coins < propPrice) { showToast('Нужно 15 000 шлейфмонеток!'); return; }
+        if (S.coins < propPrice) { showToast('Нужно 25 000 шлейфмонеток!'); return; }
         S.coins -= propPrice;
         S.magicImpregnationBought = true;
         if (!S.ownedTrails.includes('chinese')) S.ownedTrails.push('chinese');
@@ -3339,10 +3884,10 @@ html, body {
       };
       grid.appendChild(c2);
 
-      // 3. Починка брони (Hardcore 3.0 price)
+      // 3. Починка брони (Hardcore 4.0 price)
       const armor = getArmor();
       const needRepair = armor.maxHp > 0 && S.armorHp < armor.maxHp;
-      const repCost = Math.max(250, Math.round((armor.maxHp - S.armorHp) * 2.2));
+      const repCost = Math.max(350, Math.round((armor.maxHp - S.armorHp) * 2.6));
       const c3 = document.createElement('div');
       c3.className = 'item-card';
       c3.innerHTML = `
@@ -3440,33 +3985,127 @@ html, body {
       grid.appendChild(card);
     });
 
-    // Secret room 320 info card
+    // Secret room 320 info & post-victory continuation card
     const doneCount = S.defeatedBosses.length;
     const ready320 = allMainBossesDone();
     const sCard = document.createElement('div');
     sCard.className = 'map-card secret';
     sCard.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
         <div style="font-weight:900;font-size:15px;color:#e9d5ff">🚪 Тайная комната 320</div>
-        <span class="tag ${ready320 ? 'boss-ok' : 'boss-live'}">${doneCount}/7 боссов</span>
+        <span class="tag ${S.room320Cleared ? 'boss-ok' : (ready320 ? 'boss-ok' : 'boss-live')}">${S.room320Cleared ? '✓ Пройдена (' + S.tamasekWins + 'x)' : doneCount + '/7 боссов'}</span>
       </div>
-      <div class="item-sub">Вход находится на 1-й локации (Общежитие, 3 этаж). Внутри скрывается Тамасек! Надень Броню и Шлейф Мухаметовича.</div>
-      <div class="badge-row"><span class="tag drop">✨ Секретный шлейф</span><span class="tag drop">🛡️ Секретная броня</span><span class="tag drop">🐾 Мяч / Tecno / Тамасёнок</span></div>`;
+      <div class="item-sub">${S.room320Cleared
+        ? 'Тамасек повержен! В «🦸 Герои» открыты Таймасов (№3) и Сабир (№4). Ты можешь в любой момент вернуться в комнату 320 на 3-м этаже за остальными секретными пэтами!'
+        : 'Вход находится на 1-й локации (Общежитие, 3 этаж). Внутри скрывается Тамасек! Надень Броню и Шлейф Мухаметовича.'}</div>
+      <div class="badge-row"><span class="tag drop">✨ Секретный шлейф</span><span class="tag drop">🛡️ Секретная броня</span><span class="tag drop">🦸 Таймасов (№3)</span><span class="tag drop">🐾 Мяч / Tecno / Тамасёнок</span></div>`;
     grid.appendChild(sCard);
 
     document.getElementById('mapModal').classList.add('open');
+  }
+
+  // ===== HERO SWITCHER MODAL (№1 -> №2 -> №3 -> №4) =====
+  function renderHeroes() {
+    const grid = document.getElementById('heroGrid');
+    grid.innerHTML = '';
+    const activeHero = getHero();
+    HEROES.forEach((h, idx) => {
+      const unlocked = isHeroUnlocked(idx);
+      const selected = activeHero.id === h.id;
+      const card = document.createElement('div');
+      card.className = 'hero-card' + (selected ? ' equipped' : '') + (!unlocked ? ' locked' : '');
+      card.innerHTML = `
+        <div class="hero-top">
+          <div class="portrait-frame" style="width:60px;height:60px">${makePortrait(h.portrait)}</div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+              <div class="item-name">${h.badge} • ${h.name}</div>
+              <span class="tag ${selected ? 'boss-ok' : (unlocked ? 'drop' : 'lock')}">${selected ? '✓ ВЫБРАН' : (unlocked ? 'ОТКРЫТ' : '🔒 ЗАКРЫТ')}</span>
+            </div>
+            <div style="font-size:11px;color:#fde047;font-weight:800;margin-top:2px">${h.title}</div>
+            <div class="item-sub" style="margin-top:3px">${h.desc}</div>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="tag">👟 Скорость x${h.speedMult.toFixed(2)}</span>
+          <span class="tag">💪 Урон x${h.dmgMult.toFixed(2)}</span>
+          <span class="tag drop">🪙 Монеты x${h.coinMult.toFixed(2)}</span>
+          ${h.luckBonus > 0 ? `<span class="tag boss-ok">⚡ Ярик +${Math.round(h.luckBonus * 100)}%</span>` : ''}
+        </div>
+        ${!unlocked ? `<div class="tag lock" style="margin-top:2px">🔒 Условие: ${h.reqText}</div>` : ''}
+        <button class="item-btn ${selected ? 'active' : (unlocked ? 'equip' : 'disabled')}">
+          ${selected ? '✓ ИГРАЕШЬ ЗА ЭТОГО ГЕРОЯ' : (unlocked ? 'ВЫБРАТЬ ГЕРОЯ ' + h.badge : '🔒 ОТКРЫВАЕТСЯ ПО ОЧЕРЕДИ')}
+        </button>`;
+      card.querySelector('button').onclick = () => {
+        if (!unlocked || selected) return;
+        S.hero = h.id;
+        AudioEngine.legendary();
+        haptic(false);
+        showToast(`🦸 Выбран персонаж: ${h.badge} ${h.name}!`);
+        saveGame();
+        updateHud();
+        renderHeroes();
+      };
+      grid.appendChild(card);
+    });
+  }
+
+  function openHeroModal() {
+    AudioEngine.unlock();
+    AudioEngine.blip();
+    renderHeroes();
+    document.getElementById('heroModal').classList.add('open');
+  }
+
+  // ===== SETTINGS & ROOM 320 CONTINUATION JOURNAL MODAL =====
+  function renderSettings() {
+    const soundBtn = document.getElementById('settingsSoundBtn');
+    soundBtn.textContent = S.soundOn ? '🔊 ЗВУК И МУЗЫКА: ВКЛЮЧЕНЫ' : '🔇 ЗВУК И МУЗЫКА: ВЫКЛЮЧЕНЫ';
+    soundBtn.className = 'item-btn ' + (S.soundOn ? 'active' : 'disabled');
+
+    const unlockedHeroesCount = HEROES.filter((_, i) => isHeroUnlocked(i)).length;
+    const activeHero = getHero();
+    const q = S.arslanQuest;
+    const questLine = q
+      ? `${q.label}: <b>${q.prog}/${q.goal}</b> ${q.prog >= q.goal ? '✅ (Забери награду в 319!)' : ''}`
+      : 'Нет активного задания — загляни к К. Арслану в Комнату 319!';
+
+    document.getElementById('settingsJournal').innerHTML = `
+      <div style="font-weight:900;font-size:14px;color:#fde047">📖 ЖУРНАЛ ПРОГРЕССА И КОМНАТЫ 320</div>
+      <div>🦸 Активный герой: <b>${activeHero.badge} ${activeHero.name}</b> (открыто ${unlockedHeroesCount}/4)</div>
+      <div>⚔️ Основные боссы побеждены: <b>${S.defeatedBosses.length}/7</b> • Уровень шлейфа: <b>${S.shleifLevel}</b></div>
+      <div>🚪 Тайная комната 320: <b>${S.room320Cleared ? '✅ ПРОЙДЕНА (' + S.tamasekWins + ' побед над Тамасеком)' : (allMainBossesDone() ? '🔓 ДВЕРЬ ОТКРЫТА на 3-м этаже!' : '🔒 Нужно победить всех 7 боссов')}</b></div>
+      ${S.room320Cleared ? '<div style="color:#86efac">✨ Продолжение после 320-й: тебе открыт герой №3 Таймасов и №4 Сабир (после всех боссов), все секретные пэты и бесконечный хардкор-фарм!</div>' : ''}
+      <div>🎯 Квест К. Арслана (Комната 319): ${questLine}</div>
+      <div>🎲 Статистика мини-игр: УНО побед — <b>${S.unoTotalWins}</b>, Умывашка — <b>${S.washWins}</b>, Футбол — <b>${S.footballWins}</b>, Билеты — <b>${S.freeTickets} 🎟️</b></div>
+    `;
+  }
+
+  function openSettingsModal() {
+    AudioEngine.unlock();
+    AudioEngine.blip();
+    renderSettings();
+    document.getElementById('settingsModal').classList.add('open');
   }
 
   document.getElementById('openShopBtn').addEventListener('click', openShop);
   document.getElementById('closeShopBtn').addEventListener('click', () => document.getElementById('shopModal').classList.remove('open'));
   document.getElementById('openMapBtn').addEventListener('click', openMapModal);
   document.getElementById('closeMapBtn').addEventListener('click', () => document.getElementById('mapModal').classList.remove('open'));
-  document.getElementById('soundBtn').addEventListener('click', () => {
+  document.getElementById('openHeroBtn').addEventListener('click', openHeroModal);
+  document.getElementById('closeHeroBtn').addEventListener('click', () => document.getElementById('heroModal').classList.remove('open'));
+  document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
+  document.getElementById('closeSettingsBtn').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('open'));
+  document.getElementById('settingsSoundBtn').addEventListener('click', () => {
     S.soundOn = !S.soundOn;
     AudioEngine.setEnabled(S.soundOn);
     if (!S.soundOn) AudioEngine.stopCreditsMelody();
-    document.getElementById('soundBtn').textContent = S.soundOn ? '🔊' : '🔇';
     saveGame();
+    renderSettings();
+  });
+  document.getElementById('settingsCreditsBtn').addEventListener('click', () => {
+    document.getElementById('settingsModal').classList.remove('open');
+    openCredits(false);
   });
 
   // Contextual Buttons
@@ -3475,23 +4114,76 @@ html, body {
     if (!currentInteract) return;
     if (currentInteract.type === 'uno_table') {
       openFunModal('uno');
+    } else if (currentInteract.type === 'nurislam') {
+      openDialog('nurislam', 'НУРИСЛАМ • КОМНАТА 312',
+        '«Здорово, брат! Заходи в 312-ю — сейчас устроим "Носочный раунд с умывашкой носком"! Попадай в зелёную зону, и если умоешь меня — получишь монеты и бафф +35% силы шлифовки!»',
+        () => openFunModal('wash')
+      );
+    } else if (currentInteract.type === 'k_arslan') {
+      if (S.arslanQuest && S.arslanQuest.prog >= S.arslanQuest.goal) {
+        const q = S.arslanQuest;
+        grantCoins(q.reward);
+        grantXp(q.xp);
+        S.arslanCompleted += 1;
+        S.arslanQuest = null;
+        AudioEngine.legendary();
+        haptic(true);
+        saveGame();
+        updateHud();
+        openDialog('k_arslan', 'К. АРСЛАН • КОМНАТА 319',
+          `«Красава, чётко отработал! Держи заслуженные +${fmtNum(q.reward)} 🪙 и +${q.xp} XP! Всего выполнено заданий: ${S.arslanCompleted}. Заходи ещё — всегда найду работенку!»`
+        );
+      } else if (!S.arslanQuest) {
+        const tmpl = ARSLAN_QUESTS[S.arslanCompleted % ARSLAN_QUESTS.length];
+        S.arslanQuest = { type: tmpl.type, goal: tmpl.goal, prog: 0, reward: tmpl.reward, xp: tmpl.xp, label: tmpl.label };
+        saveGame();
+        openDialog('k_arslan', 'К. АРСЛАН • КОМНАТА 319',
+          `«Салам из 319-й! В 4.0 у боссов теперь есть КД на стан (7 сек) и короче удар — уворачивайся рывком! Есть мини-квест: "${tmpl.label}". Награда: +${fmtNum(tmpl.reward)} 🪙 и +${tmpl.xp} XP!»`
+        );
+      } else {
+        const q = S.arslanQuest;
+        const tip = S.room320Cleared
+          ? 'Кстати, поздравляю с победой в 320-й! Не забудь забрать новых героев в «🦸 Герои»!'
+          : 'Совет по 320-й: набей сет Мухаметовича на МК, и Тамасек падёт за пару заходов!';
+        openDialog('k_arslan', 'К. АРСЛАН • КОМНАТА 319',
+          `«Твой текущий квест: "${q.label}" — прогресс ${q.prog}/${q.goal}. ${tip}»`
+        );
+      }
+    } else if (currentInteract.type === 'sabir_room') {
+      const msg = S.defeatedBosses.includes('mk')
+        ? '«Ну ты зверь, конечно... Отшлифовал меня на МК, а теперь пришёл в мою 321-ю! Садись в УНО — отыграюсь за картами!»'
+        : '«Ты забрёл в комнату 321, территорию Самого главного Сабира! Хочешь реванш в УНО прямо сейчас или встретимся на финальной арене МК?»';
+      openDialog('sabir', 'САБИР • КОМНАТА 321', msg, () => openFunModal('uno'));
+    } else if (currentInteract.type === 'hall_door') {
+      AudioEngine.blip();
+      S.currentMap = 'school_hall';
+      buildWorld('school_hall');
+      showToast('🎭 Добро пожаловать в Актовый зал Школы!');
+    } else if (currentInteract.type === 'hall_exit') {
+      AudioEngine.blip();
+      S.currentMap = 'school';
+      buildWorld('school');
+      player.x = 1360; player.y = 660;
+      showToast('🏫 Возвращение в Школьный коридор');
+    } else if (currentInteract.type === 'football_pitch') {
+      openFunModal('football');
     } else if (currentInteract.type === 'nurik') {
       const tips = [
-        '«Держи кнопку ШЛИФОВАТЬ, пока шкала Легендарного блеска не заполнится — получишь x5 монет и много XP!»',
-        '«В 3.0 дежурный и боссы сбивают комбо при ударе! Обходи Дежурного строго со спины!»',
-        '«Загляни за стол УНО в коридоре или нажми "Развлечения" — 3 победы подряд над Сабиром дают редкий бонус!»',
-        '«Когда победишь всех 7 боссов, дверь в комнату 320 откроется. Но без сета Мухаметовича с МК там будет жарко!»'
+        '«Загляни в новые комнаты этажа: в 312-й ждёт Нурислам с Умывашкой, в 319-й — К. Арслан с квестами, а в 321-й сидит сам Сабир!»',
+        '«В 4.0 у всех боссов есть кулдаун стана 7 сек и уменьшен радиус удара — смело уклоняйся Рывком!»',
+        '«Ярик-ивент x10 теперь выпадает с редким шансом при каждой шлифовке или победе над врагом. С героем Яриком (№2) шанс выше!»',
+        '«В Школе справа в коридоре появилась дверь в Актовый зал — там много зрителей и отличного фарма!»',
+        '«После победы в 320-й комнате откроется герой №3 Таймасов, а титры всегда можно пересмотреть в «⚙️ Настройки»!»'
       ];
       openDialog('nurik', 'НУРИК • СЮЖЕТНЫЙ NPC', tips[Math.floor(Math.random() * tips.length)]);
     } else if (currentInteract.type === 'tuz') {
       openShop();
     } else if (currentInteract.type === 'timur') {
-      const m = Math.floor(S.yarikCountdown / 60);
-      const sec = Math.floor(S.yarikCountdown % 60);
+      const chancePct = Math.round((0.04 + (getHero().luckBonus || 0)) * 100);
       openDialog('timur', 'ТИМУР • ОРГАНИЗАТОР ИВЕНТОВ',
         S.yarikActiveLeft > 0
-          ? `«ЯРИК УЖЕ ТУТ! Лови x20 к шлейфмонеткам ещё ${Math.ceil(S.yarikActiveLeft)} сек!»`
-          : `«Салют! Ярик врывается каждые 10 минут и врубает глобальный x20 на 45 секунд! До следующего Ярик-ивента осталось ${m}:${sec < 10 ? '0' : ''}${sec}.»`
+          ? `«ЯРИК УЖЕ НА КАРТЕ! Лови x10 к шлейфмонеткам ещё ${Math.ceil(S.yarikActiveLeft)} сек!»`
+          : `«Салют! В 4.0 мы убрали скучный 10-минутный таймер! Теперь Ярик-ивент (x10 монет на 45с) срабатывает с редким шансом (${chancePct}% сейчас) при шлифовке и победах над врагами! Выбери героя Ярика (№2), чтобы поднять шанс!»`
       );
     } else if (currentInteract.type === 'door320') {
       if (!allMainBossesDone()) {
@@ -3500,7 +4192,9 @@ html, body {
         );
       } else {
         openDialog('tamasek', 'ТАЙНАЯ КОМНАТА 320',
-          'Из-под кровати и из шкафа с воплем «НЕЕЕЕЕЕЕТ!» выскакивает Тамасек (Таймасов) и затягивает тебя на закрытую арену!',
+          S.room320Cleared
+            ? 'Комната 320 уже пройдена тобой, но Тамасек снова прячется под кроватью с секретными пэтами! Вызвать его на реванш?'
+            : 'Из-под кровати и из шкафа с воплем «НЕЕЕЕЕЕЕТ!» выскакивает Тамасек (Таймасов) и затягивает тебя на закрытую арену!',
           () => buildWorld('room320')
         );
       }
@@ -3511,7 +4205,8 @@ html, body {
   document.getElementById('ctxRespawnBtn').addEventListener('click', () => {
     const m = MAPS.find(x => x.id === world.mapId);
     if (!m || world.boss) return;
-    spawnBoss(m.bossId, m.bossName, 1260, 520, m.bossHp, m.bossReward);
+    const bx = (world.mapId === 'dorm3') ? 1480 : 1260;
+    spawnBoss(m.bossId, m.bossName, bx, 560, m.bossHp, m.bossReward);
     showToast('⚔️ ' + m.bossName + ' снова на арене!');
     updateHud();
   });
@@ -4023,23 +4718,664 @@ html, body {
   });
   document.getElementById('thimbleStartBtn').addEventListener('click', startThimblesRound);
 
+  // ===== 3. SOCK WASH DUEL («Носочный раунд с умывашкой носком») =====
+  const wash = {
+    active: false,
+    rafId: null,
+    lastT: 0,
+    playerPct: 0,
+    enemyPct: 0,
+    pos: 50,
+    dir: 1,
+    speed: 78,
+    zoneStart: 38,
+    zoneW: 24
+  };
+
+  function stopWashLoop() {
+    wash.active = false;
+    if (wash.rafId) { cancelAnimationFrame(wash.rafId); wash.rafId = null; }
+  }
+
+  function randomizeWashZone() {
+    wash.zoneW = Math.max(15, 25 - Math.floor(wash.playerPct / 18) * 2);
+    wash.zoneStart = 8 + Math.random() * (84 - wash.zoneW);
+    const zEl = document.getElementById('washZone');
+    zEl.style.left = wash.zoneStart.toFixed(1) + '%';
+    zEl.style.width = wash.zoneW.toFixed(1) + '%';
+  }
+
+  function renderWashUI() {
+    document.getElementById('washPlayerPct').textContent = Math.floor(wash.playerPct) + '%';
+    document.getElementById('washPlayerFill').style.width = clamp(wash.playerPct, 0, 100) + '%';
+    document.getElementById('washEnemyPct').textContent = Math.floor(wash.enemyPct) + '%';
+    document.getElementById('washEnemyFill').style.width = clamp(wash.enemyPct, 0, 100) + '%';
+    document.getElementById('washCursor').style.left = clamp(wash.pos, 0, 98) + '%';
+    document.getElementById('washStartBtn').style.display = wash.active ? 'none' : 'block';
+    document.getElementById('washStrikeBtn').style.display = wash.active ? 'block' : 'none';
+  }
+
+  function finishWashDuel(won) {
+    stopWashLoop();
+    if (won) {
+      const reward = Math.round(1800 + S.shleifLevel * 450);
+      grantCoins(reward);
+      grantXp(95);
+      S.washWins += 1;
+      S.washBuffLeft = 90;
+      AudioEngine.bossWin();
+      haptic(true);
+      document.getElementById('washStatus').textContent = `🏆 ПОБЕДА! Ты умыл Нурислама носком! +${fmtNum(reward)} 🪙, +95 XP и бафф +35% силы (90с)!`;
+      document.getElementById('washQuote').textContent = '«Ого, вот это умывашка!! Носок блестит как новый — забирай бафф и монеты!»';
+      showToast(`🧦 Победа в Умывашке! +${fmtNum(reward)} 🪙 и +35% к силе шлифовки на 90с!`);
+    } else {
+      AudioEngine.hit();
+      haptic(true);
+      document.getElementById('washStatus').textContent = '😅 Нурислам умыл тебя первым! Попробуй ещё раз!';
+      document.getElementById('washQuote').textContent = '«Ха-ха! Тренируй реакцию, брат — в 312-й комнате просто так не победить!»';
+      showToast('🧦 Нурислам оказался быстрее! Жми реванш!');
+    }
+    saveGame();
+    updateHud();
+    renderWashUI();
+  }
+
+  function washTick(now) {
+    if (!wash.active) return;
+    const dt = Math.min(0.05, (now - wash.lastT) / 1000);
+    wash.lastT = now;
+    const spd = wash.speed + wash.playerPct * 0.65;
+    wash.pos += wash.dir * spd * dt;
+    if (wash.pos >= 98) { wash.pos = 98; wash.dir = -1; }
+    if (wash.pos <= 0) { wash.pos = 0; wash.dir = 1; }
+    wash.enemyPct = Math.min(100, wash.enemyPct + 10.5 * dt);
+    renderWashUI();
+    if (wash.enemyPct >= 100) {
+      finishWashDuel(false);
+      return;
+    }
+    wash.rafId = requestAnimationFrame(washTick);
+  }
+
+  function startWashDuel() {
+    AudioEngine.unlock();
+    AudioEngine.whistle();
+    stopWashLoop();
+    wash.active = true;
+    wash.playerPct = 0;
+    wash.enemyPct = 0;
+    wash.pos = 10;
+    wash.dir = 1;
+    wash.lastT = performance.now();
+    randomizeWashZone();
+    document.getElementById('washStatus').textContent = '⚡ Жми «УМЫТЬ НОСКОМ», когда полоска внутри зелёной зоны!';
+    document.getElementById('washQuote').textContent = '«Поехали! Кто быстрее отполирует умывашку до 100%!»';
+    renderWashUI();
+    wash.rafId = requestAnimationFrame(washTick);
+  }
+
+  function strikeWashDuel() {
+    if (!wash.active) return;
+    const inZone = wash.pos >= wash.zoneStart - 2 && wash.pos <= wash.zoneStart + wash.zoneW + 2;
+    if (inZone) {
+      wash.playerPct = Math.min(100, wash.playerPct + 22);
+      AudioEngine.coin(4);
+      haptic(false);
+      document.getElementById('washStatus').textContent = '✨ ТОЧНО В ЯБЛОЧКО! +22% умывашки!';
+      randomizeWashZone();
+      if (wash.playerPct >= 100) {
+        finishWashDuel(true);
+        return;
+      }
+    } else {
+      wash.playerPct = Math.max(0, wash.playerPct - 5);
+      wash.enemyPct = Math.min(100, wash.enemyPct + 7);
+      AudioEngine.hit();
+      haptic(true);
+      document.getElementById('washStatus').textContent = '💥 МИМО! Нурислам вырывается вперёд!';
+      if (wash.enemyPct >= 100) {
+        finishWashDuel(false);
+        return;
+      }
+    }
+    renderWashUI();
+  }
+
+  document.getElementById('washStartBtn').addEventListener('click', startWashDuel);
+  document.getElementById('washStrikeBtn').addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    strikeWashDuel();
+  });
+
+  // ===== 4. TAIMASOV FOOTBALL («Таймасов футбол» — 2D Canvas Pitch) =====
+  const fbCanvas = document.getElementById('footballCanvas');
+  const fbCtx = fbCanvas.getContext('2d');
+  const fb = {
+    active: false,
+    rafId: null,
+    lastT: 0,
+    goals: 0,
+    timeLeft: 45,
+    px: 80, py: 120,
+    bx: 112, by: 120, bvx: 0, bvy: 0,
+    gkY: 120, gkDir: 1,
+    defs: [
+      { x: 225, y: 75, dir: 1, baseX: 225 },
+      { x: 315, y: 165, dir: -1, baseX: 315 }
+    ],
+    input: { up: false, down: false, left: false, right: false },
+    pointerTarget: null,
+    flashText: '',
+    flashTimer: 0
+  };
+
+  function stopFootballLoop() {
+    fb.active = false;
+    fb.pointerTarget = null;
+    fb.input = { up: false, down: false, left: false, right: false };
+    if (fb.rafId) { cancelAnimationFrame(fb.rafId); fb.rafId = null; }
+  }
+
+  function resetFootballPositions() {
+    fb.px = 76; fb.py = 120;
+    fb.bx = 108; fb.by = 120;
+    fb.bvx = 0; fb.bvy = 0;
+    fb.defs[0].x = 220; fb.defs[0].y = 74;
+    fb.defs[1].x = 312; fb.defs[1].y = 166;
+  }
+
+  function drawFootball() {
+    const w = fbCanvas.width, h = fbCanvas.height;
+    // Turf stripes
+    for (let i = 0; i < 8; i++) {
+      fbCtx.fillStyle = i % 2 === 0 ? '#15803d' : '#166534';
+      fbCtx.fillRect(i * (w / 8), 0, w / 8 + 1, h);
+    }
+    // Field lines
+    fbCtx.strokeStyle = 'rgba(255,255,255,0.75)';
+    fbCtx.lineWidth = 2.5;
+    fbCtx.strokeRect(10, 10, w - 34, h - 20);
+    fbCtx.beginPath();
+    fbCtx.moveTo((w - 24) / 2, 10); fbCtx.lineTo((w - 24) / 2, h - 10);
+    fbCtx.stroke();
+    fbCtx.beginPath();
+    fbCtx.arc((w - 24) / 2, h / 2, 34, 0, Math.PI * 2);
+    fbCtx.stroke();
+    // Penalty area & Goal net (right)
+    fbCtx.strokeRect(w - 94, 52, 70, 136);
+    fbCtx.fillStyle = 'rgba(255,255,255,0.2)';
+    fbCtx.fillRect(w - 24, 72, 22, 96);
+    fbCtx.strokeStyle = '#fde047';
+    fbCtx.lineWidth = 3.5;
+    fbCtx.strokeRect(w - 24, 72, 22, 96);
+
+    // Defenders
+    fb.defs.forEach(d => {
+      fbCtx.fillStyle = '#ef4444';
+      fbCtx.strokeStyle = '#000'; fbCtx.lineWidth = 2.2;
+      fbCtx.beginPath(); fbCtx.arc(d.x, d.y, 13, 0, Math.PI * 2); fbCtx.fill(); fbCtx.stroke();
+      fbCtx.fillStyle = '#fff'; fbCtx.font = 'bold 10px sans-serif'; fbCtx.textAlign = 'center';
+      fbCtx.fillText('ЗАЩ', d.x, d.y + 3);
+    });
+
+    // Goalkeeper
+    fbCtx.fillStyle = '#f97316';
+    fbCtx.strokeStyle = '#000'; fbCtx.lineWidth = 2.2;
+    fbCtx.beginPath(); fbCtx.arc(w - 38, fb.gkY, 13, 0, Math.PI * 2); fbCtx.fill(); fbCtx.stroke();
+    fbCtx.fillStyle = '#fff'; fbCtx.font = 'bold 10px sans-serif'; fbCtx.textAlign = 'center';
+    fbCtx.fillText('ВРТ', w - 38, fb.gkY + 3);
+
+    // Player (Taimasov)
+    fbCtx.fillStyle = '#a855f7';
+    fbCtx.strokeStyle = '#fde047'; fbCtx.lineWidth = 2.6;
+    fbCtx.beginPath(); fbCtx.arc(fb.px, fb.py, 15, 0, Math.PI * 2); fbCtx.fill(); fbCtx.stroke();
+    fbCtx.fillStyle = '#fff'; fbCtx.font = 'bold 9px sans-serif'; fbCtx.textAlign = 'center';
+    fbCtx.fillText('ТАМ', fb.px, fb.py + 3);
+
+    // Soccer Ball
+    fbCtx.fillStyle = '#fff';
+    fbCtx.strokeStyle = '#000'; fbCtx.lineWidth = 2;
+    fbCtx.beginPath(); fbCtx.arc(fb.bx, fb.by, 8.5, 0, Math.PI * 2); fbCtx.fill(); fbCtx.stroke();
+    fbCtx.fillStyle = '#111';
+    fbCtx.beginPath(); fbCtx.arc(fb.bx, fb.by, 3.2, 0, Math.PI * 2); fbCtx.fill();
+
+    if (fb.flashTimer > 0 && fb.flashText) {
+      fbCtx.fillStyle = 'rgba(0,0,0,0.62)';
+      fbCtx.fillRect(0, h / 2 - 26, w, 52);
+      fbCtx.fillStyle = '#fde047';
+      fbCtx.font = '900 24px sans-serif';
+      fbCtx.textAlign = 'center';
+      fbCtx.fillText(fb.flashText, w / 2, h / 2 + 8);
+    }
+  }
+
+  function finishFootball(won) {
+    stopFootballLoop();
+    document.getElementById('fbStartBtn').textContent = '▶ СЫГРАТЬ ЕЩЁ';
+    if (won) {
+      const reward = Math.round(3500 + S.shleifLevel * 850);
+      grantCoins(reward);
+      grantXp(165);
+      S.footballWins += 1;
+      AudioEngine.bossWin();
+      haptic(true);
+      fb.flashText = '🏆 ПОБЕДА 3:0!';
+      fb.flashTimer = 1.5;
+      document.getElementById('fbQuote').textContent = `«ГОООЛ-МАШИНА! Хет-трик за Таймасова! Забирай +${fmtNum(reward)} 🪙 и +165 XP!»`;
+      showToast(`⚽ Победа в Таймасов футболе! +${fmtNum(reward)} 🪙 и +165 XP!`);
+    } else {
+      const consolation = fb.goals * 550;
+      if (consolation > 0) grantCoins(consolation);
+      AudioEngine.whistle();
+      fb.flashText = `⏱️ ВРЕМЯ ВЫШЛО (${fb.goals}/3)`;
+      fb.flashTimer = 1.5;
+      document.getElementById('fbQuote').textContent = consolation > 0
+        ? `«Матч окончен! Забито голов: ${fb.goals}. Утешительный приз: +${fmtNum(consolation)} 🪙!»`
+        : '«Время вышло! Пробуй обводить защитников и бить в угол от вратаря!»';
+    }
+    saveGame();
+    updateHud();
+    drawFootball();
+  }
+
+  function kickFootball() {
+    if (!fb.active) return;
+    const d = Math.hypot(fb.bx - fb.px, fb.by - fb.py);
+    if (d <= 44) {
+      const goalY = fb.gkY > 120 ? 88 : 152;
+      const dx = (fbCanvas.width - 14) - fb.bx;
+      const dy = goalY - fb.by;
+      const len = Math.max(1, Math.hypot(dx, dy));
+      fb.bvx = (dx / len) * 390;
+      fb.bvy = (dy / len) * 390;
+      AudioEngine.dash();
+      haptic(false);
+    }
+  }
+
+  function footballTick(now) {
+    if (!fb.active) return;
+    const dt = Math.min(0.05, (now - fb.lastT) / 1000);
+    fb.lastT = now;
+
+    fb.timeLeft = Math.max(0, fb.timeLeft - dt);
+    if (fb.flashTimer > 0) fb.flashTimer = Math.max(0, fb.flashTimer - dt);
+    document.getElementById('fbTime').textContent = String(Math.ceil(fb.timeLeft));
+    document.getElementById('fbGoals').textContent = String(fb.goals);
+    if (fb.timeLeft <= 0) {
+      finishFootball(false);
+      return;
+    }
+
+    // Player movement (D-pad, keyboard, or canvas touch target)
+    let mx = 0, my = 0;
+    if (fb.input.left || keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
+    if (fb.input.right || keys['KeyD'] || keys['ArrowRight']) mx += 1;
+    if (fb.input.up || keys['KeyW'] || keys['ArrowUp']) my -= 1;
+    if (fb.input.down || keys['KeyS'] || keys['ArrowDown']) my += 1;
+    if (mx === 0 && my === 0 && fb.pointerTarget) {
+      const dx = fb.pointerTarget.x - fb.px;
+      const dy = fb.pointerTarget.y - fb.py;
+      const d = Math.hypot(dx, dy);
+      if (d > 8) { mx = dx / d; my = dy / d; }
+    } else if (mx !== 0 || my !== 0) {
+      const len = Math.hypot(mx, my);
+      mx /= len; my /= len;
+    }
+
+    const pSpd = 175;
+    fb.px = clamp(fb.px + mx * pSpd * dt, 24, fbCanvas.width - 42);
+    fb.py = clamp(fb.py + my * pSpd * dt, 24, fbCanvas.height - 24);
+
+    // Dribble ball gently when close
+    const dBall = Math.hypot(fb.bx - fb.px, fb.by - fb.py);
+    if (dBall < 24) {
+      const ang = Math.atan2(fb.by - fb.py, fb.bx - fb.px);
+      fb.bx = fb.px + Math.cos(ang) * 24;
+      fb.by = fb.py + Math.sin(ang) * 24;
+      fb.bvx = mx * 195 + Math.cos(ang) * 40;
+      fb.bvy = my * 195 + Math.sin(ang) * 40;
+    }
+
+    // Ball physics
+    fb.bx += fb.bvx * dt;
+    fb.by += fb.bvy * dt;
+    fb.bvx *= Math.pow(0.18, dt);
+    fb.bvy *= Math.pow(0.18, dt);
+    if (fb.by < 18) { fb.by = 18; fb.bvy = Math.abs(fb.bvy) * 0.7; }
+    if (fb.by > fbCanvas.height - 18) { fb.by = fbCanvas.height - 18; fb.bvy = -Math.abs(fb.bvy) * 0.7; }
+    if (fb.bx < 18) { fb.bx = 18; fb.bvx = Math.abs(fb.bvx) * 0.7; }
+
+    // Goal check on right net (y between 72 and 168)
+    if (fb.bx > fbCanvas.width - 26 && fb.by >= 72 && fb.by <= 168) {
+      fb.goals += 1;
+      document.getElementById('fbGoals').textContent = String(fb.goals);
+      AudioEngine.goal();
+      haptic(true);
+      fb.flashText = `⚽ ГОООЛ! (${fb.goals}/3)`;
+      fb.flashTimer = 1.0;
+      if (fb.goals >= 3) {
+        finishFootball(true);
+        return;
+      }
+      resetFootballPositions();
+    } else if (fb.bx > fbCanvas.width - 32) {
+      fb.bx = fbCanvas.width - 32;
+      fb.bvx = -Math.abs(fb.bvx) * 0.65;
+    }
+
+    // Goalkeeper patrol
+    fb.gkY += fb.gkDir * 98 * dt;
+    if (fb.gkY < 80) { fb.gkY = 80; fb.gkDir = 1; }
+    if (fb.gkY > 160) { fb.gkY = 160; fb.gkDir = -1; }
+    if (Math.hypot(fb.bx - (fbCanvas.width - 38), fb.by - fb.gkY) < 21) {
+      fb.bvx = -220;
+      fb.bvy = (fb.by - fb.gkY) * 6;
+      AudioEngine.hit();
+    }
+
+    // Defenders AI
+    fb.defs.forEach((d, idx) => {
+      const patrolSpd = idx === 0 ? 78 : 94;
+      const distToBall = Math.hypot(fb.bx - d.x, fb.by - d.y);
+      if (distToBall < 110) {
+        const ang = Math.atan2(fb.by - d.y, fb.bx - d.x);
+        d.x = clamp(d.x + Math.cos(ang) * patrolSpd * 0.65 * dt, d.baseX - 38, d.baseX + 38);
+        d.y = clamp(d.y + Math.sin(ang) * patrolSpd * dt, 26, fbCanvas.height - 26);
+      } else {
+        d.y += d.dir * patrolSpd * dt;
+        if (d.y < 32) { d.y = 32; d.dir = 1; }
+        if (d.y > fbCanvas.height - 32) { d.y = fbCanvas.height - 32; d.dir = -1; }
+      }
+      if (Math.hypot(fb.bx - d.x, fb.by - d.y) < 21) {
+        fb.bvx = -190;
+        fb.bvy = (Math.random() - 0.5) * 180;
+        AudioEngine.hit();
+      }
+    });
+
+    drawFootball();
+    fb.rafId = requestAnimationFrame(footballTick);
+  }
+
+  function startFootballMatch() {
+    AudioEngine.unlock();
+    AudioEngine.whistle();
+    stopFootballLoop();
+    fb.active = true;
+    fb.goals = 0;
+    fb.timeLeft = 45;
+    fb.flashText = '⚽ МАТЧ НАЧАЛСЯ!';
+    fb.flashTimer = 0.9;
+    resetFootballPositions();
+    document.getElementById('fbGoals').textContent = '0';
+    document.getElementById('fbTime').textContent = '45';
+    document.getElementById('fbStartBtn').textContent = '🔄 ЗАНОВО';
+    document.getElementById('fbQuote').textContent = '«Тащи мяч к правым воротам и жми УДАР!»';
+    fb.lastT = performance.now();
+    fb.rafId = requestAnimationFrame(footballTick);
+  }
+
+  document.getElementById('fbStartBtn').addEventListener('click', startFootballMatch);
+  document.getElementById('fbKickBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); kickFootball(); });
+  document.querySelectorAll('#fbDpad .fb-dir-btn').forEach(btn => {
+    const dir = btn.dataset.fbdir;
+    btn.addEventListener('pointerdown', (e) => { e.preventDefault(); fb.input[dir] = true; });
+    btn.addEventListener('pointerup', () => { fb.input[dir] = false; });
+    btn.addEventListener('pointercancel', () => { fb.input[dir] = false; });
+    btn.addEventListener('pointerleave', () => { fb.input[dir] = false; });
+  });
+  function updateFbPointer(e) {
+    const rect = fbCanvas.getBoundingClientRect();
+    fb.pointerTarget = {
+      x: ((e.clientX - rect.left) / rect.width) * fbCanvas.width,
+      y: ((e.clientY - rect.top) / rect.height) * fbCanvas.height
+    };
+  }
+  fbCanvas.addEventListener('pointerdown', (e) => { if (!fb.active) return; e.preventDefault(); updateFbPointer(e); });
+  fbCanvas.addEventListener('pointermove', (e) => { if (!fb.active || !fb.pointerTarget) return; e.preventDefault(); updateFbPointer(e); });
+  fbCanvas.addEventListener('pointerup', () => { fb.pointerTarget = null; });
+  fbCanvas.addEventListener('pointercancel', () => { fb.pointerTarget = null; });
+
+  // ===== 5. WHEEL OF FORTUNE («Колесо фортуны» — 100 000 🪙 / Free 5 min / Negative Money!) =====
+  const wheelCanvas = document.getElementById('wheelCanvas');
+  const wheelCtx = wheelCanvas.getContext('2d');
+  const WHEEL_SECTORS = [
+    { label: '+350K 🪙', color: '#eab308', text: '#111', type: 'coins', val: 350000, msg: '🏆 ДЖЕКПОТ! +350 000 шлейфмонеток!' },
+    { label: '-100K 🪙', color: '#dc2626', text: '#fff', type: 'minus', val: -100000, msg: '💀 МИНУС БАЛАНС! Колесо забрало -100 000 🪙!' },
+    { label: '⚡ +50% СК.', color: '#0284c7', text: '#fff', type: 'speed', val: 90, msg: '⚡ ТУРБО-БУСТ! +50% скорости бега на 90 секунд!' },
+    { label: '🎟️ +2 БИЛ.', color: '#9333ea', text: '#fff', type: 'tickets', val: 2, msg: '🎟️ Выиграно +2 бесплатных билета для Колеса!' },
+    { label: '💎 АРТЕФАКТ', color: '#10b981', text: '#052e16', type: 'artifact', val: 150000, msg: '💎 Сектор Артефакта!' },
+    { label: '-50K 🪙', color: '#991b1b', text: '#fecaca', type: 'minus', val: -50000, msg: '💸 ОЙ! Колесо отняло -50 000 🪙!' },
+    { label: '+180K 🪙', color: '#f59e0b', text: '#111', type: 'coins', val: 180000, msg: '💰 Отличный куш! +180 000 шлейфмонеток!' },
+    { label: '😅 ПУСТО', color: '#475569', text: '#e2e8f0', type: 'empty', val: 0, msg: '😅 Пустой сектор — повезёт в следующий раз!' }
+  ];
+
+  const wheel = {
+    spinning: false,
+    angle: 0,
+    rafId: null
+  };
+
+  function drawWheel() {
+    const w = wheelCanvas.width, h = wheelCanvas.height;
+    const cx = w / 2, cy = h / 2, rad = w / 2 - 6;
+    const n = WHEEL_SECTORS.length;
+    const slice = (Math.PI * 2) / n;
+
+    wheelCtx.clearRect(0, 0, w, h);
+    wheelCtx.save();
+    wheelCtx.translate(cx, cy);
+    wheelCtx.rotate(wheel.angle);
+
+    for (let i = 0; i < n; i++) {
+      const s = WHEEL_SECTORS[i];
+      const a0 = i * slice;
+      const a1 = a0 + slice;
+      wheelCtx.beginPath();
+      wheelCtx.moveTo(0, 0);
+      wheelCtx.arc(0, 0, rad, a0, a1);
+      wheelCtx.closePath();
+      wheelCtx.fillStyle = s.color;
+      wheelCtx.fill();
+      wheelCtx.strokeStyle = '#0f172a';
+      wheelCtx.lineWidth = 2.5;
+      wheelCtx.stroke();
+
+      wheelCtx.save();
+      wheelCtx.rotate(a0 + slice / 2);
+      wheelCtx.fillStyle = s.text;
+      wheelCtx.font = '900 12px sans-serif';
+      wheelCtx.textAlign = 'right';
+      wheelCtx.textBaseline = 'middle';
+      wheelCtx.fillText(s.label, rad - 12, 0);
+      wheelCtx.restore();
+    }
+
+    // Center hub
+    wheelCtx.fillStyle = '#fde047';
+    wheelCtx.strokeStyle = '#000';
+    wheelCtx.lineWidth = 3;
+    wheelCtx.beginPath();
+    wheelCtx.arc(0, 0, 20, 0, Math.PI * 2);
+    wheelCtx.fill(); wheelCtx.stroke();
+    wheelCtx.fillStyle = '#111';
+    wheelCtx.font = '900 13px sans-serif';
+    wheelCtx.textAlign = 'center';
+    wheelCtx.textBaseline = 'middle';
+    wheelCtx.fillText('4.0', 0, 1);
+    wheelCtx.restore();
+  }
+
+  function renderWheelUI() {
+    document.getElementById('funCoins').textContent = fmtNum(S.coins);
+    document.getElementById('funTickets').textContent = String(S.freeTickets);
+    const paidBtn = document.getElementById('wheelSpinPaidBtn');
+    const freeBtn = document.getElementById('wheelSpinFreeBtn');
+    const canPaid = !wheel.spinning && S.coins >= 100000;
+    paidBtn.className = 'item-btn ' + (canPaid ? 'buy' : 'disabled');
+    paidBtn.textContent = wheel.spinning ? '🌀 КРУТИТСЯ...' : '🎡 КРУТИТЬ • 100 000 🪙';
+
+    if (wheel.spinning) {
+      freeBtn.className = 'item-btn disabled';
+      freeBtn.textContent = '🌀 КРУТИТСЯ...';
+    } else if (S.freeTickets > 0) {
+      freeBtn.className = 'item-btn active';
+      freeBtn.textContent = `🎟️ КРУТИТЬ ПО БИЛЕТУ (${S.freeTickets})`;
+    } else if (S.wheelFreeCd <= 0) {
+      freeBtn.className = 'item-btn equip';
+      freeBtn.textContent = '🎁 БЕСПЛАТНО (ГОТОВО!)';
+    } else {
+      const m = Math.floor(S.wheelFreeCd / 60);
+      const sec = Math.floor(S.wheelFreeCd % 60);
+      freeBtn.className = 'item-btn disabled';
+      freeBtn.textContent = `⏳ БЕСПЛАТНО ЧЕРЕЗ ${m}:${sec < 10 ? '0' : ''}${sec}`;
+    }
+    drawWheel();
+  }
+
+  function applyWheelSector(sec) {
+    let resultText = sec.msg;
+    if (sec.type === 'coins') {
+      grantCoins(sec.val);
+      AudioEngine.bossWin();
+      haptic(true);
+    } else if (sec.type === 'minus') {
+      // Negative balance allowed cleanly on minus money sector!
+      S.coins += sec.val;
+      AudioEngine.hit();
+      haptic(true);
+      if (S.coins < 0) resultText += ` Твой баланс ушёл в минус (${fmtNum(S.coins)} 🪙)!`;
+    } else if (sec.type === 'speed') {
+      S.speedBoostLeft = Math.max(S.speedBoostLeft, sec.val);
+      AudioEngine.legendary();
+      haptic(true);
+    } else if (sec.type === 'tickets') {
+      S.freeTickets += sec.val;
+      AudioEngine.legendary();
+      haptic(true);
+    } else if (sec.type === 'artifact') {
+      const unowned = ARTIFACTS.filter(a => !S.ownedArtifacts.includes(a.id));
+      if (unowned.length > 0) {
+        const picked = unowned[Math.floor(Math.random() * unowned.length)];
+        S.ownedArtifacts.push(picked.id);
+        S.equippedArtifacts.push(picked.id);
+        resultText = `💎 Сектор Артефакта! Получен и экипирован: ${picked.icon} ${picked.name}!`;
+      } else {
+        grantCoins(sec.val);
+        resultText = `💎 Все артефакты уже есть — получаешь компенсацию +${fmtNum(sec.val)} 🪙!`;
+      }
+      AudioEngine.bossWin();
+      haptic(true);
+    } else {
+      AudioEngine.blip();
+    }
+    document.getElementById('wheelStatus').innerHTML = `<b>${resultText}</b>`;
+    showToast('🎡 ' + resultText);
+    saveGame();
+    updateHud();
+    renderWheelUI();
+  }
+
+  function spinWheel(mode) {
+    if (wheel.spinning) return;
+    AudioEngine.unlock();
+    if (mode === 'paid') {
+      if (S.coins < 100000) { showToast('Нужно 100 000 шлейфмонеток для платного вращения!'); return; }
+      S.coins -= 100000;
+    } else if (S.freeTickets > 0) {
+      S.freeTickets -= 1;
+    } else if (S.wheelFreeCd <= 0) {
+      S.wheelFreeCd = 300; // 5 minutes cooldown
+    } else {
+      showToast('Бесплатное вращение ещё перезаряжается!');
+      return;
+    }
+    saveGame();
+    updateHud();
+
+    wheel.spinning = true;
+    renderWheelUI();
+    document.getElementById('wheelStatus').textContent = '🌀 Колесо крутится... Держи кулачки!';
+
+    const n = WHEEL_SECTORS.length;
+    const slice = (Math.PI * 2) / n;
+    const targetIdx = Math.floor(Math.random() * n);
+    // Top pointer is at -PI/2. Sector i center is at angle + (i + 0.5) * slice.
+    // We want finalAngle + (targetIdx + 0.5) * slice === -PI/2 (mod 2PI).
+    const desiredMod = ((-Math.PI / 2 - (targetIdx + 0.5) * slice) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const curMod = ((wheel.angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    let deltaMod = desiredMod - curMod;
+    if (deltaMod < 0) deltaMod += Math.PI * 2;
+    const extraSpins = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+    const jitter = (Math.random() - 0.5) * slice * 0.55;
+    const startAngle = wheel.angle;
+    const totalDelta = extraSpins + deltaMod + jitter;
+    const dur = 4200;
+    const startT = performance.now();
+    let lastSectorTick = -1;
+
+    function anim(now) {
+      const t = clamp((now - startT) / dur, 0, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      wheel.angle = startAngle + totalDelta * ease;
+      const curSec = Math.floor(((((-Math.PI / 2 - wheel.angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) / slice);
+      if (curSec !== lastSectorTick) {
+        lastSectorTick = curSec;
+        AudioEngine.wheelTick();
+      }
+      drawWheel();
+      if (t < 1) {
+        wheel.rafId = requestAnimationFrame(anim);
+      } else {
+        wheel.spinning = false;
+        wheel.rafId = null;
+        const landedIdx = Math.floor(((((-Math.PI / 2 - wheel.angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) / slice) % n;
+        applyWheelSector(WHEEL_SECTORS[landedIdx]);
+      }
+    }
+    wheel.rafId = requestAnimationFrame(anim);
+  }
+
+  document.getElementById('wheelSpinPaidBtn').addEventListener('click', () => spinWheel('paid'));
+  document.getElementById('wheelSpinFreeBtn').addEventListener('click', () => spinWheel('free'));
+
+  function switchFunTab(tab) {
+    stopWashLoop();
+    stopFootballLoop();
+    document.querySelectorAll('#funTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.funtab === tab));
+    document.getElementById('funUnoPanel').classList.toggle('active', tab === 'uno');
+    document.getElementById('funThimblesPanel').classList.toggle('active', tab === 'thimbles');
+    document.getElementById('funWashPanel').classList.toggle('active', tab === 'wash');
+    document.getElementById('funFootballPanel').classList.toggle('active', tab === 'football');
+    document.getElementById('funWheelPanel').classList.toggle('active', tab === 'wheel');
+    document.getElementById('funCoins').textContent = fmtNum(S.coins);
+    document.getElementById('funTickets').textContent = String(S.freeTickets);
+    applyThimblePositions();
+    renderUnoUI();
+    renderThimbleButtons();
+    renderWashUI();
+    drawFootball();
+    renderWheelUI();
+  }
+
   function openFunModal(tab = 'uno') {
     AudioEngine.unlock();
     AudioEngine.blip();
     document.getElementById('unoSabirPortrait').innerHTML = makePortrait('sabir');
     document.getElementById('thimbleTuzPortrait').innerHTML = makePortrait('tuz');
-    document.querySelectorAll('#funTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.funtab === tab));
-    document.getElementById('funUnoPanel').classList.toggle('active', tab === 'uno');
-    document.getElementById('funThimblesPanel').classList.toggle('active', tab === 'thimbles');
-    applyThimblePositions();
-    renderUnoUI();
-    renderThimbleButtons();
+    document.getElementById('washNurislamPortrait').innerHTML = makePortrait('nurislam');
+    document.getElementById('fbTamasekPortrait').innerHTML = makePortrait('tamasek');
+    switchFunTab(tab);
     document.getElementById('funModal').classList.add('open');
   }
 
   function closeFunModal() {
     clearUnoTimers();
     clearThimbleTimers();
+    stopWashLoop();
+    stopFootballLoop();
+    if (wheel.rafId) { cancelAnimationFrame(wheel.rafId); wheel.rafId = null; wheel.spinning = false; }
     if (uno.active) {
       uno.active = false;
       disarmUnoShout();
@@ -4052,19 +5388,12 @@ html, body {
   document.getElementById('closeFunBtn').addEventListener('click', closeFunModal);
   document.getElementById('funTabs').addEventListener('click', (e) => {
     const b = e.target.closest('.tab-btn');
-    if (!b) return;
-    const tab = b.dataset.funtab;
-    document.querySelectorAll('#funTabs .tab-btn').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    document.getElementById('funUnoPanel').classList.toggle('active', tab === 'uno');
-    document.getElementById('funThimblesPanel').classList.toggle('active', tab === 'thimbles');
+    if (!b || wheel.spinning) return;
     AudioEngine.blip();
-    applyThimblePositions();
-    renderUnoUI();
-    renderThimbleButtons();
+    switchFunTab(b.dataset.funtab);
   });
 
-  // ===== ANIMATED CREATOR CREDITS («Титры») =====
+  // ===== ANIMATED CREATOR CREDITS («Титры», inside Settings & after Victory) =====
   function openCredits(isVictory = false, customBadge = '') {
     AudioEngine.unlock();
     const badge = document.getElementById('creditsVictoryBadge');
@@ -4088,10 +5417,16 @@ html, body {
   function closeCredits() {
     AudioEngine.stopCreditsMelody();
     document.getElementById('creditsModal').classList.remove('open');
+    // Room 320 post-credits fix: guarantee smooth gameplay continuation with zero stuck inputs
+    player.stunLeft = 0;
+    player.polishing = false;
+    player.polishHold = 0;
+    joy.dx = 0; joy.dy = 0;
+    gamePaused = false;
+    lastT = performance.now();
+    updateHud();
   }
 
-  document.getElementById('openCreditsBtn').addEventListener('click', () => openCredits(false));
-  document.getElementById('introCreditsBtn').addEventListener('click', () => openCredits(false));
   document.getElementById('closeCreditsBtn').addEventListener('click', closeCredits);
   document.getElementById('creditsDoneBtn').addEventListener('click', closeCredits);
 
@@ -4107,6 +5442,7 @@ html, body {
     document.getElementById('xpBarFill').style.width = xpRatio + '%';
     if (document.getElementById('funModal').classList.contains('open')) {
       document.getElementById('funCoins').textContent = fmtNum(S.coins);
+      document.getElementById('funTickets').textContent = String(S.freeTickets);
     }
     if (document.getElementById('mapModal').classList.contains('open')) {
       document.getElementById('mapCoins').textContent = fmtNum(S.coins);
@@ -4118,10 +5454,13 @@ html, body {
 
     const sock = getSock();
     const trail = getTrail();
-    document.getElementById('gearText').textContent = trail.id === 'none' ? sock.name.split(' ')[0] : `${sock.name.split(' ')[0]} • ${trail.name.split(' ')[0]}`;
+    const hero = getHero();
+    document.getElementById('gearText').textContent = `${hero.badge} ${hero.name.split(' ')[0]} • ${trail.id === 'none' ? sock.name.split(' ')[0] : trail.name.split(' ')[0]}`;
 
     const mapMeta = MAPS.find(m => m.id === world.mapId);
-    document.getElementById('locNameHud').textContent = world.mapId === 'room320' ? '🚪 Тайная комната 320' : (mapMeta ? mapMeta.name : '');
+    document.getElementById('locNameHud').textContent =
+      world.mapId === 'room320' ? '🚪 Тайная комната 320'
+        : (world.mapId === 'school_hall' ? '🎭 Школа — Актовый зал' : (mapMeta ? mapMeta.name : ''));
 
     // Combo
     const cp = document.getElementById('comboPill');
@@ -4137,26 +5476,41 @@ html, body {
     document.getElementById('shinePct').textContent = Math.floor(player.legendaryShine) + '%';
     document.getElementById('shineBarFill').style.width = player.legendaryShine + '%';
 
-    // Yarik timer
+    // Yarik Rare Proc Status (x10)
     const yp = document.getElementById('yarikPill');
     const yt = document.getElementById('yarikTimer');
     if (S.yarikActiveLeft > 0) {
       yp.classList.add('live');
-      yt.textContent = `x20 • ${Math.ceil(S.yarikActiveLeft)}с!`;
+      yt.textContent = `x10 • ${Math.ceil(S.yarikActiveLeft)}с!`;
     } else {
       yp.classList.remove('live');
-      const m = Math.floor(S.yarikCountdown / 60);
-      const sec = Math.floor(S.yarikCountdown % 60);
-      yt.textContent = `${m}:${sec < 10 ? '0' : ''}${sec}`;
+      const pct = Math.round((0.04 + (hero.luckBonus || 0)) * 100);
+      yt.textContent = `${pct}% шанс`;
     }
 
-    // Cutlet active boost
+    // Active temporary buffs (Cutlet, Wash Duel, Wheel Speed)
     const bp = document.getElementById('boostPill');
     if (S.cutletLeft > 0) {
       bp.style.display = 'inline-flex';
       document.getElementById('boostTimer').textContent = Math.ceil(S.cutletLeft) + 'с';
     } else {
       bp.style.display = 'none';
+    }
+
+    const wp = document.getElementById('washBuffPill');
+    if (S.washBuffLeft > 0) {
+      wp.style.display = 'inline-flex';
+      document.getElementById('washBuffTimer').textContent = Math.ceil(S.washBuffLeft) + 'с';
+    } else {
+      wp.style.display = 'none';
+    }
+
+    const sp = document.getElementById('speedBuffPill');
+    if (S.speedBoostLeft > 0) {
+      sp.style.display = 'inline-flex';
+      document.getElementById('speedBuffTimer').textContent = Math.ceil(S.speedBoostLeft) + 'с';
+    } else {
+      sp.style.display = 'none';
     }
 
     // Quick cutlet pill
@@ -4179,7 +5533,7 @@ html, body {
       rb.classList.remove('visible');
     } else {
       bw.classList.remove('visible');
-      if (world.mapId !== 'room320' && S.defeatedBosses.includes(world.mapId)) {
+      if (world.mapId !== 'room320' && world.mapId !== 'school_hall' && S.defeatedBosses.includes(world.mapId)) {
         rb.classList.add('visible');
       } else {
         rb.classList.remove('visible');
@@ -4194,8 +5548,6 @@ html, body {
     const cdH = document.getElementById('cdHeli');
     if (player.heliCd > 0) { cdH.classList.add('active'); cdH.textContent = Math.ceil(player.heliCd) + 'с'; }
     else cdH.classList.remove('active');
-
-    document.getElementById('soundBtn').textContent = S.soundOn ? '🔊' : '🔇';
   }
 
   // =========================================================================
@@ -4210,21 +5562,21 @@ html, body {
   let gamePaused = false;
 
   function step(dt) {
-    // Yarik Event Timers
+    // Yarik Event Active Timer (NO 10-minute auto-timer; rare % chance only!)
     if (S.yarikActiveLeft > 0) {
       S.yarikActiveLeft -= dt;
       if (S.yarikActiveLeft <= 0) {
         S.yarikActiveLeft = 0;
         world.yarikEntity = null;
         document.getElementById('yarikBorder').classList.remove('active');
-        showToast('⚡ Ярик-ивент завершён! Следующий через 10 минут.');
+        showToast('⚡ Ярик-ивент завершён! Продолжай шлифовать ради нового редкого шанса x10!');
       }
-    } else {
-      S.yarikCountdown -= dt;
-      if (S.yarikCountdown <= 0) triggerYarikEvent();
     }
 
     if (S.cutletLeft > 0) S.cutletLeft = Math.max(0, S.cutletLeft - dt);
+    if (S.washBuffLeft > 0) S.washBuffLeft = Math.max(0, S.washBuffLeft - dt);
+    if (S.speedBoostLeft > 0) S.speedBoostLeft = Math.max(0, S.speedBoostLeft - dt);
+    if (S.wheelFreeCd > 0) S.wheelFreeCd = Math.max(0, S.wheelFreeCd - dt);
 
     // Passive armor regen (Shamiburger / Secret Armor)
     const armor = getArmor();
@@ -4242,6 +5594,7 @@ html, body {
     if (player.legKick > 0) player.legKick = Math.max(0, player.legKick - dt);
     if (player.invuln > 0) player.invuln = Math.max(0, player.invuln - dt);
     if (player.stunLeft > 0) player.stunLeft = Math.max(0, player.stunLeft - dt);
+    if (player.stunImmunity > 0) player.stunImmunity = Math.max(0, player.stunImmunity - dt);
     if (player.comboTimer > 0) {
       player.comboTimer -= dt;
       if (player.comboTimer <= 0) player.combo = 0;
@@ -4257,10 +5610,11 @@ html, body {
     if (ilen > 1) { ix /= ilen; iy /= ilen; }
 
     // Movement
-    let baseSpd = 215 * (1 + S.skills.speed * 0.10);
+    let baseSpd = 215 * (1 + S.skills.speed * 0.10) * getHero().speedMult;
     if (pet && pet.id === 'shamiburger') baseSpd *= 1.22;
     if (pet && pet.id === 'ball') baseSpd *= 1.35;
     if (S.cutletLeft > 0) baseSpd *= 1.4;
+    if (S.speedBoostLeft > 0) baseSpd *= 1.5;
     if (player.polishing) baseSpd *= 0.62;
 
     if (player.stunLeft > 0) {
@@ -4273,13 +5627,15 @@ html, body {
       player.vy = player.dashDirY * dSpd;
       // Dash hits enemies along path
       for (const n of world.npcs) {
+        if (n.respawnTimer > 0) continue;
         if (n.polishedCd <= 0 && dist(player.x, player.y, n.x, n.y) < 48) {
           n.polishedCd = 1.2;
           n.stun = 1.1;
           n.emoji = '👟'; n.emojiTimer = 1.2;
-          const mapMeta = MAPS.find(m => m.id === world.mapId);
+          const mapMeta = MAPS.find(m => m.id === (world.mapId === 'school_hall' ? 'school' : world.mapId));
           const val = Math.round((mapMeta ? mapMeta.coinBase : 100) * 1.5 * n.mult * getGlobalCoinMult(false, true));
           spawnCoins(n.x, n.y, val, 4);
+          if (n.maxHp > 0) damageFighterNpc(n, 36 + S.skills.dash * 6, false);
           addCombo();
         }
       }
@@ -4351,12 +5707,14 @@ html, body {
         const hRad = getActionRadius() * 1.85;
         world.rings.push({ x: player.x, y: player.y, r: 22, maxR: hRad, color: '#d946ef', life: 0.25, maxLife: 0.25 });
         for (const n of world.npcs) {
+          if (n.respawnTimer > 0) continue;
           if (dist(player.x, player.y, n.x, n.y) <= hRad + n.r) {
             n.shine = 1; n.emoji = '✨'; n.emojiTimer = 1.6; n.stun = 0.8;
-            const mapMeta = MAPS.find(m => m.id === world.mapId);
+            const mapMeta = MAPS.find(m => m.id === (world.mapId === 'school_hall' ? 'school' : world.mapId));
             const val = Math.round((mapMeta ? mapMeta.coinBase : 140) * 1.8 * n.mult * getGlobalCoinMult(true, false));
             spawnCoins(n.x, n.y, val, 3);
             addBurst(n.x, n.y, '#e879f9', 6, 110);
+            if (n.maxHp > 0) damageFighterNpc(n, 48 * getTrail().polishMult, true);
             addCombo();
           }
         }
@@ -4401,9 +5759,20 @@ html, body {
       world.yarikEntity.y += (yty - world.yarikEntity.y) * dt * 4;
     }
 
-    // NPCs AI
+    // NPCs AI (with tougher fighters + respawn timer)
     const stealthFactor = Math.max(0.35, 1 - S.skills.stealth * 0.065);
     for (const n of world.npcs) {
+      if (n.respawnTimer > 0) {
+        n.respawnTimer -= dt;
+        if (n.respawnTimer <= 0) {
+          n.hp = n.maxHp;
+          n.x = n.startX;
+          n.y = n.startY;
+          n.shine = 0;
+          n.stun = 0;
+        }
+        continue;
+      }
       if (n.polishedCd > 0) n.polishedCd -= dt;
       if (n.shine > 0) n.shine = Math.max(0, n.shine - dt * 0.08);
       if (n.emojiTimer > 0) {
@@ -4427,10 +5796,10 @@ html, body {
           n.vx = Math.cos(ang) * spd;
           n.vy = Math.sin(ang) * spd;
           n.attackCd -= dt;
-          if (dP < 46 && n.attackCd <= 0) {
+          if (dP < 42 && n.attackCd <= 0) {
             n.attackCd = n.behavior === 'gladiator' ? 1.35 : 1.45;
             n.emoji = '❗'; n.emojiTimer = 0.9;
-            hurtPlayer(n.behavior === 'gladiator' ? 26 : 20, false);
+            hurtPlayer(n.behavior === 'gladiator' ? 30 : 24, false);
           }
         } else {
           if (n.aiTimer <= 0) {
@@ -4460,21 +5829,21 @@ html, body {
       if (p.shine > 0) p.shine = Math.max(0, p.shine - dt * 0.12);
     }
 
-    // Boss AI (Hardcore 3.0: faster patrol, wider vision cone, heavier hits)
+    // Boss AI (Update 4.0: strict 7s stun cooldown & smaller fair attack radius!)
     const b = world.boss;
     if (b && b.hp > 0) {
       if (b.shineFlash > 0) b.shineFlash -= dt;
       if (b.speechTimer > 0) b.speechTimer -= dt;
+      if (b.stunCd > 0) b.stunCd = Math.max(0, b.stunCd - dt);
       if (b.stun > 0) {
         b.stun -= dt;
       } else {
         const dP = dist(b.x, b.y, player.x, player.y);
         const angToP = Math.atan2(player.y - b.y, player.x - b.x);
-        const viewRange = (b.id === 'dezhurny' ? 325 : 420) * stealthFactor;
-        const viewCone = (b.id === 'dezhurny' ? 1.15 : 2.0) * stealthFactor;
+        const viewRange = (b.id === 'dezhurny' ? 255 : 420) * stealthFactor;
+        const viewCone = (b.id === 'dezhurny' ? 0.95 : 2.0) * stealthFactor;
 
         if (b.id === 'dezhurny') {
-          // Faster sweeping patrol with wider vision cone
           b.aiTimer += dt;
           b.facing = Math.sin(b.aiTimer * 1.25) * 1.65 + Math.PI;
           b.x += Math.cos(b.aiTimer * 0.95) * 78 * dt;
@@ -4483,17 +5852,18 @@ html, body {
           if (dP < viewRange && angleDiff(b.facing, angToP) < viewCone) {
             b.attackCd -= dt;
             if (b.attackCd <= 0) {
-              b.attackCd = 1.15;
+              b.attackCd = 1.25;
               b.speech = 'А НУ СТОЯТЬ!'; b.speechTimer = 1.2;
-              hurtPlayer(24, true, 1.15);
+              const canStun = b.stunCd <= 0;
+              if (canStun) b.stunCd = 7.0;
+              hurtPlayer(26, canStun, 1.15);
             }
           }
         } else {
-          // Active chase & attack bosses
-          const chaseSpd = b.id === 'tamasek' ? 172 : (b.id === 'sabir' ? 168 : 138);
+          const chaseSpd = b.id === 'tamasek' ? 168 : (b.id === 'sabir' ? 164 : 136);
           if (dP < 640 || world.mapId === 'room320') {
             b.facing = angToP;
-            if (dP > 50) {
+            if (dP > 52) {
               b.x += Math.cos(angToP) * chaseSpd * dt;
               b.y += Math.sin(angToP) * chaseSpd * dt;
               resolveWallCollisions(b, b.r);
@@ -4504,12 +5874,16 @@ html, body {
             }
             if (b.attackCd <= 0) {
               b.telegraph = 0;
-              b.attackCd = b.id === 'tamasek' ? 1.55 : (b.id === 'sabir' ? 1.75 : 1.9);
-              const hitRad = b.id === 'tamasek' ? 136 : 108;
-              world.rings.push({ x: b.x, y: b.y, r: 16, maxR: hitRad, color: '#ef4444', life: 0.35, maxLife: 0.35 });
+              b.attackCd = b.id === 'tamasek' ? 1.65 : (b.id === 'sabir' ? 1.80 : 1.95);
+              // Reduced fair attack radius so players can dodge with Dash!
+              const hitRad = b.id === 'tamasek' ? 92 : (b.id === 'sabir' ? 78 : 74);
+              world.rings.push({ x: b.x, y: b.y, r: 14, maxR: hitRad, color: '#ef4444', life: 0.35, maxLife: 0.35 });
               if (dP <= hitRad) {
-                const dmg = b.id === 'tamasek' ? 85 : (b.id === 'sabir' ? 70 : 34);
-                hurtPlayer(dmg, b.id === 'tamasek' || b.id === 'sabir', b.id === 'tamasek' ? 2.4 : 1.25);
+                const dmg = b.id === 'tamasek' ? 88 : (b.id === 'sabir' ? 74 : 38);
+                const wantsStun = (b.id === 'tamasek' || b.id === 'sabir');
+                const canStun = wantsStun && b.stunCd <= 0;
+                if (canStun) b.stunCd = 7.0;
+                hurtPlayer(dmg, canStun, b.id === 'tamasek' ? 1.85 : 1.2);
               }
               if (b.id === 'tamasek') {
                 b.speech = Math.random() < 0.55 ? 'НЕЕЕЕЕЕЕТ!' : 'СДАЮСЬ!';
@@ -4566,13 +5940,27 @@ html, body {
       if (world.floatTexts[i].life <= 0) world.floatTexts.splice(i, 1);
     }
 
-    // Contextual interactions (Nurik, Tuz, Timur, Door 320)
+    // Contextual interactions (Story NPCs, Portals, UNO Table, Football Pitch, Door 320)
     currentInteract = null;
     for (const sn of world.storyNpcs) {
       if (dist(player.x, player.y, sn.x, sn.y) < 78) {
-        currentInteract = { type: sn.id, label: sn.id === 'tuz' ? '🛒 Открыть «Шкаф Туза»' : `💬 Поговорить: ${sn.name}` };
+        let lbl = `💬 Поговорить: ${sn.name}`;
+        if (sn.id === 'tuz') lbl = '🛒 Открыть «Шкаф Туза»';
+        else if (sn.id === 'nurislam') lbl = '🧦 Умывашка носком: Нурислам';
+        else if (sn.id === 'k_arslan') lbl = '⭐ Квесты и советы: К. Арслан';
+        else if (sn.id === 'sabir_room') lbl = '👑 Сабир (Комната 321 • УНО)';
+        currentInteract = { type: sn.id, label: lbl };
         break;
       }
+    }
+    if (!currentInteract && world.hallDoor && dist(player.x, player.y, world.hallDoor.x, world.hallDoor.y) < 82) {
+      currentInteract = { type: 'hall_door', label: '🎭 Войти в Актовый зал Школы!' };
+    }
+    if (!currentInteract && world.hallExitDoor && dist(player.x, player.y, world.hallExitDoor.x, world.hallExitDoor.y) < 82) {
+      currentInteract = { type: 'hall_exit', label: '🏫 Выйти в Школьный коридор' };
+    }
+    if (!currentInteract && world.footballPitch && dist(player.x, player.y, world.footballPitch.x, world.footballPitch.y) < 92) {
+      currentInteract = { type: 'football_pitch', label: '⚽ Играть в «Таймасов футбол»!' };
     }
     if (!currentInteract && world.unoTable && dist(player.x, player.y, world.unoTable.x, world.unoTable.y) < 88) {
       currentInteract = {
@@ -4583,7 +5971,9 @@ html, body {
     if (!currentInteract && world.door320 && dist(player.x, player.y, world.door320.x, world.door320.y) < 84) {
       currentInteract = {
         type: 'door320',
-        label: allMainBossesDone() ? '🚪 Войти в Тайную комнату 320!' : `🔒 Комната 320 (${S.defeatedBosses.length}/7 боссов)`
+        label: allMainBossesDone()
+          ? (S.room320Cleared ? '🚪 Комната 320 (Реванш с Тамасеком)' : '🚪 Войти в Тайную комнату 320!')
+          : `🔒 Комната 320 (${S.defeatedBosses.length}/7 боссов)`
       };
     }
     const iBtn = document.getElementById('ctxInteractBtn');
@@ -4903,6 +6293,48 @@ html, body {
       ctx.restore();
     }
 
+    // School -> Auditorium Portal & Exit Portal
+    if (world.hallDoor) {
+      const hd = world.hallDoor;
+      ctx.save();
+      ctx.fillStyle = '#7e22ce';
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 3.5;
+      ctx.shadowColor = '#f472b6'; ctx.shadowBlur = 16;
+      ctx.beginPath(); ctx.roundRect(hd.x - 42, hd.y - 34, 84, 68, 12); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#fde047'; ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🎭 АКТОВЫЙ', hd.x, hd.y - 4);
+      ctx.fillText('ЗАЛ ▶', hd.x, hd.y + 12);
+      ctx.restore();
+    }
+    if (world.hallExitDoor) {
+      const he = world.hallExitDoor;
+      ctx.save();
+      ctx.fillStyle = '#0f766e';
+      ctx.strokeStyle = '#6ee7b7';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.roundRect(he.x - 40, he.y - 34, 80, 68, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ecfdf5'; ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('◀ ВЫХОД', he.x, he.y - 4);
+      ctx.fillText('В ШКОЛУ', he.x, he.y + 12);
+      ctx.restore();
+    }
+    if (world.footballPitch) {
+      const fp = world.footballPitch;
+      ctx.save();
+      ctx.fillStyle = '#15803d';
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(fp.x - 62, fp.y - 36, 124, 72, 10); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(fp.x, fp.y - 36); ctx.lineTo(fp.x, fp.y + 36); ctx.stroke();
+      ctx.beginPath(); ctx.arc(fp.x, fp.y, 14, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('⚽ ТАЙМАСОВ ФУТБОЛ', fp.x, fp.y - 44);
+      ctx.restore();
+    }
+
     // 3. Interactive Furniture / Props
     for (const p of world.props) {
       ctx.save();
@@ -4913,12 +6345,13 @@ html, body {
         bed: '#6366f1', nightstand: '#92400e', table: '#b45309', sofa: '#db2777',
         locker: '#475569', board: '#14532d', desk: '#ca8a04', bench: '#a16207',
         stove: '#dc2626', basin: '#0ea5e9', stairs: '#64748b', lamp: '#fde047',
-        pillar: '#7e22ce', wardrobe: '#78350f'
+        pillar: '#7e22ce', wardrobe: '#78350f',
+        stage: '#92400e', curtain: '#991b1b', mic: '#cbd5e1', seat_row: '#7f1d1d'
       };
       ctx.fillStyle = colMap[p.type] || '#64748b';
       ctx.strokeStyle = p.shine > 0.2 ? '#fde047' : '#000';
       ctx.lineWidth = p.shine > 0.2 ? 3 : 2.2;
-      if (p.type === 'basin' || p.type === 'lamp') {
+      if (p.type === 'basin' || p.type === 'lamp' || p.type === 'mic') {
         ctx.beginPath();
         ctx.arc(p.x + p.w / 2, p.y + p.h / 2, p.w / 2, 0, Math.PI * 2);
         ctx.fill(); ctx.stroke();
@@ -4928,6 +6361,9 @@ html, body {
           grad.addColorStop(1, 'rgba(253,224,71,0)');
           ctx.fillStyle = grad;
           ctx.beginPath(); ctx.arc(p.x + p.w / 2, p.y + p.h / 2, 110, 0, Math.PI * 2); ctx.fill();
+        } else if (p.type === 'mic') {
+          ctx.font = '18px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('🎤', p.x + p.w / 2, p.y + p.h / 2 + 1);
         }
       } else {
         ctx.beginPath();
@@ -4940,6 +6376,16 @@ html, body {
           ctx.strokeStyle = 'rgba(0,0,0,0.45)';
           for (let sx2 = p.x + 18; sx2 < p.x + p.w - 10; sx2 += 18) {
             ctx.beginPath(); ctx.moveTo(sx2, p.y); ctx.lineTo(sx2, p.y + p.h); ctx.stroke();
+          }
+        } else if (p.type === 'seat_row') {
+          ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+          for (let sx2 = p.x + 48; sx2 < p.x + p.w - 12; sx2 += 48) {
+            ctx.beginPath(); ctx.moveTo(sx2, p.y + 4); ctx.lineTo(sx2, p.y + p.h - 4); ctx.stroke();
+          }
+        } else if (p.type === 'curtain') {
+          ctx.fillStyle = '#dc2626';
+          for (let cx2 = p.x + 10; cx2 < p.x + p.w - 8; cx2 += 18) {
+            ctx.fillRect(cx2, p.y + 4, 8, p.h - 8);
           }
         }
       }
@@ -4995,13 +6441,13 @@ html, body {
       ctx.restore();
     }
 
-    // 6. Boss Vision Cone / Telegraph
+    // 6. Boss Vision Cone / Telegraph (synced with 4.0 smaller fair attack radius!)
     const b = world.boss;
     if (b && b.hp > 0) {
       if (b.id === 'dezhurny') {
         const stealthFactor = Math.max(0.35, 1 - S.skills.stealth * 0.065);
-        const vr = 325 * stealthFactor;
-        const vc = 1.15 * stealthFactor;
+        const vr = 255 * stealthFactor;
+        const vc = 0.95 * stealthFactor;
         ctx.save();
         ctx.fillStyle = 'rgba(250, 204, 21, 0.24)';
         ctx.beginPath();
@@ -5012,7 +6458,7 @@ html, body {
         ctx.restore();
       }
       if (b.telegraph > 0) {
-        const hitRad = b.id === 'tamasek' ? 136 : 108;
+        const hitRad = b.id === 'tamasek' ? 92 : (b.id === 'sabir' ? 78 : 74);
         ctx.save();
         ctx.fillStyle = `rgba(239,68,68,${0.14 + b.telegraph * 0.28})`;
         ctx.strokeStyle = '#ef4444';
@@ -5024,16 +6470,19 @@ html, body {
 
     // 7. Story NPCs
     for (const sn of world.storyNpcs) {
+      const ico = sn.id === 'tuz' ? '🛒' : (sn.id === 'nurislam' ? '🧦' : (sn.id === 'k_arslan' ? '⭐' : (sn.id === 'sabir_room' ? '👑' : '💬')));
       drawCharacter(sn.x, sn.y, 20, sn.color, '#f5c6a5', Math.PI * 0.5, performance.now() * 0.004, {
+        hat: sn.id === 'sabir_room' ? 'crown' : null,
         label: sn.name,
         labelColor: '#fde047',
         auraColor: sn.color,
-        emoji: sn.id === 'tuz' ? '🛒' : '💬'
+        emoji: ico
       });
     }
 
-    // 8. Map NPCs & Fighters
+    // 8. Map NPCs & Tough Fighters (with HP bars)
     for (const n of world.npcs) {
+      if (n.respawnTimer > 0) continue;
       drawCharacter(n.x, n.y, n.r, n.color, n.behavior === 'fishmage' ? '#bae6fd' : '#f5c6a5', n.facing, performance.now() * 0.008, {
         hat: n.behavior === 'fishmage' ? 'fishmage' : (n.behavior === 'gladiator' ? 'gladiator' : null),
         shine: n.shine,
@@ -5041,6 +6490,14 @@ html, body {
         emoji: n.emoji,
         label: n.name
       });
+      if (n.maxHp > 0 && n.hp < n.maxHp) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(0,0,0,0.68)';
+        ctx.fillRect(n.x - 22, n.y - n.r - 22, 44, 6);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(n.x - 21, n.y - n.r - 21, 42 * clamp(n.hp / n.maxHp, 0, 1), 4);
+        ctx.restore();
+      }
     }
 
     // 9. Boss
@@ -5072,29 +6529,31 @@ html, body {
       ctx.restore();
     }
 
-    // 11. Yarik Event Companion
+    // 11. Yarik Event Companion (x10)
     if (world.yarikEntity) {
       const ye = world.yarikEntity;
       drawCharacter(ye.x, ye.y, 21, '#facc15', '#fde68a', player.facing, ye.phase, {
         hat: 'crown',
         auraColor: '#fde047',
-        label: '⚡ ЯРИК x20!',
+        label: '⚡ ЯРИК x10!',
         labelColor: '#fde047',
         emoji: '🔥'
       });
     }
 
-    // 12. Player
+    // 12. Player (Uses selected playable hero №1–№4)
     const trail = getTrail();
-    drawCharacter(player.x, player.y, 20, '#10b981', '#f5c6a5', player.facing, player.walkPhase, {
+    const activeHero = getHero();
+    drawCharacter(player.x, player.y, 20, activeHero.bodyColor, '#f5c6a5', player.facing, player.walkPhase, {
+      hat: activeHero.hasCrown ? 'crown' : null,
       legKick: player.legKick,
       legMode: player.legMode,
       heliActive: player.heliActive,
       heliAngle: player.heliAngle,
       stun: player.stunLeft,
-      auraColor: trail.id !== 'none' ? trail.glow : (S.cutletLeft > 0 ? '#fb923c' : null),
-      label: 'ТЫ',
-      labelColor: '#6ee7b7'
+      auraColor: activeHero.hasCrown ? '#fde047' : (trail.id !== 'none' ? trail.glow : (S.cutletLeft > 0 ? '#fb923c' : null)),
+      label: `${activeHero.badge} ${activeHero.name.split(' ')[0]}`,
+      labelColor: activeHero.hasCrown ? '#fde047' : '#6ee7b7'
     });
 
     // 13. Flying Coins
@@ -5150,14 +6609,25 @@ html, body {
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
     if (!gamePaused) {
+      const funOpen = document.getElementById('funModal').classList.contains('open');
       const modalOpen =
         document.getElementById('introModal').classList.contains('open') ||
         document.getElementById('shopModal').classList.contains('open') ||
         document.getElementById('mapModal').classList.contains('open') ||
-        document.getElementById('funModal').classList.contains('open') ||
+        document.getElementById('heroModal').classList.contains('open') ||
+        document.getElementById('settingsModal').classList.contains('open') ||
+        funOpen ||
         document.getElementById('creditsModal').classList.contains('open') ||
         document.getElementById('dialogOverlay').classList.contains('open');
-      if (!modalOpen) step(dt);
+      if (!modalOpen) {
+        step(dt);
+      } else if (funOpen && S.wheelFreeCd > 0) {
+        S.wheelFreeCd = Math.max(0, S.wheelFreeCd - dt);
+        if (document.getElementById('funWheelPanel').classList.contains('active') && !wheel.spinning) {
+          hudAccum += dt;
+          if (hudAccum >= 0.45) { hudAccum = 0; renderWheelUI(); }
+        }
+      }
       render();
     }
     requestAnimationFrame(loop);
@@ -5178,7 +6648,7 @@ html, body {
     AudioEngine.resume();
   };
   window.__onBackPressed = () => {
-    const modals = ['creditsModal', 'funModal', 'dialogOverlay', 'shopModal', 'mapModal'];
+    const modals = ['creditsModal', 'funModal', 'dialogOverlay', 'heroModal', 'settingsModal', 'shopModal', 'mapModal'];
     for (const id of modals) {
       const el = document.getElementById(id);
       if (el && el.classList.contains('open')) {
@@ -5208,7 +6678,7 @@ html, body {
   });
 
   if (S.yarikActiveLeft > 0) document.getElementById('yarikBorder').classList.add('active');
-  buildWorld(MAPS.some(m => m.id === S.currentMap) ? S.currentMap : 'dorm3');
+  buildWorld((S.currentMap === 'school_hall' || MAPS.some(m => m.id === S.currentMap)) ? S.currentMap : 'dorm3');
   updateHud();
 
   if (!S.introSeen) {

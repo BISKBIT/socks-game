@@ -880,6 +880,291 @@ html, body {
 .tag.boss-ok { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
 .tag.boss-live { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
 .tag.drop { background: rgba(250, 204, 21, 0.22); color: #fde047; }
+.tag.lock { background: rgba(244, 63, 94, 0.26); color: #fda4af; }
+
+/* Update 3.0 HUD buttons & Shleif Level pill */
+.btn-fun { background: linear-gradient(180deg, #ec4899, #9d174d); color: #fff; }
+.btn-credits { background: linear-gradient(180deg, #f59e0b, #78350f); color: #fff; }
+.bar-fill.xp { background: linear-gradient(90deg, #f59e0b, #fde047); }
+.hud-pill.lvl { border-color: rgba(250, 204, 21, 0.55); }
+.intro-footer-row { display: flex; gap: 8px; width: 100%; }
+.intro-footer-row .cta-big { flex: 1; }
+.cta-secondary {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #facc15;
+  background: linear-gradient(180deg, #312e81, #1e1b4b);
+  color: #fde047;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  min-height: 48px;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+}
+.cta-secondary:active { transform: translateY(2px); }
+
+/* Entertainment Modal (UNO & Thimbles) */
+.fun-panel { display: none; flex-direction: column; gap: 10px; }
+.fun-panel.active { display: flex; }
+.bet-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bet-btn {
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  min-height: 36px;
+}
+.bet-btn.active {
+  background: #facc15;
+  color: #111827;
+  border-color: #fef08a;
+}
+.uno-table {
+  background: radial-gradient(circle at center, #14532d 0%, #052e16 100%);
+  border: 3px solid #facc15;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+.uno-opp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.uno-backs { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.uno-back {
+  width: 28px;
+  height: 40px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #111827, #dc2626);
+  border: 2px solid #fde047;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 900;
+  color: #fde047;
+}
+.uno-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 6px 0;
+  flex-wrap: wrap;
+}
+.uno-card {
+  width: 60px;
+  height: 88px;
+  border-radius: 11px;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+  user-select: none;
+}
+.uno-card.c-red { background: linear-gradient(145deg, #ef4444, #991b1b); }
+.uno-card.c-blue { background: linear-gradient(145deg, #3b82f6, #1d4ed8); }
+.uno-card.c-green { background: linear-gradient(145deg, #22c55e, #15803d); }
+.uno-card.c-yellow { background: linear-gradient(145deg, #facc15, #ca8a04); color: #111; text-shadow: none; }
+.uno-card.c-wild { background: conic-gradient(#ef4444 0 90deg, #3b82f6 90deg 180deg, #22c55e 180deg 270deg, #facc15 270deg 360deg); }
+.uno-card.playable { transform: translateY(-6px); box-shadow: 0 0 14px rgba(253, 224, 71, 0.85), 0 6px 12px rgba(0, 0, 0, 0.5); }
+.uno-card.dimmed { opacity: 0.48; cursor: not-allowed; }
+.uno-card .u-big { font-size: 24px; line-height: 1; }
+.uno-card .u-sub { font-size: 9px; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.3px; }
+.uno-deck-btn {
+  width: 64px;
+  height: 88px;
+  border-radius: 11px;
+  border: 3px dashed #fde047;
+  background: linear-gradient(145deg, #1e1b4b, #0f172a);
+  color: #fde047;
+  font-weight: 900;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.uno-hand {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 4px 6px;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+}
+.uno-shout-btn {
+  display: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 3px solid #fef08a;
+  background: linear-gradient(180deg, #ef4444, #991b1b);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  animation: unoPulse 0.45s infinite alternate;
+}
+.uno-shout-btn.active { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+@keyframes unoPulse { from { transform: scale(1); } to { transform: scale(1.07); } }
+.uno-color-picker {
+  display: none;
+  background: rgba(15, 11, 30, 0.94);
+  border: 2px solid #fde047;
+  border-radius: 12px;
+  padding: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.uno-color-picker.open { display: flex; }
+.uno-col-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  font-weight: 900;
+  font-size: 12px;
+  color: #fff;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+/* Thimbles Arena */
+.thimble-stage {
+  background: radial-gradient(circle at center, #3b1c5a 0%, #160a28 100%);
+  border: 3px solid #a855f7;
+  border-radius: 16px;
+  padding: 16px 10px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.thimble-track {
+  position: relative;
+  width: 288px;
+  max-width: 100%;
+  height: 126px;
+}
+.thimble-cup-slot {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  width: 86px;
+  height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transition: transform 0.24s cubic-bezier(0.34, 1.3, 0.64, 1);
+  cursor: pointer;
+}
+.thimble-coin {
+  position: absolute;
+  bottom: 8px;
+  font-size: 28px;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+.thimble-coin.show { opacity: 1; }
+.thimble-cup {
+  width: 68px;
+  height: 68px;
+  border-radius: 22px 22px 8px 8px;
+  background: linear-gradient(145deg, #f59e0b, #b45309 65%, #78350f);
+  border: 3px solid #fef08a;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  transition: transform 0.25s ease;
+  position: relative;
+  z-index: 2;
+}
+.thimble-cup-slot.lifted .thimble-cup { transform: translateY(-34px) rotate(-6deg); }
+
+/* Animated Creator Credits Modal */
+.credits-card {
+  background: radial-gradient(circle at top, #2e1065 0%, #090616 70%, #05030b 100%) !important;
+  border-color: #fde047 !important;
+  overflow: hidden;
+}
+.credits-viewport {
+  position: relative;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 240px;
+  padding: 18px 14px 28px;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  background-image:
+    radial-gradient(2px 2px at 18% 22%, rgba(253, 224, 71, 0.75), transparent),
+    radial-gradient(2px 2px at 82% 18%, rgba(56, 189, 248, 0.75), transparent),
+    radial-gradient(2px 2px at 65% 55%, rgba(244, 114, 182, 0.65), transparent),
+    radial-gradient(2px 2px at 26% 78%, rgba(253, 224, 71, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 50% 35%, rgba(255, 255, 255, 0.6), transparent);
+}
+.credits-roll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  animation: creditsRise 1.1s ease-out both;
+}
+@keyframes creditsRise {
+  0% { opacity: 0; transform: translateY(42px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.credit-person {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(250, 204, 21, 0.45);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.14);
+}
+.credit-role {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #93c5fd;
+  margin-bottom: 4px;
+}
+.credit-name {
+  font-size: 24px;
+  font-weight: 900;
+  color: #fde047;
+  text-shadow: 0 2px 12px rgba(250, 204, 21, 0.55);
+}
 
 /* Portrait compact adjustments */
 @media (max-width: 520px) {
@@ -887,6 +1172,7 @@ html, body {
   .hud-btn { font-size: 11px; padding: 4px 8px; min-height: 32px; }
   .bar-box { min-width: 96px; }
   .intro-hero { grid-template-columns: 1fr; }
+  .intro-footer-row { flex-direction: column; }
   #joystickZone { width: 132px; height: 132px; left: calc(var(--sal) + 8px); bottom: calc(var(--sab) + 12px); }
   #actionCluster { width: 164px; height: 158px; right: calc(var(--sar) + 8px); bottom: calc(var(--sab) + 12px); }
   #btnPolish { width: 76px; height: 76px; }
@@ -913,6 +1199,13 @@ html, body {
   <div class="hud-row">
     <div class="hud-group">
       <div class="hud-pill gold" id="coinPill">🪙 <span id="coinVal">0</span></div>
+      <div class="hud-pill lvl" id="lvlPill">
+        <span>⭐</span>
+        <div class="bar-box" style="min-width:86px">
+          <div class="bar-label"><span>Ур. <b id="lvlVal">1</b></span><span id="xpPct">0%</span></div>
+          <div class="bar-track"><div class="bar-fill xp" id="xpBarFill"></div></div>
+        </div>
+      </div>
       <div class="hud-pill" id="armorPill">
         <span>🛡️</span>
         <div class="bar-box">
@@ -924,8 +1217,10 @@ html, body {
     </div>
     <div class="hud-group">
       <div class="hud-pill yarik" id="yarikPill">⚡ Ярик: <span id="yarikTimer">10:00</span></div>
+      <button class="hud-btn btn-fun" id="openFunBtn">🎲 Развлечения</button>
       <button class="hud-btn btn-map" id="openMapBtn">🗺️ Карта</button>
       <button class="hud-btn btn-shop" id="openShopBtn">🛒 Шкаф Туза</button>
+      <button class="hud-btn btn-credits" id="openCreditsBtn">🎬 Титры</button>
       <button class="hud-btn btn-sound" id="soundBtn" aria-label="Звук">🔊</button>
     </div>
   </div>
@@ -1019,8 +1314,8 @@ html, body {
 <div class="modal-backdrop" id="introModal">
   <div class="modal-card">
     <div class="modal-header">
-      <div class="modal-title">🧦 ШЛЕЙФ СИМУЛЯТОР 2.0</div>
-      <span class="tag drop">GTA ARCADE EDITION</span>
+      <div class="modal-title">🧦 ШЛЕЙФ СИМУЛЯТОР 3.0</div>
+      <span class="tag drop">ХАРДКОР • МИНИ-ИГРЫ</span>
     </div>
     <div class="modal-scroll">
       <div class="intro-hero">
@@ -1028,7 +1323,7 @@ html, body {
           <div class="portrait-frame" id="introSabir" style="width:68px;height:68px"></div>
           <div>
             <div style="font-weight:900;color:#fde047">САБИР</div>
-            <div style="font-size:11px;color:#cbd5e1">Главный Шлифованный Босс. Загадал желание после победы в УНО.</div>
+            <div style="font-size:11px;color:#cbd5e1">Главный Шлифованный Босс. Загадал желание после победы в УНО — и готов сыграть с тобой 1 на 1!</div>
           </div>
         </div>
         <div class="intro-char-card">
@@ -1040,13 +1335,16 @@ html, body {
         </div>
       </div>
       <div class="intro-story" style="margin-bottom:0">
-        <b>ПРЕДЫСТОРИЯ:</b><br>
+        <b>ПРЕДЫСТОРИЯ (ОБНОВЛЕНИЕ 3.0):</b><br>
         Сабир и Нурик рубились в карты <b>УНО</b> на 3-м этаже общаги. Нурик словил +4 и проиграл, а Сабир загадал безумное желание — <b>чтобы всё вокруг стало «шлифованным»!</b><br><br>
-        Теперь Сабир восседает на финальной арене <b>МК</b> как <b>Главный Шлифованный Босс</b>, а Нурик помогает тебе советами. Хватай свой носок, бегай по 7 локациям, <b>меть</b> и <b>шлифуй</b> всё до <b>Легендарного блеска</b>, закупайся в «Шкафе Туза» и открой тайну <b>комнаты 320</b>!
+        В обновлении <b>3.0 Хардкор</b> экономика стала суровее, враги и боссы опаснее, а локации открываются строго по уровню шлейфа и монетам. Зарабатывай на комбо, артефактах или заглядывай в <b>«Развлечения»</b> (<b>УНО с Сабиром</b> и <b>Напёрстки у Туза</b>)!
       </div>
     </div>
     <div class="modal-footer">
-      <button class="cta-big" id="startGameBtn">🔥 НАЧАТЬ ШЛИФОВКУ!</button>
+      <div class="intro-footer-row">
+        <button class="cta-big" id="startGameBtn">🔥 НАЧАТЬ ШЛИФОВКУ!</button>
+        <button class="cta-secondary" id="introCreditsBtn">🎬 Титры</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1065,7 +1363,7 @@ html, body {
       <div class="portrait-frame" id="shopTuzPortrait" style="width:56px;height:56px"></div>
       <div>
         <div style="font-weight:900;color:#fde047;font-size:13px">ТУЗ • БАРЫГА ШЛЕЙФ-ТОВАРАМИ</div>
-        <div id="tuzQuote" style="font-size:12px;color:#e2e8f0">«Подходи, брат! Свежие носки, броня и волшебная пропитка!»</div>
+        <div id="tuzQuote" style="font-size:12px;color:#e2e8f0">«Цены выросли, брат! Зато товар легендарный!»</div>
       </div>
     </div>
     <div class="shop-tabs" id="shopTabs">
@@ -1088,10 +1386,156 @@ html, body {
   <div class="modal-card">
     <div class="modal-header">
       <div class="modal-title">🗺️ КАРТА ЛОКАЦИЙ (7 + 320)</div>
-      <button class="close-btn" id="closeMapBtn">✕</button>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="hud-pill gold" style="padding:4px 9px">🪙 <span id="mapCoins">0</span></div>
+        <button class="close-btn" id="closeMapBtn">✕</button>
+      </div>
     </div>
     <div class="modal-scroll">
       <div class="item-grid" id="mapGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ENTERTAINMENT MODAL: UNO & THIMBLES -->
+<div class="modal-backdrop" id="funModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">🎲 РАЗВЛЕЧЕНИЯ</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="hud-pill gold" style="padding:4px 9px">🪙 <span id="funCoins">0</span></div>
+        <button class="close-btn" id="closeFunBtn">✕</button>
+      </div>
+    </div>
+    <div class="shop-tabs" id="funTabs">
+      <button class="tab-btn active" data-funtab="uno">🃏 УНО с Сабиром</button>
+      <button class="tab-btn" data-funtab="thimbles">🥤 Напёрстки у Туза</button>
+    </div>
+    <div class="modal-scroll">
+      <!-- UNO PANEL -->
+      <div class="fun-panel active" id="funUnoPanel">
+        <div class="shop-dealer" style="margin:0;border-radius:12px">
+          <div class="portrait-frame" id="unoSabirPortrait" style="width:54px;height:54px"></div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px">
+              <span style="font-weight:900;color:#fde047;font-size:13px">САБИР • ЧЕМПИОН УНО</span>
+              <span class="tag drop" id="unoStreakTag">🔥 Серия побед: 0/3</span>
+            </div>
+            <div id="unoSabirQuote" style="font-size:12px;color:#e2e8f0;margin-top:2px">«Выбирай ставку и садись! Обыграл Нурика — обыграю и тебя!»</div>
+          </div>
+        </div>
+        <div class="bet-row" id="unoBetControls">
+          <span style="font-size:12px;font-weight:800;color:#cbd5e1">Ставка:</span>
+          <button class="bet-btn active" data-unobet="100">100 🪙</button>
+          <button class="bet-btn" data-unobet="500">500 🪙</button>
+          <button class="bet-btn" data-unobet="2000">2 000 🪙</button>
+          <button class="item-btn buy" id="unoStartBtn" style="flex:1;min-width:140px">🃏 ИГРАТЬ (x2)</button>
+        </div>
+        <div class="uno-table" id="unoTableBox">
+          <div class="uno-opp-row">
+            <span style="font-size:12px;font-weight:900;color:#fde047">Карты Сабира (<span id="unoSabirCount">0</span>):</span>
+            <div class="uno-backs" id="unoSabirHand"></div>
+          </div>
+          <div class="uno-center">
+            <button class="uno-deck-btn" id="unoDrawBtn">
+              <span style="font-size:20px">📥</span>
+              <span>ВЗЯТЬ</span>
+            </button>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div id="unoDiscardSlot"></div>
+              <span class="tag" id="unoActiveColorTag">Цвет: —</span>
+            </div>
+            <button class="uno-shout-btn" id="unoShoutBtn">🔥 УНО! <span id="unoShoutSec"></span></button>
+          </div>
+          <div class="uno-color-picker" id="unoColorPicker">
+            <span style="width:100%;text-align:center;font-size:12px;font-weight:900;color:#fde047">Выбери новый цвет:</span>
+            <button class="uno-col-btn" style="background:#dc2626" data-ucol="red">🔴 Красный</button>
+            <button class="uno-col-btn" style="background:#2563eb" data-ucol="blue">🔵 Синий</button>
+            <button class="uno-col-btn" style="background:#16a34a" data-ucol="green">🟢 Зелёный</button>
+            <button class="uno-col-btn" style="background:#eab308;color:#111" data-ucol="yellow">🟡 Жёлтый</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:12px;font-weight:900;color:#6ee7b7" id="unoTurnStatus">Нажми «ИГРАТЬ», чтобы сдать по 6 карт</span>
+            <span style="font-size:11px;color:#cbd5e1">3 победы подряд = бонус!</span>
+          </div>
+          <div class="uno-hand" id="unoPlayerHand"></div>
+        </div>
+      </div>
+
+      <!-- THIMBLES PANEL -->
+      <div class="fun-panel" id="funThimblesPanel">
+        <div class="shop-dealer" style="margin:0;border-radius:12px">
+          <div class="portrait-frame" id="thimbleTuzPortrait" style="width:54px;height:54px"></div>
+          <div style="flex:1">
+            <div style="font-weight:900;color:#fde047;font-size:13px">ТУЗ • НАПЁРСТКИ У ШКАФА</div>
+            <div id="thimbleQuote" style="font-size:12px;color:#e2e8f0;margin-top:2px">«Следи за блестящей шлейфмонеткой! Угадаешь напёрсток — удвою ставку!»</div>
+          </div>
+        </div>
+        <div class="bet-row" id="thimbleBetControls">
+          <span style="font-size:12px;font-weight:800;color:#cbd5e1">Ставка:</span>
+          <button class="bet-btn active" data-tbet="100">100 🪙</button>
+          <button class="bet-btn" data-tbet="500">500 🪙</button>
+          <button class="bet-btn" data-tbet="2000">2 000 🪙</button>
+          <button class="item-btn buy" id="thimbleStartBtn" style="flex:1;min-width:140px">🥤 ЗАМЕШАТЬ (x2)</button>
+        </div>
+        <div class="thimble-stage">
+          <div id="thimbleStatus" style="font-size:13px;font-weight:900;color:#fde047;text-align:center">Выбери ставку и нажми «ЗАМЕШАТЬ»!</div>
+          <div class="thimble-track" id="thimbleTrack">
+            <div class="thimble-cup-slot" data-cup="0">
+              <div class="thimble-coin">🪙</div>
+              <div class="thimble-cup">🥤</div>
+            </div>
+            <div class="thimble-cup-slot" data-cup="1">
+              <div class="thimble-coin">🪙</div>
+              <div class="thimble-cup">🥤</div>
+            </div>
+            <div class="thimble-cup-slot" data-cup="2">
+              <div class="thimble-coin">🪙</div>
+              <div class="thimble-cup">🥤</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#cbd5e1;text-align:center">Чем выше ставка, тем быстрее крутит руки Туз!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ANIMATED CREATOR CREDITS MODAL -->
+<div class="modal-backdrop" id="creditsModal">
+  <div class="modal-card credits-card">
+    <div class="modal-header">
+      <div class="modal-title" id="creditsHeaderTitle">🎬 ТИТРЫ СОЗДАТЕЛЕЙ</div>
+      <button class="close-btn" id="closeCreditsBtn">✕</button>
+    </div>
+    <div class="credits-viewport">
+      <div class="credits-roll" id="creditsRoll">
+        <div id="creditsVictoryBadge" class="tag drop" style="display:none;font-size:13px;padding:6px 12px">🏆 ЛЕГЕНДАРНАЯ ПОБЕДА! МИР ОТШЛИФОВАН! 🏆</div>
+        <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 10px rgba(250,204,21,0.5)">🧦 ШЛЕЙФ СИМУЛЯТОР 3.0</div>
+        <div style="font-size:12px;color:#c4b5fd">ХАРДКОР • МИНИ-ИГРЫ • ЛЕГЕНДАРНЫЙ БЛЕСК</div>
+
+        <div class="credit-person">
+          <div class="credit-role">Главный разработчик и автор проекта</div>
+          <div class="credit-name">byskbit</div>
+        </div>
+
+        <div class="credit-person">
+          <div class="credit-role">Геймдизайн, идеи карт, боссов и артефактов</div>
+          <div class="credit-name">Данил</div>
+        </div>
+
+        <div class="credit-person">
+          <div class="credit-role">Идеи персонажей, ивентов и магазина</div>
+          <div class="credit-name">Тимур</div>
+        </div>
+
+        <div style="margin-top:8px;font-size:13px;color:#e2e8f0;max-width:400px;line-height:1.5">
+          Спасибо за игру! Продолжай отшлифовывать общагу, обыгрывать Сабира в УНО и ставить новые рекорды! ✨
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="cta-big" id="creditsDoneBtn">✨ ВЕРНУТЬСЯ В ИГРУ</button>
     </div>
   </div>
 </div>
@@ -1250,6 +1694,7 @@ html, body {
   const AudioEngine = (() => {
     let ctx = null;
     let enabled = true;
+    let creditsTimer = null;
     function ensure() {
       if (!enabled) return null;
       if (!ctx) {
@@ -1323,6 +1768,39 @@ html, body {
       },
       blip() {
         tone(520, 'sine', 0.05, 0.08, 660);
+      },
+      cardFlip() {
+        tone(420, 'triangle', 0.06, 0.10, 620);
+      },
+      cupShuffle() {
+        tone(220, 'sine', 0.07, 0.09, 310);
+      },
+      levelUp() {
+        [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => tone(f, 'triangle', 0.19, 0.12, f * 1.02, i * 0.06));
+      },
+      creditsMelody() {
+        this.stopCreditsMelody();
+        const notes = [
+          [523.25, 0.0], [659.25, 0.28], [783.99, 0.56], [1046.5, 0.88],
+          [987.77, 1.32], [783.99, 1.62], [880.0, 1.92], [1046.5, 2.34],
+          [783.99, 2.86], [659.25, 3.16], [587.33, 3.46], [783.99, 3.82],
+          [1046.5, 4.26], [1174.66, 4.62], [1318.5, 5.0]
+        ];
+        const playPhrase = () => {
+          if (!enabled) return;
+          notes.forEach(([f, d]) => {
+            tone(f, 'triangle', 0.34, 0.09, f, d);
+            tone(f * 0.5, 'sine', 0.36, 0.05, f * 0.5, d);
+          });
+        };
+        playPhrase();
+        creditsTimer = setInterval(playPhrase, 5800);
+      },
+      stopCreditsMelody() {
+        if (creditsTimer) {
+          clearInterval(creditsTimer);
+          creditsTimer = null;
+        }
       }
     };
   })();
@@ -1337,41 +1815,51 @@ html, body {
   }
 
   // =========================================================================
-  // 3. GAME CATALOGS (SOCKS, TRAILS, SKILLS, ARMORS, ARTIFACTS, PETS, MAPS)
+  // 3. GAME CATALOGS (HARDCORE 3.0: 5-10x PRICES & PROGRESSION LOCKS)
   // =========================================================================
+  const BOSS_LABELS = {
+    dorm3: 'Дежурный по этажу',
+    school: 'Магистр Гульфара',
+    banya: 'Босс Баньки',
+    stairs: 'Босс Лестницы',
+    street: 'Босс Улицы',
+    embankment: 'Босс Ударов',
+    mk: 'Сабир (МК)'
+  };
+
   const SOCKS = [
-    { id: 'holey', name: 'Обычный дырявый носок', price: 0, color: '#94a3b8', stripe: '#475569', speedMult: 1.0, coinMult: 1.0, radiusBonus: 0, stun: false, desc: 'Стартовый боевой носок с вентиляцией на пятке.' },
-    { id: 'cotton', name: 'Хлопковый спортивный', price: 180, color: '#f8fafc', stripe: '#2563eb', speedMult: 1.38, coinMult: 1.15, radiusBonus: 6, stun: false, desc: '+38% скорость шлифовки и лёгкий плюс к доходу.' },
-    { id: 'terry', name: 'Махровый тёплый', price: 550, color: '#fbbf24', stripe: '#b45309', speedMult: 1.25, coinMult: 1.65, radiusBonus: 10, stun: false, desc: '+65% доход шлейфмонеток с каждого обтирания!' },
-    { id: 'wool', name: 'Шерстяной колючий', price: 1350, color: '#ea580c', stripe: '#7c2d12', speedMult: 1.45, coinMult: 1.9, radiusBonus: 14, stun: true, desc: 'Колется так сильно, что оглушает цель на 2.2с при шлифовке!' },
-    { id: 'neon', name: 'Неоновый турбо-шлифовальщик', price: 3200, color: '#22d3ee', stripe: '#d946ef', speedMult: 2.1, coinMult: 2.6, radiusBonus: 34, stun: true, desc: 'Огромный радиус, оглушение и молниеносная полировка!' }
+    { id: 'holey', name: 'Обычный дырявый носок', price: 0, reqLevel: 1, color: '#94a3b8', stripe: '#475569', speedMult: 1.0, coinMult: 1.0, radiusBonus: 0, stun: false, desc: 'Стартовый боевой носок с вентиляцией на пятке.' },
+    { id: 'cotton', name: 'Хлопковый спортивный', price: 1200, reqLevel: 2, color: '#f8fafc', stripe: '#2563eb', speedMult: 1.38, coinMult: 1.15, radiusBonus: 6, stun: false, desc: '+38% скорость шлифовки и лёгкий плюс к доходу.' },
+    { id: 'terry', name: 'Махровый тёплый', price: 4500, reqLevel: 4, reqBoss: 'dorm3', color: '#fbbf24', stripe: '#b45309', speedMult: 1.25, coinMult: 1.65, radiusBonus: 10, stun: false, desc: '+65% доход шлейфмонеток с каждого обтирания!' },
+    { id: 'wool', name: 'Шерстяной колючий', price: 12000, reqLevel: 6, reqBoss: 'banya', color: '#ea580c', stripe: '#7c2d12', speedMult: 1.45, coinMult: 1.9, radiusBonus: 14, stun: true, desc: 'Колется так сильно, что оглушает цель на 2.2с при шлифовке!' },
+    { id: 'neon', name: 'Неоновый турбо-шлифовальщик', price: 32000, reqLevel: 9, reqBoss: 'street', color: '#22d3ee', stripe: '#d946ef', speedMult: 2.1, coinMult: 2.6, radiusBonus: 34, stun: true, desc: 'Огромный радиус, оглушение и молниеносная полировка!' }
   ];
 
   const TRAILS = [
-    { id: 'none', name: 'Базовый след', price: 0, dropOnly: false, color: '#cbd5e1', glow: '#94a3b8', polishMult: 1.0, coinMult: 1.0, style: 'basic', desc: 'Обычный пыльный след от носка.' },
-    { id: 'curd', name: 'Творожочный шлейф', price: 650, dropOnly: false, color: '#fffbeb', glow: '#fef3c7', polishMult: 1.75, coinMult: 1.35, style: 'curd', desc: 'Бело-кремовый след с частицами творога. Мощный бонус к шлифовке!' },
-    { id: 'glow', name: 'Светящийся шлейф', price: 0, dropOnly: true, dropHint: 'Редкий дроп на карте «Улица»', color: '#38bdf8', glow: '#22d3ee', polishMult: 1.9, coinMult: 2.1, style: 'glow', desc: 'Неоновое свечение и x2.1 к шлейфмонеткам!' },
-    { id: 'chinese', name: 'Китайский', price: 0, dropOnly: true, dropHint: 'Открывается «Волшебной пропиткой» (2000 🪙 в «Особом»)', color: '#ef4444', glow: '#facc15', polishMult: 2.35, coinMult: 2.5, style: 'chinese', desc: 'Красно-золотой след с иероглифами 光福龍 и огромным блеском!' },
-    { id: 'mukhametovich', name: 'Шлейф Мухаметовича', price: 0, dropOnly: true, dropHint: 'Добывается с Босса на карте «МК»', color: '#10b981', glow: '#fde047', polishMult: 3.1, coinMult: 3.2, style: 'mukhametovich', antiTamasek: true, desc: 'Королевский след с молниями. Критически важен для босса в 320 комнате!' },
-    { id: 'secret', name: 'Секретный шлейф', price: 0, dropOnly: true, dropHint: 'Награда за победу над Тамасеком в комнате 320', color: '#f472b6', glow: '#a855f7', polishMult: 5.0, coinMult: 5.0, style: 'secret', antiTamasek: true, desc: 'Призматический легендарный шлейф! x5 ко всему блеску и монетам!' }
+    { id: 'none', name: 'Базовый след', price: 0, reqLevel: 1, dropOnly: false, color: '#cbd5e1', glow: '#94a3b8', polishMult: 1.0, coinMult: 1.0, style: 'basic', desc: 'Обычный пыльный след от носка.' },
+    { id: 'curd', name: 'Творожочный шлейф', price: 5500, reqLevel: 3, reqBoss: 'dorm3', dropOnly: false, color: '#fffbeb', glow: '#fef3c7', polishMult: 1.75, coinMult: 1.35, style: 'curd', desc: 'Бело-кремовый след с частицами творога. Мощный бонус к шлифовке!' },
+    { id: 'glow', name: 'Светящийся шлейф', price: 0, reqLevel: 6, dropOnly: true, dropHint: 'Редкий дроп на карте «Улица»', color: '#38bdf8', glow: '#22d3ee', polishMult: 1.9, coinMult: 2.1, style: 'glow', desc: 'Неоновое свечение и x2.1 к шлейфмонеткам!' },
+    { id: 'chinese', name: 'Китайский', price: 0, reqLevel: 5, reqBoss: 'school', dropOnly: true, dropHint: 'Открывается «Волшебной пропиткой» (15 000 🪙 в «Особом»)', color: '#ef4444', glow: '#facc15', polishMult: 2.35, coinMult: 2.5, style: 'chinese', desc: 'Красно-золотой след с иероглифами 光福龍 и огромным блеском!' },
+    { id: 'mukhametovich', name: 'Шлейф Мухаметовича', price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается с Босса на карте «МК»', color: '#10b981', glow: '#fde047', polishMult: 3.1, coinMult: 3.2, style: 'mukhametovich', antiTamasek: true, desc: 'Королевский след с молниями. Критически важен для босса в 320 комнате!' },
+    { id: 'secret', name: 'Секретный шлейф', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за победу над Тамасеком в комнате 320', color: '#f472b6', glow: '#a855f7', polishMult: 5.0, coinMult: 5.0, style: 'secret', antiTamasek: true, desc: 'Призматический легендарный шлейф! x5 ко всему блеску и монетам!' }
   ];
 
   const SKILLS = [
-    { id: 'power', name: 'Сила обтирания', icon: '💪', max: 10, baseCost: 110, desc: '+30% шлейфмонеток и урона по боссам за уровень.' },
-    { id: 'speed', name: 'Скорость бега', icon: '👟', max: 10, baseCost: 100, desc: '+10% к скорости передвижения героя за уровень.' },
-    { id: 'radius', name: 'Радиус шлифовки', icon: '🌀', max: 10, baseCost: 130, desc: '+12px радиуса — обтирай сразу толпу NPC!' },
-    { id: 'dash', name: 'Рывок (Dash)', icon: '⚡', max: 10, baseCost: 140, desc: 'Дальше подкат ногой, больше урон и быстрее перезарядка.' },
-    { id: 'stealth', name: 'Скрытность', icon: '🕶️', max: 10, baseCost: 120, desc: 'Сужает угол и дальность обзора NPC и боссов.' }
+    { id: 'power', name: 'Сила обтирания', icon: '💪', max: 10, baseCost: 800, desc: '+30% шлейфмонеток и урона по боссам за уровень.' },
+    { id: 'speed', name: 'Скорость бега', icon: '👟', max: 10, baseCost: 700, desc: '+10% к скорости передвижения героя за уровень.' },
+    { id: 'radius', name: 'Радиус шлифовки', icon: '🌀', max: 10, baseCost: 900, desc: '+12px радиуса — обтирай сразу толпу NPC!' },
+    { id: 'dash', name: 'Рывок (Dash)', icon: '⚡', max: 10, baseCost: 1000, desc: 'Дальше подкат ногой, больше урон и быстрее перезарядка.' },
+    { id: 'stealth', name: 'Скрытность', icon: '🕶️', max: 10, baseCost: 850, desc: 'Сужает угол и дальность обзора NPC и боссов.' }
   ];
 
   const ARMORS = [
-    { id: 'none', name: 'Без брони', maxHp: 0, price: 0, dropOnly: false, color: '#475569', markMult: 1.0, antiStun: false, desc: 'Обычная футболка. Боссы легко оглушают!' },
-    { id: 'curd_armor', name: 'Творожочная броня', maxHp: 10, price: 150, dropOnly: false, color: '#fef3c7', markMult: 1.0, antiStun: false, desc: '10 прочности. Мягкая, но спасает от первого удара.' },
-    { id: 'gold_armor', name: 'Голдовая броня', maxHp: 100, price: 900, dropOnly: false, color: '#facc15', markMult: 1.15, antiStun: false, desc: '100 прочности и блестящий золотой статус.' },
-    { id: 'elpatron_armor', name: 'Броня Эль-Патрона', maxHp: 1000, price: 4200, dropOnly: false, color: '#f59e0b', markMult: 1.35, antiStun: false, desc: '1000 прочности! Мощнейшая донатно-золотая защита.' },
-    { id: 'strike_armor', name: 'Ударная броня', maxHp: 350, price: 0, dropOnly: true, dropHint: 'Выпадает с Босса Ударов на «Набережных ударах»', color: '#f43f5e', markMult: 2.5, antiStun: false, desc: '350 прочности. Усиливает «Метить» в 2.5 раза!' },
-    { id: 'mukhametovich_armor', name: 'Броня Мухаметовича', maxHp: 600, price: 0, dropOnly: true, dropHint: 'Добывается на карте «МК»', color: '#10b981', markMult: 1.6, antiStun: true, desc: '600 прочности. Полная защита от оглушения в 320 комнате!' },
-    { id: 'secret_armor', name: 'Секретная броня', maxHp: 2500, price: 0, dropOnly: true, dropHint: 'Награда за победу над боссом в 320 комнате', color: '#a855f7', markMult: 3.0, antiStun: true, regen: 18, desc: '2500 прочности, иммунитет к стану, авто-реген и x3 мечение!' }
+    { id: 'none', name: 'Без брони', maxHp: 0, price: 0, reqLevel: 1, dropOnly: false, color: '#475569', markMult: 1.0, antiStun: false, desc: 'Обычная футболка. Боссы легко оглушают!' },
+    { id: 'curd_armor', name: 'Творожочная броня', maxHp: 10, price: 950, reqLevel: 2, dropOnly: false, color: '#fef3c7', markMult: 1.0, antiStun: false, desc: '10 прочности. Мягкая, но спасает от первого удара.' },
+    { id: 'gold_armor', name: 'Голдовая броня', maxHp: 100, price: 7500, reqLevel: 5, reqBoss: 'school', dropOnly: false, color: '#facc15', markMult: 1.15, antiStun: false, desc: '100 прочности и блестящий золотой статус.' },
+    { id: 'elpatron_armor', name: 'Броня Эль-Патрона', maxHp: 1000, price: 40000, reqLevel: 9, reqBoss: 'street', dropOnly: false, color: '#f59e0b', markMult: 1.35, antiStun: false, desc: '1000 прочности! Мощнейшая донатно-золотая защита.' },
+    { id: 'strike_armor', name: 'Ударная броня', maxHp: 350, price: 0, reqLevel: 8, reqBoss: 'embankment', dropOnly: true, dropHint: 'Выпадает с Босса Ударов на «Набережных ударах»', color: '#f43f5e', markMult: 2.5, antiStun: false, desc: '350 прочности. Усиливает «Метить» в 2.5 раза!' },
+    { id: 'mukhametovich_armor', name: 'Броня Мухаметовича', maxHp: 600, price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается на карте «МК»', color: '#10b981', markMult: 1.6, antiStun: true, desc: '600 прочности. Полная защита от оглушения в 320 комнате!' },
+    { id: 'secret_armor', name: 'Секретная броня', maxHp: 2500, price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за победу над боссом в 320 комнате', color: '#a855f7', markMult: 3.0, antiStun: true, regen: 18, desc: '2500 прочности, иммунитет к стану, авто-реген и x3 мечение!' }
   ];
 
   const ARTIFACTS = [
@@ -1381,55 +1869,55 @@ html, body {
   ];
 
   const PETS = [
-    { id: 'nurik_cat', name: 'Нурик-кот', icon: '🐱', price: 450, dropOnly: false, color: '#fb923c', desc: 'Собирает шлейфмонетки вокруг и авто-метит ближайших NPC!' },
-    { id: 'shamiburger', name: 'Шамибургер', icon: '🍔', price: 1100, dropOnly: false, color: '#f59e0b', desc: '+22% скорости бега и постоянно восстанавливает прочность брони!' },
-    { id: 'ladya', name: 'Ладья-Челн', icon: '⛵', price: 0, dropOnly: true, dropHint: 'Редкий дроп с Босса Ударов на «Набережных ударах»', color: '#38bdf8', desc: 'Стильный кораблик! Умножает награду за «Метить» в 3 раза!' },
-    { id: 'ball', name: 'Мяч', icon: '⚽', price: 0, dropOnly: true, dropHint: 'Секретный пэт за победу в комнате 320', color: '#f8fafc', desc: 'Отскакивает рядом, +35% скорость и двойная длительность комбо!' },
-    { id: 'tecno', name: 'Tecno Spark Go 1', icon: '📱', price: 0, dropOnly: true, dropHint: 'Секретный пэт за победу в комнате 320', color: '#22d3ee', desc: 'Легендарный смартфон! x2.5 ко всем монетам и авто-импульс блеска!' },
-    { id: 'tamasyonok', name: 'Клеш-рояльный Тамасёнок', icon: '👑', price: 0, dropOnly: true, dropHint: 'Секретный пэт за победу в комнате 320', color: '#a855f7', desc: 'Королевский мини-боец! Авто-атакует боссов и даёт x2.5 блеска!' }
+    { id: 'nurik_cat', name: 'Нурик-кот', icon: '🐱', price: 3200, reqLevel: 3, dropOnly: false, color: '#fb923c', desc: 'Собирает шлейфмонетки вокруг и авто-метит ближайших NPC!' },
+    { id: 'shamiburger', name: 'Шамибургер', icon: '🍔', price: 9500, reqLevel: 6, reqBoss: 'stairs', dropOnly: false, color: '#f59e0b', desc: '+22% скорости бега и постоянно восстанавливает прочность брони!' },
+    { id: 'ladya', name: 'Ладья-Челн', icon: '⛵', price: 0, reqLevel: 8, reqBoss: 'embankment', dropOnly: true, dropHint: 'Редкий дроп с Босса Ударов на «Набережных ударах»', color: '#38bdf8', desc: 'Стильный кораблик! Умножает награду за «Метить» в 3 раза!' },
+    { id: 'ball', name: 'Мяч', icon: '⚽', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Секретный пэт за победу в комнате 320', color: '#f8fafc', desc: 'Отскакивает рядом, +35% скорость и двойная длительность комбо!' },
+    { id: 'tecno', name: 'Tecno Spark Go 1', icon: '📱', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Секретный пэт за победу в комнате 320', color: '#22d3ee', desc: 'Легендарный смартфон! x2.5 ко всем монетам и авто-импульс блеска!' },
+    { id: 'tamasyonok', name: 'Клеш-рояльный Тамасёнок', icon: '👑', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Секретный пэт за победу в комнате 320', color: '#a855f7', desc: 'Королевский мини-боец! Авто-атакует боссов и даёт x2.5 блеска!' }
   ];
 
   const MAPS = [
     {
-      id: 'dorm3', name: 'Общежитие — 3 этаж', icon: '🏢', unlockBoss: null,
-      bossId: 'dezhurny', bossName: 'Дежурный по этажу', bossHp: 220, bossReward: 320,
-      coinBase: 14, desc: 'Коридор со шкафчиками, Комнаты 319 и 321, Нурик и дверь в секретную 320!',
-      drops: ['Доступ в Школу', 'Тайная дверь 320']
+      id: 'dorm3', name: 'Общежитие — 3 этаж', icon: '🏢', unlockBoss: null, reqLevel: 1, unlockCost: 0,
+      bossId: 'dezhurny', bossName: 'Дежурный по этажу', bossHp: 650, bossReward: 650,
+      coinBase: 5, desc: 'Коридор со шкафчиками, Комнаты 319 и 321, стол УНО, Нурик и дверь в секретную 320!',
+      drops: ['Доступ в Школу', 'Стол УНО', 'Тайная дверь 320']
     },
     {
-      id: 'school', name: 'Школа', icon: '🏫', unlockBoss: 'dorm3',
-      bossId: 'gulfara', bossName: 'Магистр Гульфара', bossHp: 460, bossReward: 650,
-      coinBase: 26, desc: 'Школьный коридор, классы с партами и доской, спортзал и Рыбный маг.',
+      id: 'school', name: 'Школа', icon: '🏫', unlockBoss: 'dorm3', reqLevel: 3, unlockCost: 2500,
+      bossId: 'gulfara', bossName: 'Магистр Гульфара', bossHp: 1500, bossReward: 1500,
+      coinBase: 10, desc: 'Школьный коридор, классы с партами и доской, спортзал и Рыбный маг.',
       drops: ['Артефакт: Творожочный ошмёток']
     },
     {
-      id: 'banya', name: 'Банька', icon: '🧖', unlockBoss: 'school',
-      bossId: 'bathboss', bossName: 'Босс Баньки', bossHp: 780, bossReward: 1100,
-      coinBase: 42, desc: 'Горячая парная, деревянные лавки, тазики, веники и клубы пара!',
+      id: 'banya', name: 'Банька', icon: '🧖', unlockBoss: 'school', reqLevel: 5, unlockCost: 7000,
+      bossId: 'bathboss', bossName: 'Босс Баньки', bossHp: 2800, bossReward: 2800,
+      coinBase: 18, desc: 'Горячая парная, деревянные лавки, тазики, веники и клубы пара!',
       drops: ['Артефакт: Творожочный ошмёток']
     },
     {
-      id: 'stairs', name: 'Лестница', icon: '🪜', unlockBoss: 'banya',
-      bossId: 'stairboss', bossName: 'Босс Лестницы', bossHp: 1200, bossReward: 1650,
-      coinBase: 62, desc: 'Пролёты общежития с перилами и суровый Гладиатор на площадках.',
+      id: 'stairs', name: 'Лестница', icon: '🪜', unlockBoss: 'banya', reqLevel: 7, unlockCost: 16000,
+      bossId: 'stairboss', bossName: 'Босс Лестницы', bossHp: 4600, bossReward: 4600,
+      coinBase: 28, desc: 'Пролёты общежития с перилами и суровый Гладиатор на площадках.',
       drops: ['Артефакт: Голдовый слиток']
     },
     {
-      id: 'street', name: 'Улица', icon: '🌃', unlockBoss: 'stairs',
-      bossId: 'streetboss', bossName: 'Босс Улицы', bossHp: 1750, bossReward: 2400,
-      coinBase: 88, desc: 'Вечерний двор, лавочки, фонари, Тимур и шанс выбить Светящийся шлейф!',
+      id: 'street', name: 'Улица', icon: '🌃', unlockBoss: 'stairs', reqLevel: 9, unlockCost: 35000,
+      bossId: 'streetboss', bossName: 'Босс Улицы', bossHp: 7200, bossReward: 7200,
+      coinBase: 42, desc: 'Вечерний двор, лавочки, фонари, Тимур и шанс выбить Светящийся шлейф!',
       drops: ['Светящийся шлейф', 'Голдовый слиток']
     },
     {
-      id: 'embankment', name: 'Набережные удары', icon: '🌊', unlockBoss: 'street',
-      bossId: 'hitboss', bossName: 'Босс Ударов', bossHp: 2600, bossReward: 3800,
-      coinBase: 125, desc: 'Набережная у реки. Босс Ударов — мастер мечения с редким лутом!',
+      id: 'embankment', name: 'Набережные удары', icon: '🌊', unlockBoss: 'street', reqLevel: 11, unlockCost: 75000,
+      bossId: 'hitboss', bossName: 'Босс Ударов', bossHp: 11500, bossReward: 11500,
+      coinBase: 62, desc: 'Набережная у реки. Босс Ударов — мастер мечения с редким лутом!',
       drops: ['Ударная броня', 'Пэт: Ладья-Челн', 'Осколки Эль-Патрона']
     },
     {
-      id: 'mk', name: 'МК (Финал)', icon: '🏟️', unlockBoss: 'embankment',
-      bossId: 'sabir', bossName: 'Сабир — Шлифованный Босс', bossHp: 4200, bossReward: 6500,
-      coinBase: 185, desc: 'Финальная арена Сабира! Здесь добывается сет Мухаметовича для 320 комнаты.',
+      id: 'mk', name: 'МК (Финал)', icon: '🏟️', unlockBoss: 'embankment', reqLevel: 13, unlockCost: 150000,
+      bossId: 'sabir', bossName: 'Сабир — Шлифованный Босс', bossHp: 19000, bossReward: 22000,
+      coinBase: 95, desc: 'Финальная арена Сабира! Здесь добывается сет Мухаметовича для 320 комнаты.',
       drops: ['Броня Мухаметовича', 'Шлейф Мухаметовича', 'Осколки Эль-Патрона']
     }
   ];
@@ -1443,6 +1931,11 @@ html, body {
     return {
       introSeen: false,
       coins: 0,
+      shleifLevel: 1,
+      shleifXp: 0,
+      unlockedMaps: ['dorm3'],
+      unoWinStreak: 0,
+      unoTotalWins: 0,
       sock: 'holey',
       ownedSocks: ['holey'],
       trail: 'none',
@@ -1483,6 +1976,15 @@ html, body {
       if (!Array.isArray(S.equippedArtifacts)) S.equippedArtifacts = [];
       if (!Array.isArray(S.ownedPets)) S.ownedPets = [];
       if (!Array.isArray(S.defeatedBosses)) S.defeatedBosses = [];
+      if (!Array.isArray(S.unlockedMaps)) S.unlockedMaps = ['dorm3'];
+      if (!S.unlockedMaps.includes('dorm3')) S.unlockedMaps.push('dorm3');
+      if (S.currentMap && MAPS.some(m => m.id === S.currentMap) && !S.unlockedMaps.includes(S.currentMap)) {
+        S.unlockedMaps.push(S.currentMap);
+      }
+      S.shleifLevel = Math.max(1, Number(S.shleifLevel) || 1);
+      S.shleifXp = Math.max(0, Number(S.shleifXp) || 0);
+      S.unoWinStreak = Math.max(0, Number(S.unoWinStreak) || 0);
+      S.unoTotalWins = Math.max(0, Number(S.unoTotalWins) || 0);
       AudioEngine.setEnabled(S.soundOn !== false);
     } catch (_) {
       S = defaultState();
@@ -1495,14 +1997,52 @@ html, body {
     } catch (_) {}
   }
 
-  // Helpers for equipment lookup
+  // Helpers for equipment & Hardcore 3.0 progression
   const getSock = () => SOCKS.find(x => x.id === S.sock) || SOCKS[0];
   const getTrail = () => TRAILS.find(x => x.id === S.trail) || TRAILS[0];
   const getArmor = () => ARMORS.find(x => x.id === S.armor) || ARMORS[0];
   const getPet = () => PETS.find(x => x.id === S.pet) || null;
   const hasArtifact = (id) => S.equippedArtifacts.includes(id);
   const allMainBossesDone = () => MAPS.every(m => S.defeatedBosses.includes(m.id));
-  const isMapUnlocked = (mapObj) => !mapObj.unlockBoss || S.defeatedBosses.includes(mapObj.unlockBoss);
+  const xpNeeded = (lvl) => Math.round(90 * Math.pow(1.42, Math.max(0, lvl - 1)));
+
+  function grantXp(amount) {
+    if (!amount || amount <= 0) return;
+    S.shleifXp += Math.round(amount);
+    let leveled = false;
+    while (S.shleifXp >= xpNeeded(S.shleifLevel)) {
+      S.shleifXp -= xpNeeded(S.shleifLevel);
+      S.shleifLevel += 1;
+      leveled = true;
+    }
+    if (leveled) {
+      AudioEngine.levelUp();
+      haptic(true);
+      addFloatText(player.x, player.y - 54, `⭐ УРОВЕНЬ ШЛЕЙФА ${S.shleifLevel}!`, '#fde047', 17);
+      showToast(`⭐ Уровень шлейфа повышен до ${S.shleifLevel}! Открывается новая экипировка!`);
+      saveGame();
+      updateHud();
+    }
+  }
+
+  function checkGearReq(item) {
+    const reasons = [];
+    if (item.reqLevel && S.shleifLevel < item.reqLevel) {
+      reasons.push(`Ур. шлейфа ${item.reqLevel}`);
+    }
+    if (item.reqBoss && !S.defeatedBosses.includes(item.reqBoss)) {
+      reasons.push(`Босс: ${BOSS_LABELS[item.reqBoss] || item.reqBoss}`);
+    }
+    return { ok: reasons.length === 0, reason: reasons.join(' + ') };
+  }
+
+  const isMapUnlocked = (mapObj) => mapObj.id === 'dorm3' || S.unlockedMaps.includes(mapObj.id);
+  function getMapUnlockCheck(mapObj) {
+    const bossOk = !mapObj.unlockBoss || S.defeatedBosses.includes(mapObj.unlockBoss);
+    const lvlOk = S.shleifLevel >= (mapObj.reqLevel || 1);
+    const coinsOk = S.coins >= (mapObj.unlockCost || 0);
+    return { bossOk, lvlOk, coinsOk, ready: bossOk && lvlOk && coinsOk };
+  }
 
   // =========================================================================
   // 5. WORLD, MAP GEOMETRY & ENTITIES
@@ -1540,6 +2080,7 @@ html, body {
     boss: null,
     storyNpcs: [],
     door320: null,
+    unoTable: null,
     yarikEntity: null,
     coins: [],
     particles: [],
@@ -1581,6 +2122,7 @@ html, body {
     world.npcs = [];
     world.storyNpcs = [];
     world.door320 = null;
+    world.unoTable = null;
     world.boss = null;
     world.coins = [];
     world.particles = [];
@@ -1609,7 +2151,7 @@ html, body {
       );
       player.x = 180; player.y = 320;
       player.petX = 140; player.petY = 320;
-      spawnBoss('tamasek', 'Тамасек (Таймасов)', 560, 310, 3600, 5000);
+      spawnBoss('tamasek', 'Тамасек (Таймасов)', 560, 310, 14500, 35000);
       if (world.boss) {
         world.boss.speech = 'НЕЕЕЕЕЕЕТ!';
         world.boss.speechTimer = 3.2;
@@ -1651,6 +2193,7 @@ html, body {
         { x: 1290, y: 358, w: 242, h: 22 }
       );
       world.door320 = { x: 760, y: 318, r: 58 };
+      world.unoTable = { x: 640, y: 740, r: 66 };
 
       // Furniture in 319, 321, and corridor
       world.props.push(
@@ -2077,6 +2620,7 @@ html, body {
     const mapMeta = MAPS.find(m => m.id === world.mapId);
     const baseC = mapMeta ? mapMeta.coinBase : 140;
     spawnCoins(b.x, b.y, Math.round(baseC * 0.7 * getGlobalCoinMult(isPolish, !isPolish)), 3);
+    grantXp(isPolish ? 8 : 4);
 
     if (b.hp <= 0) onBossDefeated(b);
   }
@@ -2091,6 +2635,8 @@ html, body {
     const mult = S.yarikActiveLeft > 0 ? 20 : 1;
     const reward = Math.round(b.reward * mult);
     spawnCoins(b.x, b.y, reward, 14);
+    const bossXp = b.id === 'tamasek' ? 800 : (b.id === 'sabir' ? 650 : Math.round(140 + b.maxHp * 0.04));
+    grantXp(bossXp);
 
     if (b.id === 'tamasek') {
       S.tamasekWins += 1;
@@ -2110,11 +2656,12 @@ html, body {
       saveGame();
       updateHud();
       openDialog('tamasek', 'ТАМАСЕК (ТАЙМАСОВ)',
-        `«СДАЮСЬ!! Ты отшлифовал даже тайную комнату 320! Забирай награду: ${rewards.length ? rewards.join(', ') : 'гора шлейфмонеток'} (+${fmtNum(reward)} 🪙)!»`,
+        `«СДАЮСЬ!! Ты отшлифовал даже тайную комнату 320! Забирай награду: ${rewards.length ? rewards.join(', ') : 'гора шлейфмонеток'} (+${fmtNum(reward)} 🪙, +${bossXp} XP)!»`,
         () => {
           S.currentMap = 'dorm3';
           buildWorld('dorm3');
           showToast('🏆 Победа в комнате 320! Легендарная награда твоя!');
+          openCredits(true, '🏆 ПОБЕДА НАД ТАМАСЕКОМ (КОМНАТА 320)!');
         }
       );
       return;
@@ -2156,13 +2703,17 @@ html, body {
     if (world.mapId === 'mk') {
       if (!S.ownedArmors.includes('mukhametovich_armor')) {
         S.ownedArmors.push('mukhametovich_armor');
-        S.armor = 'mukhametovich_armor';
-        S.armorHp = 600;
+        if (checkGearReq(ARMORS.find(a => a.id === 'mukhametovich_armor')).ok) {
+          S.armor = 'mukhametovich_armor';
+          S.armorHp = 600;
+        }
         dropNotes.push('🛡️ Броня Мухаметовича');
       }
       if (!S.ownedTrails.includes('mukhametovich')) {
         S.ownedTrails.push('mukhametovich');
-        S.trail = 'mukhametovich';
+        if (checkGearReq(TRAILS.find(t => t.id === 'mukhametovich')).ok) {
+          S.trail = 'mukhametovich';
+        }
         dropNotes.push('✨ Шлейф Мухаметовича');
       }
       if (!S.ownedArtifacts.includes('elpatron_shards')) {
@@ -2174,6 +2725,7 @@ html, body {
 
     const bossPortrait = b.id;
     const bossTitle = b.name;
+    const defeatedSabir = world.mapId === 'mk';
     world.boss = null;
     saveGame();
     updateHud();
@@ -2183,7 +2735,8 @@ html, body {
       extraTxt += '\n🚪 СЕКРЕТНАЯ КОМНАТА 320 на 3-м этаже Общежития ОТКРЫТА! Надень сет Мухаметовича и заходи!';
     }
     openDialog(bossPortrait, bossTitle + ' — ОТШЛИФОВАН!',
-      `Миссия выполнена! Босс сверкает как зеркало! Награда: +${fmtNum(reward)} шлейфмонеток.${extraTxt}`
+      `Миссия выполнена! Босс сверкает как зеркало! Награда: +${fmtNum(reward)} 🪙 и +${bossXp} XP.${extraTxt}`,
+      defeatedSabir ? () => openCredits(true, '🏆 САБИР ПОВЕРЖЕН! ТЫ — ЛЕГЕНДА ШЛЕЙФА!') : null
     );
   }
 
@@ -2194,6 +2747,13 @@ html, body {
     AudioEngine.hit();
     haptic(true);
 
+    // Hardcore 3.0: Wardens, fighters & bosses ALWAYS break combo on detection/hit!
+    if (player.combo > 0) {
+      player.combo = 0;
+      player.comboTimer = 0;
+      addFloatText(player.x, player.y - 66, '💔 КОМБО СБИТО!', '#fb7185', 14);
+    }
+
     const armor = getArmor();
     let dmg = rawDmg;
     if (hasArtifact('gold_bar')) dmg *= 0.7;
@@ -2203,11 +2763,8 @@ html, body {
       addFloatText(player.x, player.y - 34, `🛡️ -${Math.round(dmg)}`, '#38bdf8', 15);
       if (S.armorHp === 0) showToast('🛡️ Броня сломана! Почини в «Шкафе Туза»!');
     } else {
-      // No armor: lose combo + brief stun
-      player.combo = 0;
-      player.comboTimer = 0;
       causesStun = true;
-      stunDur = Math.max(stunDur, 1.4);
+      stunDur = Math.max(stunDur, 1.5);
       addFloatText(player.x, player.y - 34, 'ОЙ! БЕЗ БРОНИ!', '#f43f5e', 15);
     }
 
@@ -2277,7 +2834,10 @@ html, body {
 
     if (!fromPet) {
       world.rings.push({ x: player.x, y: player.y, r: 16, maxR: rad, color: '#34d399', life: 0.22, maxLife: 0.22 });
-      if (hitAny) player.legendaryShine = Math.min(100, player.legendaryShine + 8);
+      if (hitAny) {
+        player.legendaryShine = Math.min(100, player.legendaryShine + 8);
+        grantXp(4);
+      }
     }
   }
 
@@ -2339,6 +2899,10 @@ html, body {
       const dmg = (isLegendaryBurst ? 115 : 68) * trail.polishMult;
       damageBoss(dmg, true);
       addCombo();
+    }
+
+    if (hitCount > 0) {
+      grantXp(isLegendaryBurst ? 35 : 14);
     }
 
     if (!isLegendaryBurst && hitCount > 0) {
@@ -2535,10 +3099,10 @@ html, body {
   document.getElementById('dialogNextBtn').addEventListener('click', closeDialog);
 
   const TUZ_QUOTES = [
-    '«Подходи, брат! Свежие носки, броня и волшебная пропитка!»',
-    '«Возьми Пропитку за 2000 — откроешь Китайский шлейф с иероглифами!»',
+    '«Цены подскочили в 3.0, брат! Держи комбо или заглядывай в УНО и Напёрстки!»',
+    '«Возьми Пропитку за 15 000 — откроешь Китайский шлейф с иероглифами!»',
     '«Без Брони и Шлейфа Мухаметовича в 320-ю комнату лучше не суйся!»',
-    '«Рыбные котлеты — чистый турбо-буст! Сам Сабир завидует!»'
+    '«Сперва прокачай уровень шлейфа и побеждай боссов — раньше времени топ-шмот не отдам!»'
   ];
 
   let activeShopTab = 'socks';
@@ -2562,18 +3126,24 @@ html, body {
       SOCKS.forEach(item => {
         const owned = S.ownedSocks.includes(item.id);
         const eq = S.sock === item.id;
+        const req = checkGearReq(item);
+        const canAct = eq || (req.ok && (owned || S.coins >= item.price));
         const card = document.createElement('div');
-        card.className = 'item-card' + (eq ? ' equipped' : '');
+        card.className = 'item-card' + (eq ? ' equipped' : '') + (!req.ok ? ' locked-drop' : '');
         card.innerHTML = `
           <div class="item-head">
             <div class="item-swatch" style="background:linear-gradient(135deg,${item.color},${item.stripe})">🧦</div>
-            <div><div class="item-name">${item.name}</div><div class="item-sub">${item.desc}</div></div>
+            <div>
+              <div class="item-name">${item.name}</div>
+              <div class="item-sub">${item.desc}${!req.ok ? '<br><span class="tag lock">🔒 Требуется: ' + req.reason + '</span>' : ''}</div>
+            </div>
           </div>
-          <button class="item-btn ${eq ? 'active' : (owned ? 'equip' : (S.coins >= item.price ? 'buy' : 'disabled'))}">
-            ${eq ? '✓ НАДЕТО' : (owned ? 'НАДЕТЬ' : 'КУПИТЬ • ' + fmtNum(item.price) + ' 🪙')}
+          <button class="item-btn ${eq ? 'active' : (!req.ok ? 'disabled' : (owned ? 'equip' : (S.coins >= item.price ? 'buy' : 'disabled')))}">
+            ${eq ? '✓ НАДЕТО' : (!req.ok ? '🔒 ЗАКРЫТО (' + req.reason + ')' : (owned ? 'НАДЕТЬ' : 'КУПИТЬ • ' + fmtNum(item.price) + ' 🪙'))}
           </button>`;
         card.querySelector('button').onclick = () => {
           if (eq) return;
+          if (!req.ok) { showToast('🔒 Нужно: ' + req.reason); return; }
           if (owned) { S.sock = item.id; AudioEngine.blip(); }
           else if (S.coins >= item.price) { S.coins -= item.price; S.ownedSocks.push(item.id); S.sock = item.id; AudioEngine.buy(); showToast('🧦 Куплен: ' + item.name); }
           else { showToast('Мало шлейфмонеток!'); return; }
@@ -2585,21 +3155,23 @@ html, body {
       TRAILS.forEach(item => {
         const owned = S.ownedTrails.includes(item.id);
         const eq = S.trail === item.id;
+        const req = checkGearReq(item);
         const card = document.createElement('div');
-        card.className = 'item-card' + (eq ? ' equipped' : '') + (!owned && item.dropOnly ? ' locked-drop' : '');
+        card.className = 'item-card' + (eq ? ' equipped' : '') + ((!owned && item.dropOnly) || !req.ok ? ' locked-drop' : '');
         card.innerHTML = `
           <div class="item-head">
             <div class="item-swatch" style="background:radial-gradient(circle,${item.color},${item.glow})">✨</div>
             <div>
               <div class="item-name">${item.name}</div>
-              <div class="item-sub">${item.desc}${!owned && item.dropHint ? '<br><b style="color:#fde047">' + item.dropHint + '</b>' : ''}</div>
+              <div class="item-sub">${item.desc}${!owned && item.dropHint ? '<br><b style="color:#fde047">' + item.dropHint + '</b>' : ''}${!req.ok ? '<br><span class="tag lock">🔒 Требуется: ' + req.reason + '</span>' : ''}</div>
             </div>
           </div>
-          <button class="item-btn ${eq ? 'active' : (owned ? 'equip' : (item.dropOnly ? 'disabled' : (S.coins >= item.price ? 'buy' : 'disabled')))}">
-            ${eq ? '✓ АКТИВЕН' : (owned ? 'ВЫБРАТЬ' : (item.dropOnly ? '🔒 ОСОБЫЙ ДРОП' : 'КУПИТЬ • ' + fmtNum(item.price) + ' 🪙'))}
+          <button class="item-btn ${eq ? 'active' : (!req.ok ? 'disabled' : (owned ? 'equip' : (item.dropOnly ? 'disabled' : (S.coins >= item.price ? 'buy' : 'disabled'))))}">
+            ${eq ? '✓ АКТИВЕН' : (!req.ok ? '🔒 ' + req.reason : (owned ? 'ВЫБРАТЬ' : (item.dropOnly ? '🔒 ОСОБЫЙ ДРОП' : 'КУПИТЬ • ' + fmtNum(item.price) + ' 🪙')))}
           </button>`;
         card.querySelector('button').onclick = () => {
           if (eq) return;
+          if (!req.ok) { showToast('🔒 Нужно: ' + req.reason); return; }
           if (owned) { S.trail = item.id; AudioEngine.blip(); }
           else if (!item.dropOnly && S.coins >= item.price) {
             S.coins -= item.price; S.ownedTrails.push(item.id); S.trail = item.id;
@@ -2612,7 +3184,7 @@ html, body {
     } else if (activeShopTab === 'skills') {
       SKILLS.forEach(sk => {
         const lvl = S.skills[sk.id] || 0;
-        const cost = Math.round(sk.baseCost * Math.pow(1.55, lvl));
+        const cost = Math.round(sk.baseCost * Math.pow(2.05, lvl));
         const maxed = lvl >= sk.max;
         const card = document.createElement('div');
         card.className = 'item-card' + (maxed ? ' equipped' : '');
@@ -2635,21 +3207,23 @@ html, body {
       ARMORS.filter(a => a.id !== 'none').forEach(a => {
         const owned = S.ownedArmors.includes(a.id);
         const eq = S.armor === a.id;
+        const req = checkGearReq(a);
         const card = document.createElement('div');
-        card.className = 'item-card' + (eq ? ' equipped' : '') + (!owned && a.dropOnly ? ' locked-drop' : '');
+        card.className = 'item-card' + (eq ? ' equipped' : '') + ((!owned && a.dropOnly) || !req.ok ? ' locked-drop' : '');
         card.innerHTML = `
           <div class="item-head">
             <div class="item-swatch" style="background:${a.color}">🛡️</div>
             <div>
               <div class="item-name">${a.name} (${a.maxHp} прочн.)</div>
-              <div class="item-sub">${a.desc}${!owned && a.dropHint ? '<br><b style="color:#fde047">' + a.dropHint + '</b>' : ''}</div>
+              <div class="item-sub">${a.desc}${!owned && a.dropHint ? '<br><b style="color:#fde047">' + a.dropHint + '</b>' : ''}${!req.ok ? '<br><span class="tag lock">🔒 Требуется: ' + req.reason + '</span>' : ''}</div>
             </div>
           </div>
-          <button class="item-btn ${eq ? 'active' : (owned ? 'equip' : (a.dropOnly ? 'disabled' : (S.coins >= a.price ? 'buy' : 'disabled')))}">
-            ${eq ? '✓ НАДЕТО' : (owned ? 'НАДЕТЬ' : (a.dropOnly ? '🔒 ДРОП С БОССА' : 'КУПИТЬ • ' + fmtNum(a.price) + ' 🪙'))}
+          <button class="item-btn ${eq ? 'active' : (!req.ok ? 'disabled' : (owned ? 'equip' : (a.dropOnly ? 'disabled' : (S.coins >= a.price ? 'buy' : 'disabled'))))}">
+            ${eq ? '✓ НАДЕТО' : (!req.ok ? '🔒 ' + req.reason : (owned ? 'НАДЕТЬ' : (a.dropOnly ? '🔒 ДРОП С БОССА' : 'КУПИТЬ • ' + fmtNum(a.price) + ' 🪙')))}
           </button>`;
         card.querySelector('button').onclick = () => {
           if (eq) return;
+          if (!req.ok) { showToast('🔒 Нужно: ' + req.reason); return; }
           if (owned) { S.armor = a.id; S.armorHp = a.maxHp; AudioEngine.blip(); }
           else if (!a.dropOnly && S.coins >= a.price) {
             S.coins -= a.price; S.ownedArmors.push(a.id); S.armor = a.id; S.armorHp = a.maxHp;
@@ -2688,21 +3262,23 @@ html, body {
       PETS.forEach(p => {
         const owned = S.ownedPets.includes(p.id);
         const eq = S.pet === p.id;
+        const req = checkGearReq(p);
         const card = document.createElement('div');
-        card.className = 'item-card' + (eq ? ' equipped' : '') + (!owned && p.dropOnly ? ' locked-drop' : '');
+        card.className = 'item-card' + (eq ? ' equipped' : '') + ((!owned && p.dropOnly) || !req.ok ? ' locked-drop' : '');
         card.innerHTML = `
           <div class="item-head">
             <div class="item-swatch" style="background:${p.color}">${p.icon}</div>
             <div>
               <div class="item-name">${p.name}</div>
-              <div class="item-sub">${p.desc}${!owned && p.dropHint ? '<br><b style="color:#fde047">' + p.dropHint + '</b>' : ''}</div>
+              <div class="item-sub">${p.desc}${!owned && p.dropHint ? '<br><b style="color:#fde047">' + p.dropHint + '</b>' : ''}${!req.ok ? '<br><span class="tag lock">🔒 Требуется: ' + req.reason + '</span>' : ''}</div>
             </div>
           </div>
-          <button class="item-btn ${eq ? 'active' : (owned ? 'equip' : (p.dropOnly ? 'disabled' : (S.coins >= p.price ? 'buy' : 'disabled')))}">
-            ${eq ? '✓ С ТОБОЙ' : (owned ? 'ПРИЗВАТЬ' : (p.dropOnly ? '🔒 РЕДКИЙ ДРОП' : 'КУПИТЬ • ' + fmtNum(p.price) + ' 🪙'))}
+          <button class="item-btn ${eq ? 'active' : (!req.ok ? 'disabled' : (owned ? 'equip' : (p.dropOnly ? 'disabled' : (S.coins >= p.price ? 'buy' : 'disabled'))))}">
+            ${eq ? '✓ С ТОБОЙ' : (!req.ok ? '🔒 ' + req.reason : (owned ? 'ПРИЗВАТЬ' : (p.dropOnly ? '🔒 РЕДКИЙ ДРОП' : 'КУПИТЬ • ' + fmtNum(p.price) + ' 🪙')))}
           </button>`;
         card.querySelector('button').onclick = () => {
           if (eq) return;
+          if (!req.ok) { showToast('🔒 Нужно: ' + req.reason); return; }
           if (owned) { S.pet = p.id; AudioEngine.blip(); }
           else if (!p.dropOnly && S.coins >= p.price) {
             S.coins -= p.price; S.ownedPets.push(p.id); S.pet = p.id;
@@ -2713,7 +3289,8 @@ html, body {
         grid.appendChild(card);
       });
     } else if (activeShopTab === 'special') {
-      // 1. Рыбные котлеты
+      // 1. Рыбные котлеты (Hardcore 3.0 price: 1100)
+      const cutletPrice = 1100;
       const c1 = document.createElement('div');
       c1.className = 'item-card';
       c1.innerHTML = `
@@ -2722,34 +3299,37 @@ html, body {
           <div><div class="item-name">Рыбные котлеты (у тебя: ${S.cutlets})</div><div class="item-sub">Расходник: на 30с ускоряет бег на +40% и усиливает обтирание в 2.5 раза!</div></div>
         </div>
         <div style="display:flex;gap:6px">
-          <button class="item-btn ${S.coins >= 160 ? 'buy' : 'disabled'}" id="buyCutlet">КУПИТЬ • 160 🪙</button>
+          <button class="item-btn ${S.coins >= cutletPrice ? 'buy' : 'disabled'}" id="buyCutlet">КУПИТЬ • 1 100 🪙</button>
           ${S.cutlets > 0 ? '<button class="item-btn active" id="eatCutlet">СЪЕСТЬ</button>' : ''}
         </div>`;
       c1.querySelector('#buyCutlet').onclick = () => {
-        if (S.coins < 160) return;
-        S.coins -= 160; S.cutlets += 1; AudioEngine.buy(); saveGame(); updateHud(); renderShopTab();
+        if (S.coins < cutletPrice) return;
+        S.coins -= cutletPrice; S.cutlets += 1; AudioEngine.buy(); saveGame(); updateHud(); renderShopTab();
       };
       if (c1.querySelector('#eatCutlet')) {
         c1.querySelector('#eatCutlet').onclick = () => { useCutlet(); renderShopTab(); };
       }
       grid.appendChild(c1);
 
-      // 2. Волшебная пропитка для ткани (2000 -> Китайский шлейф)
+      // 2. Волшебная пропитка для ткани (15 000 + lvl 5 + school boss -> Китайский шлейф)
+      const propPrice = 15000;
+      const propReq = checkGearReq({ reqLevel: 5, reqBoss: 'school' });
       const boughtProp = S.magicImpregnationBought || S.ownedTrails.includes('chinese');
       const c2 = document.createElement('div');
-      c2.className = 'item-card' + (boughtProp ? ' equipped' : '');
+      c2.className = 'item-card' + (boughtProp ? ' equipped' : (!propReq.ok ? ' locked-drop' : ''));
       c2.innerHTML = `
         <div class="item-head">
           <div class="item-swatch" style="background:linear-gradient(135deg,#dc2626,#facc15)">🧪</div>
-          <div><div class="item-name">Волшебная пропитка для ткани</div><div class="item-sub">Стоит 2000 шлейфмонеток. При покупке мгновенно открывает красно-золотой <b>«Китайский»</b> шлейф с иероглифами!</div></div>
+          <div><div class="item-name">Волшебная пропитка для ткани</div><div class="item-sub">Стоит 15 000 шлейфмонеток. Мгновенно открывает красно-золотой <b>«Китайский»</b> шлейф с иероглифами!${!boughtProp && !propReq.ok ? '<br><span class="tag lock">🔒 Требуется: ' + propReq.reason + '</span>' : ''}</div></div>
         </div>
-        <button class="item-btn ${boughtProp ? 'active' : (S.coins >= 2000 ? 'buy' : 'disabled')}">
-          ${boughtProp ? '✓ ПРОПИТКА КУПЛЕНА (КИТАЙСКИЙ ОТКРЫТ)' : 'КУПИТЬ • 2 000 🪙'}
+        <button class="item-btn ${boughtProp ? 'active' : (!propReq.ok ? 'disabled' : (S.coins >= propPrice ? 'buy' : 'disabled'))}">
+          ${boughtProp ? '✓ ПРОПИТКА КУПЛЕНА (КИТАЙСКИЙ ОТКРЫТ)' : (!propReq.ok ? '🔒 ' + propReq.reason : 'КУПИТЬ • 15 000 🪙')}
         </button>`;
       c2.querySelector('button').onclick = () => {
         if (boughtProp) return;
-        if (S.coins < 2000) { showToast('Нужно 2000 шлейфмонеток!'); return; }
-        S.coins -= 2000;
+        if (!propReq.ok) { showToast('🔒 Нужно: ' + propReq.reason); return; }
+        if (S.coins < propPrice) { showToast('Нужно 15 000 шлейфмонеток!'); return; }
+        S.coins -= propPrice;
         S.magicImpregnationBought = true;
         if (!S.ownedTrails.includes('chinese')) S.ownedTrails.push('chinese');
         S.trail = 'chinese';
@@ -2759,16 +3339,16 @@ html, body {
       };
       grid.appendChild(c2);
 
-      // 3. Починка брони
+      // 3. Починка брони (Hardcore 3.0 price)
       const armor = getArmor();
       const needRepair = armor.maxHp > 0 && S.armorHp < armor.maxHp;
-      const repCost = Math.max(40, Math.round((armor.maxHp - S.armorHp) * 0.45));
+      const repCost = Math.max(250, Math.round((armor.maxHp - S.armorHp) * 2.2));
       const c3 = document.createElement('div');
       c3.className = 'item-card';
       c3.innerHTML = `
         <div class="item-head">
           <div class="item-swatch" style="background:#0284c7">🔧</div>
-          <div><div class="item-name">Починка брони (${S.armorHp}/${armor.maxHp})</div><div class="item-sub">Мгновенно восстанавливает прочность текущей брони на 100%.</div></div>
+          <div><div class="item-name">Починка брони (${Math.ceil(S.armorHp)}/${armor.maxHp})</div><div class="item-sub">Мгновенно восстанавливает прочность текущей брони на 100%.</div></div>
         </div>
         <button class="item-btn ${needRepair && S.coins >= repCost ? 'buy' : 'disabled'}">
           ${armor.maxHp === 0 ? 'НЕТ БРОНИ' : (!needRepair ? '✓ БРОНЯ ЦЕЛА' : 'ПОЧИНИТЬ • ' + fmtNum(repCost) + ' 🪙')}
@@ -2786,7 +3366,7 @@ html, body {
   document.getElementById('shopTabs').addEventListener('click', (e) => {
     const b = e.target.closest('.tab-btn');
     if (!b) return;
-    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('#shopTabs .tab-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
     activeShopTab = b.dataset.tab;
     AudioEngine.blip();
@@ -2795,27 +3375,62 @@ html, body {
 
   function openMapModal() {
     AudioEngine.unlock(); AudioEngine.blip();
+    document.getElementById('mapCoins').textContent = fmtNum(S.coins);
     const grid = document.getElementById('mapGrid');
     grid.innerHTML = '';
 
     MAPS.forEach((m, idx) => {
       const unlocked = isMapUnlocked(m);
+      const chk = getMapUnlockCheck(m);
       const bossDone = S.defeatedBosses.includes(m.id);
       const isCur = world.mapId === m.id;
       const card = document.createElement('div');
       card.className = 'map-card' + (isCur ? ' current' : '');
+
+      let lockTags = '';
+      if (!unlocked) {
+        const prevBossName = BOSS_LABELS[m.unlockBoss] || 'предыдущего босса';
+        lockTags = `<div class="badge-row">
+          <span class="tag ${chk.bossOk ? 'boss-ok' : 'lock'}">${chk.bossOk ? '✓' : '🔒'} Босс: ${prevBossName}</span>
+          <span class="tag ${chk.lvlOk ? 'boss-ok' : 'lock'}">${chk.lvlOk ? '✓' : '🔒'} Ур. шлейфа ${m.reqLevel} (у тебя ${S.shleifLevel})</span>
+          <span class="tag ${chk.coinsOk ? 'boss-ok' : 'lock'}">${chk.coinsOk ? '✓' : '🔒'} Вход: ${fmtNum(m.unlockCost)} 🪙</span>
+        </div>`;
+      }
+
+      const btnClass = isCur ? 'active' : (unlocked ? 'equip' : (chk.ready ? 'buy' : 'disabled'));
+      const btnText = isCur
+        ? '📍 ТЫ ЗДЕСЬ'
+        : (unlocked
+          ? 'ПЕРЕЙТИ НА ЛОКАЦИЮ'
+          : (chk.ready ? `🔓 ОТКРЫТЬ КАРТУ • ${fmtNum(m.unlockCost)} 🪙` : '🔒 ВЫПОЛНИ ВСЕ УСЛОВИЯ ВЫШЕ'));
+
       card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
           <div style="font-weight:900;font-size:15px">${idx + 1}. ${m.icon} ${m.name}</div>
           <span class="tag ${bossDone ? 'boss-ok' : 'boss-live'}">${bossDone ? '✓ Босс отшлифован' : '⚔️ ' + m.bossName}</span>
         </div>
         <div class="item-sub">${m.desc}</div>
+        ${lockTags}
         <div class="badge-row">${m.drops.map(d => `<span class="tag drop">🎁 ${d}</span>`).join('')}</div>
-        <button class="item-btn ${isCur ? 'active' : (unlocked ? 'equip' : 'disabled')}">
-          ${isCur ? '📍 ТЫ ЗДЕСЬ' : (unlocked ? 'ПЕРЕЙТИ НА ЛОКАЦИЮ' : '🔒 ПОБЕДИ БОССА ПРЕДЫДУЩЕЙ КАРТЫ')}
-        </button>`;
+        <button class="item-btn ${btnClass}">${btnText}</button>`;
+
       card.querySelector('button').onclick = () => {
-        if (!unlocked || isCur) return;
+        if (isCur) return;
+        if (!unlocked) {
+          if (!chk.ready) {
+            showToast('🔒 Нужно победить предыдущего босса, поднять уровень шлейфа и накопить монеты!');
+            return;
+          }
+          S.coins -= m.unlockCost;
+          if (!S.unlockedMaps.includes(m.id)) S.unlockedMaps.push(m.id);
+          AudioEngine.legendary();
+          haptic(true);
+          showToast(`🔓 Открыта локация: ${m.icon} ${m.name}!`);
+          saveGame();
+          updateHud();
+          openMapModal();
+          return;
+        }
         S.currentMap = m.id;
         buildWorld(m.id);
         saveGame();
@@ -2849,6 +3464,7 @@ html, body {
   document.getElementById('soundBtn').addEventListener('click', () => {
     S.soundOn = !S.soundOn;
     AudioEngine.setEnabled(S.soundOn);
+    if (!S.soundOn) AudioEngine.stopCreditsMelody();
     document.getElementById('soundBtn').textContent = S.soundOn ? '🔊' : '🔇';
     saveGame();
   });
@@ -2857,11 +3473,13 @@ html, body {
   let currentInteract = null;
   document.getElementById('ctxInteractBtn').addEventListener('click', () => {
     if (!currentInteract) return;
-    if (currentInteract.type === 'nurik') {
+    if (currentInteract.type === 'uno_table') {
+      openFunModal('uno');
+    } else if (currentInteract.type === 'nurik') {
       const tips = [
-        '«Держи кнопку ШЛИФОВАТЬ, пока шкала Легендарного блеска не заполнится — получишь x5 монет!»',
-        '«Дежурного по этажу лучше шлифовать со спины, пока его фонарь смотрит в другую сторону!»',
-        '«В Шкафе Туза есть Волшебная пропитка за 2000 🪙 — она открывает Китайский шлейф!»',
+        '«Держи кнопку ШЛИФОВАТЬ, пока шкала Легендарного блеска не заполнится — получишь x5 монет и много XP!»',
+        '«В 3.0 дежурный и боссы сбивают комбо при ударе! Обходи Дежурного строго со спины!»',
+        '«Загляни за стол УНО в коридоре или нажми "Развлечения" — 3 победы подряд над Сабиром дают редкий бонус!»',
         '«Когда победишь всех 7 боссов, дверь в комнату 320 откроется. Но без сета Мухаметовича с МК там будет жарко!»'
       ];
       openDialog('nurik', 'НУРИК • СЮЖЕТНЫЙ NPC', tips[Math.floor(Math.random() * tips.length)]);
@@ -2899,10 +3517,600 @@ html, body {
   });
 
   // =========================================================================
+  // 10B. ENTERTAINMENT MINI-GAMES (UNO WITH SABIR & THIMBLES WITH TUZ) + CREDITS
+  // =========================================================================
+  const UNO_COLORS = ['red', 'blue', 'green', 'yellow'];
+  const UNO_COLOR_NAMES = { red: '🔴 Красный', blue: '🔵 Синий', green: '🟢 Зелёный', yellow: '🟡 Жёлтый' };
+
+  const uno = {
+    active: false,
+    bet: 100,
+    deck: [],
+    discard: [],
+    playerHand: [],
+    sabirHand: [],
+    activeColor: 'red',
+    turn: 'player',
+    pendingWildIdx: -1,
+    unoArmed: false,
+    unoDeclared: false,
+    unoDeadline: 0,
+    unoTickTimer: null,
+    sabirTimer: null
+  };
+
+  function clearUnoTimers() {
+    if (uno.unoTickTimer) { clearInterval(uno.unoTickTimer); uno.unoTickTimer = null; }
+    if (uno.sabirTimer) { clearTimeout(uno.sabirTimer); uno.sabirTimer = null; }
+  }
+
+  function buildUnoDeck() {
+    const d = [];
+    UNO_COLORS.forEach(c => {
+      for (let n = 0; n <= 9; n++) d.push({ color: c, val: String(n), kind: 'num' });
+      d.push({ color: c, val: '⊘', kind: 'skip' });
+      d.push({ color: c, val: '⊘', kind: 'skip' });
+      d.push({ color: c, val: '+2', kind: 'draw2' });
+      d.push({ color: c, val: '+2', kind: 'draw2' });
+    });
+    for (let i = 0; i < 6; i++) d.push({ color: 'wild', val: '🌈', kind: 'wild' });
+    for (let i = d.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = d[i]; d[i] = d[j]; d[j] = tmp;
+    }
+    return d;
+  }
+
+  function drawUnoCard() {
+    if (uno.deck.length === 0) {
+      const top = uno.discard.pop();
+      uno.deck = uno.discard.length > 0 ? uno.discard.splice(0) : buildUnoDeck();
+      for (let i = uno.deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = uno.deck[i]; uno.deck[i] = uno.deck[j]; uno.deck[j] = tmp;
+      }
+      if (top) uno.discard.push(top);
+    }
+    return uno.deck.pop();
+  }
+
+  function canPlayUnoCard(card) {
+    if (!card) return false;
+    if (card.kind === 'wild') return true;
+    const top = uno.discard[uno.discard.length - 1];
+    if (!top) return true;
+    return card.color === uno.activeColor || card.val === top.val;
+  }
+
+  function unoCardHtml(card, clsExtra = '') {
+    const cCls = card.kind === 'wild' ? 'c-wild' : ('c-' + card.color);
+    const sub = card.kind === 'skip' ? 'ПРОПУСК' : (card.kind === 'draw2' ? 'БЕРИ 2' : (card.kind === 'wild' ? 'ЦВЕТ' : 'УНО'));
+    return `<div class="uno-card ${cCls} ${clsExtra}"><div class="u-big">${card.val}</div><div class="u-sub">${sub}</div></div>`;
+  }
+
+  function setUnoQuote(text) {
+    document.getElementById('unoSabirQuote').textContent = text;
+  }
+
+  function armUnoShout() {
+    if (uno.playerHand.length !== 1) {
+      disarmUnoShout();
+      return;
+    }
+    uno.unoArmed = true;
+    uno.unoDeclared = false;
+    uno.unoDeadline = performance.now() + 3600;
+    const btn = document.getElementById('unoShoutBtn');
+    btn.classList.add('active');
+    if (uno.unoTickTimer) clearInterval(uno.unoTickTimer);
+    uno.unoTickTimer = setInterval(() => {
+      if (!uno.active || !uno.unoArmed || uno.unoDeclared) {
+        disarmUnoShout();
+        return;
+      }
+      const left = (uno.unoDeadline - performance.now()) / 1000;
+      if (left <= 0) {
+        disarmUnoShout();
+        uno.playerHand.push(drawUnoCard(), drawUnoCard());
+        AudioEngine.hit();
+        haptic(true);
+        setUnoQuote('«ХА-ХА! Забыл крикнуть УНО! Лови штраф +2 карты, как Нурик!»');
+        showToast('⚠️ Забыл нажать «УНО!» — штраф +2 карты!');
+        renderUnoUI();
+      } else {
+        document.getElementById('unoShoutSec').textContent = left.toFixed(1) + 'с';
+      }
+    }, 100);
+  }
+
+  function disarmUnoShout() {
+    uno.unoArmed = false;
+    if (uno.unoTickTimer) { clearInterval(uno.unoTickTimer); uno.unoTickTimer = null; }
+    document.getElementById('unoShoutBtn').classList.remove('active');
+  }
+
+  function renderUnoUI() {
+    document.getElementById('funCoins').textContent = fmtNum(S.coins);
+    document.getElementById('unoStreakTag').textContent = `🔥 Серия побед: ${S.unoWinStreak}/3`;
+    document.getElementById('unoSabirCount').textContent = String(uno.sabirHand.length);
+    document.getElementById('unoSabirHand').innerHTML = uno.sabirHand.map(() => '<div class="uno-back">UNO</div>').join('');
+
+    const top = uno.discard[uno.discard.length - 1];
+    document.getElementById('unoDiscardSlot').innerHTML = top ? unoCardHtml(top) : '<div class="uno-back" style="width:60px;height:88px;font-size:13px">UNO</div>';
+    document.getElementById('unoActiveColorTag').textContent = uno.active ? ('Цвет: ' + (UNO_COLOR_NAMES[uno.activeColor] || '—')) : 'Цвет: —';
+
+    const statusEl = document.getElementById('unoTurnStatus');
+    if (!uno.active) {
+      statusEl.textContent = 'Выбери ставку и нажми «ИГРАТЬ»!';
+    } else if (uno.pendingWildIdx >= 0) {
+      statusEl.textContent = '🌈 Выбери новый цвет карты!';
+    } else if (uno.turn === 'player') {
+      statusEl.textContent = '🟢 Твой ход! Сыграй карту или возьми из колоды';
+    } else {
+      statusEl.textContent = '⏳ Ход Сабира...';
+    }
+
+    const handEl = document.getElementById('unoPlayerHand');
+    handEl.innerHTML = '';
+    uno.playerHand.forEach((card, idx) => {
+      const ok = uno.active && uno.turn === 'player' && uno.pendingWildIdx < 0 && canPlayUnoCard(card);
+      const wrap = document.createElement('div');
+      wrap.innerHTML = unoCardHtml(card, ok ? 'playable' : 'dimmed');
+      const cardEl = wrap.firstElementChild;
+      cardEl.onclick = () => {
+        if (!ok) return;
+        playPlayerUnoCard(idx);
+      };
+      handEl.appendChild(cardEl);
+    });
+
+    document.getElementById('unoStartBtn').textContent = uno.active ? `Идёт партия (${fmtNum(uno.bet)} 🪙)` : `🃏 ИГРАТЬ • ${fmtNum(uno.bet)} 🪙`;
+    document.getElementById('unoStartBtn').className = 'item-btn ' + (uno.active ? 'disabled' : (S.coins >= uno.bet ? 'buy' : 'disabled'));
+  }
+
+  function startUnoMatch() {
+    if (uno.active) return;
+    if (S.coins < uno.bet) {
+      showToast('Недостаточно шлейфмонеток для ставки!');
+      return;
+    }
+    AudioEngine.unlock();
+    AudioEngine.cardFlip();
+    S.coins -= uno.bet;
+    clearUnoTimers();
+    disarmUnoShout();
+    uno.active = true;
+    uno.deck = buildUnoDeck();
+    uno.discard = [];
+    uno.playerHand = [];
+    uno.sabirHand = [];
+    uno.pendingWildIdx = -1;
+    uno.turn = 'player';
+    for (let i = 0; i < 6; i++) {
+      uno.playerHand.push(drawUnoCard());
+      uno.sabirHand.push(drawUnoCard());
+    }
+    let starter = drawUnoCard();
+    while (starter.kind !== 'num') {
+      uno.deck.unshift(starter);
+      starter = drawUnoCard();
+    }
+    uno.discard.push(starter);
+    uno.activeColor = starter.color;
+    document.getElementById('unoColorPicker').classList.remove('open');
+    setUnoQuote('«Раздали по 6 карт! Посмотрим, кто тут настоящий мастер УНО!»');
+    saveGame();
+    updateHud();
+    renderUnoUI();
+  }
+
+  function finishUnoMatch(playerWon) {
+    clearUnoTimers();
+    disarmUnoShout();
+    uno.active = false;
+    uno.pendingWildIdx = -1;
+    document.getElementById('unoColorPicker').classList.remove('open');
+    if (playerWon) {
+      const payout = uno.bet * 2;
+      grantCoins(payout);
+      const xpGain = uno.bet >= 2000 ? 140 : (uno.bet >= 500 ? 85 : 45);
+      grantXp(xpGain);
+      S.unoWinStreak += 1;
+      S.unoTotalWins += 1;
+      AudioEngine.bossWin();
+      haptic(true);
+      if (S.unoWinStreak >= 3) {
+        S.unoWinStreak = 0;
+        grantCoins(3000);
+        S.cutlets += 1;
+        grantXp(120);
+        setUnoQuote('«НЕВЕРОЯТНО! 3 ПОБЕДЫ ПОДРЯД! Держи редкий бонус: +3 000 🪙 и Рыбную котлету!»');
+        showToast('🏆 СЕРИЯ 3 ПОБЕДЫ В УНО! Редкий бонус: +3 000 🪙, +1 🐟 Котлета, +120 XP!');
+      } else {
+        setUnoQuote(`«Вот чёрт, отшлифовал меня в карты! Забирай ${fmtNum(payout)} 🪙!»`);
+        showToast(`🃏 Победа в УНО! +${fmtNum(payout)} 🪙 и +${xpGain} XP!`);
+      }
+    } else {
+      S.unoWinStreak = 0;
+      AudioEngine.hit();
+      haptic(true);
+      const taunts = [
+        '«ХА-ХА! Проиграл точно как Нурик в общаге! Гони шлейфмонетки!»',
+        '«Шлифованный король УНО непобедим! Попробуй ещё раз, если смелый!»',
+        '«Ставка моя! Иди пополируй носком диваны, чтобы отыграться!»'
+      ];
+      setUnoQuote(taunts[Math.floor(Math.random() * taunts.length)]);
+      showToast(`🃏 Сабир выиграл партию! Потеряно ${fmtNum(uno.bet)} 🪙.`);
+    }
+    saveGame();
+    updateHud();
+    renderUnoUI();
+  }
+
+  function applyUnoPlay(who, card, chosenColor) {
+    uno.discard.push(card);
+    uno.activeColor = card.kind === 'wild' ? chosenColor : card.color;
+    AudioEngine.cardFlip();
+
+    if (who === 'player') {
+      if (uno.playerHand.length === 0) {
+        finishUnoMatch(true);
+        return;
+      }
+      if (uno.playerHand.length === 1) armUnoShout();
+      else disarmUnoShout();
+
+      if (card.kind === 'draw2') {
+        uno.sabirHand.push(drawUnoCard(), drawUnoCard());
+        setUnoQuote('«Эй, +2?! Ладно, беру две... Ходи ещё раз!»');
+        uno.turn = 'player';
+        renderUnoUI();
+        return;
+      }
+      if (card.kind === 'skip') {
+        setUnoQuote('«Пропуск хода? Хитрый ход! Твой ход снова.»');
+        uno.turn = 'player';
+        renderUnoUI();
+        return;
+      }
+      uno.turn = 'sabir';
+      renderUnoUI();
+      scheduleSabirTurn();
+    } else {
+      if (uno.sabirHand.length === 0) {
+        finishUnoMatch(false);
+        return;
+      }
+      if (uno.sabirHand.length === 1) {
+        setUnoQuote('«УНО!! Осталась последняя карта — готовься проиграть!»');
+      }
+      if (card.kind === 'draw2') {
+        uno.playerHand.push(drawUnoCard(), drawUnoCard());
+        disarmUnoShout();
+        AudioEngine.hit();
+        setUnoQuote('«Лови +2 карты и пропуск хода! Мой ход снова!»');
+        uno.turn = 'sabir';
+        renderUnoUI();
+        scheduleSabirTurn();
+        return;
+      }
+      if (card.kind === 'skip') {
+        setUnoQuote('«Пропуск хода! Сиди смотри, как я хожу ещё раз!»');
+        uno.turn = 'sabir';
+        renderUnoUI();
+        scheduleSabirTurn();
+        return;
+      }
+      uno.turn = 'player';
+      renderUnoUI();
+    }
+  }
+
+  function playPlayerUnoCard(idx) {
+    const card = uno.playerHand[idx];
+    if (!card || !canPlayUnoCard(card)) return;
+    if (card.kind === 'wild') {
+      uno.pendingWildIdx = idx;
+      document.getElementById('unoColorPicker').classList.add('open');
+      renderUnoUI();
+      return;
+    }
+    uno.playerHand.splice(idx, 1);
+    applyUnoPlay('player', card, card.color);
+  }
+
+  function scheduleSabirTurn() {
+    if (uno.sabirTimer) clearTimeout(uno.sabirTimer);
+    uno.sabirTimer = setTimeout(() => {
+      if (!uno.active || uno.turn !== 'sabir') return;
+      const playableIdx = uno.sabirHand.findIndex(c => canPlayUnoCard(c));
+      if (playableIdx >= 0) {
+        const card = uno.sabirHand.splice(playableIdx, 1)[0];
+        let pickCol = card.color;
+        if (card.kind === 'wild') {
+          const counts = { red: 0, blue: 0, green: 0, yellow: 0 };
+          uno.sabirHand.forEach(c => { if (counts[c.color] !== undefined) counts[c.color]++; });
+          pickCol = UNO_COLORS.reduce((best, c) => counts[c] > counts[best] ? c : best, 'red');
+          setUnoQuote(`«Меняю цвет на ${UNO_COLOR_NAMES[pickCol]}!»`);
+        }
+        applyUnoPlay('sabir', card, pickCol);
+      } else {
+        uno.sabirHand.push(drawUnoCard());
+        AudioEngine.cardFlip();
+        setUnoQuote('«Нет хода... Тяну карту из колоды. Твоя очередь!»');
+        uno.turn = 'player';
+        renderUnoUI();
+      }
+    }, 720);
+  }
+
+  document.getElementById('unoBetControls').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-unobet]');
+    if (!btn || uno.active) return;
+    uno.bet = Number(btn.dataset.unobet) || 100;
+    document.querySelectorAll('[data-unobet]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    AudioEngine.blip();
+    renderUnoUI();
+  });
+  document.getElementById('unoStartBtn').addEventListener('click', startUnoMatch);
+  document.getElementById('unoDrawBtn').addEventListener('click', () => {
+    if (!uno.active || uno.turn !== 'player' || uno.pendingWildIdx >= 0) return;
+    const card = drawUnoCard();
+    uno.playerHand.push(card);
+    disarmUnoShout();
+    AudioEngine.cardFlip();
+    if (canPlayUnoCard(card)) {
+      setUnoQuote('«О, вытянул играбельную карту! Можешь сразу ходить!»');
+      renderUnoUI();
+    } else {
+      setUnoQuote('«Не подошла карта! Теперь хожу я!»');
+      uno.turn = 'sabir';
+      renderUnoUI();
+      scheduleSabirTurn();
+    }
+  });
+  document.getElementById('unoShoutBtn').addEventListener('click', () => {
+    if (!uno.unoArmed) return;
+    uno.unoDeclared = true;
+    disarmUnoShout();
+    AudioEngine.legendary();
+    setUnoQuote('«Успел крикнуть УНО! Ладно, штрафа не будет...»');
+    showToast('🔥 УНО засчитано!');
+  });
+  document.getElementById('unoColorPicker').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-ucol]');
+    if (!btn || uno.pendingWildIdx < 0) return;
+    const col = btn.dataset.ucol;
+    const card = uno.playerHand.splice(uno.pendingWildIdx, 1)[0];
+    uno.pendingWildIdx = -1;
+    document.getElementById('unoColorPicker').classList.remove('open');
+    applyUnoPlay('player', card, col);
+  });
+
+  // ===== THIMBLES WITH TUZ («Напёрстки у Туза») =====
+  const thimbles = {
+    phase: 'idle', // idle | reveal | shuffling | pick
+    bet: 100,
+    coinCup: 1,
+    positions: [0, 1, 2], // positions[cupIdx] = slot (0..2)
+    timers: []
+  };
+
+  function clearThimbleTimers() {
+    thimbles.timers.forEach(id => clearTimeout(id));
+    thimbles.timers = [];
+  }
+
+  function applyThimblePositions() {
+    const slots = document.querySelectorAll('#thimbleTrack .thimble-cup-slot');
+    slots.forEach((el, idx) => {
+      const x = thimbles.positions[idx] * 101;
+      el.style.transform = `translateX(${x}px)`;
+    });
+  }
+
+  function renderThimbleButtons() {
+    document.getElementById('funCoins').textContent = fmtNum(S.coins);
+    const busy = thimbles.phase !== 'idle';
+    const btn = document.getElementById('thimbleStartBtn');
+    btn.textContent = busy ? '⏳ Идёт раунд...' : `🥤 ЗАМЕШАТЬ • ${fmtNum(thimbles.bet)} 🪙`;
+    btn.className = 'item-btn ' + (busy ? 'disabled' : (S.coins >= thimbles.bet ? 'buy' : 'disabled'));
+  }
+
+  function startThimblesRound() {
+    if (thimbles.phase !== 'idle') return;
+    if (S.coins < thimbles.bet) {
+      showToast('Мало шлейфмонеток для ставки!');
+      return;
+    }
+    AudioEngine.unlock();
+    S.coins -= thimbles.bet;
+    saveGame();
+    updateHud();
+    clearThimbleTimers();
+
+    thimbles.phase = 'reveal';
+    thimbles.coinCup = Math.floor(Math.random() * 3);
+    thimbles.positions = [0, 1, 2];
+    applyThimblePositions();
+    renderThimbleButtons();
+
+    const slots = document.querySelectorAll('#thimbleTrack .thimble-cup-slot');
+    slots.forEach((el, idx) => {
+      el.classList.toggle('lifted', idx === thimbles.coinCup);
+      el.querySelector('.thimble-coin').classList.toggle('show', idx === thimbles.coinCup);
+    });
+    document.getElementById('thimbleStatus').textContent = '👀 Запоминай, под каким напёрстком монетка!';
+    document.getElementById('thimbleQuote').textContent = '«Смотри внимательно! Сейчас начну крутить!»';
+    AudioEngine.blip();
+
+    // Lower cup after 850ms and begin shuffling
+    thimbles.timers.push(setTimeout(() => {
+      slots.forEach(el => {
+        el.classList.remove('lifted');
+        el.querySelector('.thimble-coin').classList.remove('show');
+      });
+      thimbles.phase = 'shuffling';
+      document.getElementById('thimbleStatus').textContent = '🌀 Туз перемешивает напёрстки...';
+
+      const swaps = thimbles.bet >= 2000 ? 11 : (thimbles.bet >= 500 ? 9 : 8);
+      const stepMs = thimbles.bet >= 2000 ? 225 : (thimbles.bet >= 500 ? 255 : 285);
+      for (let i = 0; i < swaps; i++) {
+        thimbles.timers.push(setTimeout(() => {
+          const a = Math.floor(Math.random() * 3);
+          let b = Math.floor(Math.random() * 3);
+          while (b === a) b = (b + 1) % 3;
+          const tmp = thimbles.positions[a];
+          thimbles.positions[a] = thimbles.positions[b];
+          thimbles.positions[b] = tmp;
+          applyThimblePositions();
+          AudioEngine.cupShuffle();
+        }, 280 + i * stepMs));
+      }
+
+      thimbles.timers.push(setTimeout(() => {
+        thimbles.phase = 'pick';
+        document.getElementById('thimbleStatus').textContent = '👇 Нажми на напёрсток со шлейфмонеткой!';
+        document.getElementById('thimbleQuote').textContent = '«Ну что, где монетка, брат? Выбирай!»';
+      }, 320 + swaps * stepMs));
+    }, 850));
+  }
+
+  document.getElementById('thimbleTrack').addEventListener('click', (e) => {
+    if (thimbles.phase !== 'pick') return;
+    const slot = e.target.closest('.thimble-cup-slot');
+    if (!slot) return;
+    const pickedCup = Number(slot.dataset.cup);
+    thimbles.phase = 'idle';
+
+    const slots = document.querySelectorAll('#thimbleTrack .thimble-cup-slot');
+    slots.forEach((el, idx) => {
+      el.classList.add('lifted');
+      el.querySelector('.thimble-coin').classList.toggle('show', idx === thimbles.coinCup);
+    });
+
+    if (pickedCup === thimbles.coinCup) {
+      const payout = thimbles.bet * 2;
+      const xpGain = thimbles.bet >= 2000 ? 80 : (thimbles.bet >= 500 ? 45 : 25);
+      grantCoins(payout);
+      grantXp(xpGain);
+      AudioEngine.legendary();
+      haptic(true);
+      document.getElementById('thimbleStatus').textContent = `🎉 УГАДАЛ! Выигрыш +${fmtNum(payout)} 🪙 (+${xpGain} XP)!`;
+      document.getElementById('thimbleQuote').textContent = '«Глаз-алмаз! Забирай двойной куш!»';
+      showToast(`🥤 Напёрстки: победа! +${fmtNum(payout)} 🪙!`);
+    } else {
+      AudioEngine.hit();
+      haptic(true);
+      document.getElementById('thimbleStatus').textContent = '😅 ПУСТО! Монетка была под другим напёрстком!';
+      document.getElementById('thimbleQuote').textContent = '«Ловкость рук и никакого обмана! Давай ещё разок!»';
+      showToast(`🥤 Мимо! Ставка ${fmtNum(thimbles.bet)} 🪙 ушла Тузу.`);
+    }
+    saveGame();
+    updateHud();
+    renderThimbleButtons();
+  });
+
+  document.getElementById('thimbleBetControls').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tbet]');
+    if (!btn || thimbles.phase !== 'idle') return;
+    thimbles.bet = Number(btn.dataset.tbet) || 100;
+    document.querySelectorAll('[data-tbet]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    AudioEngine.blip();
+    renderThimbleButtons();
+  });
+  document.getElementById('thimbleStartBtn').addEventListener('click', startThimblesRound);
+
+  function openFunModal(tab = 'uno') {
+    AudioEngine.unlock();
+    AudioEngine.blip();
+    document.getElementById('unoSabirPortrait').innerHTML = makePortrait('sabir');
+    document.getElementById('thimbleTuzPortrait').innerHTML = makePortrait('tuz');
+    document.querySelectorAll('#funTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.funtab === tab));
+    document.getElementById('funUnoPanel').classList.toggle('active', tab === 'uno');
+    document.getElementById('funThimblesPanel').classList.toggle('active', tab === 'thimbles');
+    applyThimblePositions();
+    renderUnoUI();
+    renderThimbleButtons();
+    document.getElementById('funModal').classList.add('open');
+  }
+
+  function closeFunModal() {
+    clearUnoTimers();
+    clearThimbleTimers();
+    if (uno.active) {
+      uno.active = false;
+      disarmUnoShout();
+    }
+    thimbles.phase = 'idle';
+    document.getElementById('funModal').classList.remove('open');
+  }
+
+  document.getElementById('openFunBtn').addEventListener('click', () => openFunModal('uno'));
+  document.getElementById('closeFunBtn').addEventListener('click', closeFunModal);
+  document.getElementById('funTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('.tab-btn');
+    if (!b) return;
+    const tab = b.dataset.funtab;
+    document.querySelectorAll('#funTabs .tab-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('funUnoPanel').classList.toggle('active', tab === 'uno');
+    document.getElementById('funThimblesPanel').classList.toggle('active', tab === 'thimbles');
+    AudioEngine.blip();
+    applyThimblePositions();
+    renderUnoUI();
+    renderThimbleButtons();
+  });
+
+  // ===== ANIMATED CREATOR CREDITS («Титры») =====
+  function openCredits(isVictory = false, customBadge = '') {
+    AudioEngine.unlock();
+    const badge = document.getElementById('creditsVictoryBadge');
+    const title = document.getElementById('creditsHeaderTitle');
+    if (isVictory) {
+      badge.style.display = 'inline-block';
+      badge.textContent = customBadge || '🏆 ЛЕГЕНДАРНАЯ ПОБЕДА! МИР ОТШЛИФОВАН! 🏆';
+      title.textContent = '🏆 ФИНАЛЬНЫЕ ТИТРЫ';
+    } else {
+      badge.style.display = 'none';
+      title.textContent = '🎬 ТИТРЫ СОЗДАТЕЛЕЙ';
+    }
+    const roll = document.getElementById('creditsRoll');
+    roll.style.animation = 'none';
+    void roll.offsetWidth;
+    roll.style.animation = '';
+    document.getElementById('creditsModal').classList.add('open');
+    AudioEngine.creditsMelody();
+  }
+
+  function closeCredits() {
+    AudioEngine.stopCreditsMelody();
+    document.getElementById('creditsModal').classList.remove('open');
+  }
+
+  document.getElementById('openCreditsBtn').addEventListener('click', () => openCredits(false));
+  document.getElementById('introCreditsBtn').addEventListener('click', () => openCredits(false));
+  document.getElementById('closeCreditsBtn').addEventListener('click', closeCredits);
+  document.getElementById('creditsDoneBtn').addEventListener('click', closeCredits);
+
+  // =========================================================================
   // 11. HUD UPDATER
   // =========================================================================
   function updateHud() {
     document.getElementById('coinVal').textContent = fmtNum(S.coins);
+    const need = xpNeeded(S.shleifLevel);
+    const xpRatio = clamp((S.shleifXp / Math.max(1, need)) * 100, 0, 100);
+    document.getElementById('lvlVal').textContent = String(S.shleifLevel);
+    document.getElementById('xpPct').textContent = Math.floor(xpRatio) + '%';
+    document.getElementById('xpBarFill').style.width = xpRatio + '%';
+    if (document.getElementById('funModal').classList.contains('open')) {
+      document.getElementById('funCoins').textContent = fmtNum(S.coins);
+    }
+    if (document.getElementById('mapModal').classList.contains('open')) {
+      document.getElementById('mapCoins').textContent = fmtNum(S.coins);
+    }
     const armor = getArmor();
     document.getElementById('armorNameHud').textContent = armor.name;
     document.getElementById('armorHpHud').textContent = `${Math.ceil(S.armorHp)}/${armor.maxHp}`;
@@ -3210,33 +4418,33 @@ html, body {
       if (n.behavior === 'walk' || n.behavior === 'fishmage' || n.behavior === 'gladiator') {
         n.aiTimer -= dt;
         const dP = dist(n.x, n.y, player.x, player.y);
-        const aggroRange = (n.behavior === 'gladiator' ? 210 : (n.behavior === 'fishmage' ? 230 : 0)) * stealthFactor;
+        const aggroRange = (n.behavior === 'gladiator' ? 275 : (n.behavior === 'fishmage' ? 295 : 0)) * stealthFactor;
 
         if ((n.behavior === 'gladiator' || n.behavior === 'fishmage') && dP < aggroRange) {
           const ang = Math.atan2(player.y - n.y, player.x - n.x);
           n.facing = ang;
-          const spd = n.behavior === 'gladiator' ? 115 : 85;
+          const spd = n.behavior === 'gladiator' ? 155 : 120;
           n.vx = Math.cos(ang) * spd;
           n.vy = Math.sin(ang) * spd;
           n.attackCd -= dt;
-          if (dP < 42 && n.attackCd <= 0) {
-            n.attackCd = 1.9;
+          if (dP < 46 && n.attackCd <= 0) {
+            n.attackCd = n.behavior === 'gladiator' ? 1.35 : 1.45;
             n.emoji = '❗'; n.emojiTimer = 0.9;
-            hurtPlayer(n.behavior === 'gladiator' ? 14 : 10, false);
+            hurtPlayer(n.behavior === 'gladiator' ? 26 : 20, false);
           }
         } else {
           if (n.aiTimer <= 0) {
             n.aiTimer = 1.6 + Math.random() * 2.2;
             const ang = Math.random() * Math.PI * 2;
-            const spd = 50 + Math.random() * 35;
+            const spd = 62 + Math.random() * 40;
             n.vx = Math.cos(ang) * spd;
             n.vy = Math.sin(ang) * spd;
             n.facing = ang;
           }
           if (dist(n.x, n.y, n.startX, n.startY) > 260) {
             const ang = Math.atan2(n.startY - n.y, n.startX - n.x);
-            n.vx = Math.cos(ang) * 70;
-            n.vy = Math.sin(ang) * 70;
+            n.vx = Math.cos(ang) * 85;
+            n.vy = Math.sin(ang) * 85;
             n.facing = ang;
           }
         }
@@ -3252,7 +4460,7 @@ html, body {
       if (p.shine > 0) p.shine = Math.max(0, p.shine - dt * 0.12);
     }
 
-    // Boss AI
+    // Boss AI (Hardcore 3.0: faster patrol, wider vision cone, heavier hits)
     const b = world.boss;
     if (b && b.hp > 0) {
       if (b.shineFlash > 0) b.shineFlash -= dt;
@@ -3262,46 +4470,46 @@ html, body {
       } else {
         const dP = dist(b.x, b.y, player.x, player.y);
         const angToP = Math.atan2(player.y - b.y, player.x - b.x);
-        const viewRange = (b.id === 'dezhurny' ? 250 : 340) * stealthFactor;
-        const viewCone = (b.id === 'dezhurny' ? 0.95 : 1.8) * stealthFactor;
+        const viewRange = (b.id === 'dezhurny' ? 325 : 420) * stealthFactor;
+        const viewCone = (b.id === 'dezhurny' ? 1.15 : 2.0) * stealthFactor;
 
         if (b.id === 'dezhurny') {
-          // Patrols and sweeps vision cone so player can sneak behind!
+          // Faster sweeping patrol with wider vision cone
           b.aiTimer += dt;
-          b.facing = Math.sin(b.aiTimer * 0.85) * 1.45 + Math.PI;
-          b.x += Math.cos(b.aiTimer * 0.6) * 45 * dt;
-          b.y += Math.sin(b.aiTimer * 0.9) * 35 * dt;
+          b.facing = Math.sin(b.aiTimer * 1.25) * 1.65 + Math.PI;
+          b.x += Math.cos(b.aiTimer * 0.95) * 78 * dt;
+          b.y += Math.sin(b.aiTimer * 1.25) * 62 * dt;
           resolveWallCollisions(b, b.r);
           if (dP < viewRange && angleDiff(b.facing, angToP) < viewCone) {
             b.attackCd -= dt;
             if (b.attackCd <= 0) {
-              b.attackCd = 1.6;
+              b.attackCd = 1.15;
               b.speech = 'А НУ СТОЯТЬ!'; b.speechTimer = 1.2;
-              hurtPlayer(12, true, 1.0);
+              hurtPlayer(24, true, 1.15);
             }
           }
         } else {
           // Active chase & attack bosses
-          const chaseSpd = b.id === 'tamasek' ? 132 : (b.id === 'sabir' ? 128 : 98);
-          if (dP < 520 || world.mapId === 'room320') {
+          const chaseSpd = b.id === 'tamasek' ? 172 : (b.id === 'sabir' ? 168 : 138);
+          if (dP < 640 || world.mapId === 'room320') {
             b.facing = angToP;
-            if (dP > 52) {
+            if (dP > 50) {
               b.x += Math.cos(angToP) * chaseSpd * dt;
               b.y += Math.sin(angToP) * chaseSpd * dt;
               resolveWallCollisions(b, b.r);
             }
             b.attackCd -= dt;
-            if (b.attackCd <= 0.6 && b.attackCd > 0) {
-              b.telegraph = 1 - (b.attackCd / 0.6);
+            if (b.attackCd <= 0.55 && b.attackCd > 0) {
+              b.telegraph = 1 - (b.attackCd / 0.55);
             }
             if (b.attackCd <= 0) {
               b.telegraph = 0;
-              b.attackCd = b.id === 'tamasek' ? 2.1 : 2.5;
-              const hitRad = b.id === 'tamasek' ? 128 : 95;
+              b.attackCd = b.id === 'tamasek' ? 1.55 : (b.id === 'sabir' ? 1.75 : 1.9);
+              const hitRad = b.id === 'tamasek' ? 136 : 108;
               world.rings.push({ x: b.x, y: b.y, r: 16, maxR: hitRad, color: '#ef4444', life: 0.35, maxLife: 0.35 });
               if (dP <= hitRad) {
-                const dmg = b.id === 'tamasek' ? 45 : (b.id === 'sabir' ? 38 : 18);
-                hurtPlayer(dmg, b.id === 'tamasek' || b.id === 'sabir', b.id === 'tamasek' ? 2.3 : 1.1);
+                const dmg = b.id === 'tamasek' ? 85 : (b.id === 'sabir' ? 70 : 34);
+                hurtPlayer(dmg, b.id === 'tamasek' || b.id === 'sabir', b.id === 'tamasek' ? 2.4 : 1.25);
               }
               if (b.id === 'tamasek') {
                 b.speech = Math.random() < 0.55 ? 'НЕЕЕЕЕЕЕТ!' : 'СДАЮСЬ!';
@@ -3365,6 +4573,12 @@ html, body {
         currentInteract = { type: sn.id, label: sn.id === 'tuz' ? '🛒 Открыть «Шкаф Туза»' : `💬 Поговорить: ${sn.name}` };
         break;
       }
+    }
+    if (!currentInteract && world.unoTable && dist(player.x, player.y, world.unoTable.x, world.unoTable.y) < 88) {
+      currentInteract = {
+        type: 'uno_table',
+        label: '🃏 Играть за столом УНО / Напёрстки'
+      };
     }
     if (!currentInteract && world.door320 && dist(player.x, player.y, world.door320.x, world.door320.y) < 84) {
       currentInteract = {
@@ -3654,6 +4868,41 @@ html, body {
       ctx.restore();
     }
 
+    // Interactive Dorm 3 UNO Table
+    if (world.unoTable) {
+      const ut = world.unoTable;
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.beginPath(); ctx.ellipse(ut.x, ut.y + 8, 56, 36, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#15803d';
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 3.5;
+      ctx.shadowColor = '#facc15';
+      ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.ellipse(ut.x, ut.y, 54, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      // Colorful UNO cards on the table
+      const cardCols = ['#ef4444', '#3b82f6', '#facc15', '#22c55e'];
+      cardCols.forEach((cc, i) => {
+        ctx.save();
+        ctx.translate(ut.x - 18 + i * 12, ut.y - 4 + (i % 2) * 5);
+        ctx.rotate((i - 1.5) * 0.22);
+        ctx.fillStyle = cc;
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1.4;
+        ctx.fillRect(-6, -9, 12, 18);
+        ctx.strokeRect(-6, -9, 12, 18);
+        ctx.restore();
+      });
+      ctx.font = '900 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#000';
+      ctx.fillText('🃏 СТОЛ УНО', ut.x + 1, ut.y - 41);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('🃏 СТОЛ УНО', ut.x, ut.y - 42);
+      ctx.restore();
+    }
+
     // 3. Interactive Furniture / Props
     for (const p of world.props) {
       ctx.save();
@@ -3751,10 +5000,10 @@ html, body {
     if (b && b.hp > 0) {
       if (b.id === 'dezhurny') {
         const stealthFactor = Math.max(0.35, 1 - S.skills.stealth * 0.065);
-        const vr = 250 * stealthFactor;
-        const vc = 0.95 * stealthFactor;
+        const vr = 325 * stealthFactor;
+        const vc = 1.15 * stealthFactor;
         ctx.save();
-        ctx.fillStyle = 'rgba(250, 204, 21, 0.22)';
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.24)';
         ctx.beginPath();
         ctx.moveTo(b.x, b.y);
         ctx.arc(b.x, b.y, vr, b.facing - vc, b.facing + vc);
@@ -3763,7 +5012,7 @@ html, body {
         ctx.restore();
       }
       if (b.telegraph > 0) {
-        const hitRad = b.id === 'tamasek' ? 128 : 95;
+        const hitRad = b.id === 'tamasek' ? 136 : 108;
         ctx.save();
         ctx.fillStyle = `rgba(239,68,68,${0.14 + b.telegraph * 0.28})`;
         ctx.strokeStyle = '#ef4444';
@@ -3905,6 +5154,8 @@ html, body {
         document.getElementById('introModal').classList.contains('open') ||
         document.getElementById('shopModal').classList.contains('open') ||
         document.getElementById('mapModal').classList.contains('open') ||
+        document.getElementById('funModal').classList.contains('open') ||
+        document.getElementById('creditsModal').classList.contains('open') ||
         document.getElementById('dialogOverlay').classList.contains('open');
       if (!modalOpen) step(dt);
       render();
@@ -3918,6 +5169,7 @@ html, body {
   window.__onAppPause = () => {
     saveGame();
     gamePaused = true;
+    AudioEngine.stopCreditsMelody();
     AudioEngine.suspend();
   };
   window.__onAppResume = () => {
@@ -3926,11 +5178,13 @@ html, body {
     AudioEngine.resume();
   };
   window.__onBackPressed = () => {
-    const modals = ['dialogOverlay', 'shopModal', 'mapModal'];
+    const modals = ['creditsModal', 'funModal', 'dialogOverlay', 'shopModal', 'mapModal'];
     for (const id of modals) {
       const el = document.getElementById(id);
-      if (el.classList.contains('open')) {
+      if (el && el.classList.contains('open')) {
         if (id === 'dialogOverlay') closeDialog();
+        else if (id === 'creditsModal') closeCredits();
+        else if (id === 'funModal') closeFunModal();
         else el.classList.remove('open');
         return;
       }

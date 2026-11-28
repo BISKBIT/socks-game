@@ -1411,7 +1411,7 @@ html, body {
       <div class="hud-pill" id="gearPill">🧦 <span id="gearText">Дырявый</span></div>
     </div>
     <div class="hud-group">
-      <div class="hud-pill yarik" id="yarikPill">⚡ Ярик: <span id="yarikTimer">4% шанс</span></div>
+      <div class="hud-pill yarik" id="yarikPill">⚡ Ярик: <span id="yarikTimer">0.1% шанс</span></div>
       <button class="hud-btn btn-hero" id="openHeroBtn">🦸 Герои</button>
       <button class="hud-btn btn-fun" id="openFunBtn">🎲 Развлечения</button>
       <button class="hud-btn btn-map" id="openMapBtn">🗺️ Карта</button>
@@ -1450,8 +1450,8 @@ html, body {
     <div class="portrait-frame" id="bannerPortrait1" style="width:66px;height:66px"></div>
     <div class="portrait-frame" id="bannerPortrait2" style="width:66px;height:66px"></div>
   </div>
-  <div id="bannerTitle" style="font-size:20px;font-weight:900;color:#fde047;text-shadow:0 2px 0 #000">⚡ ЯРИК-ИВЕНТ! x10 МОНЕТ!</div>
-  <div id="bannerSub" style="font-size:13px;color:#fff;margin-top:4px">Редкий прок сработал! 45 секунд легендарного шлейфа x10!</div>
+  <div id="bannerTitle" style="font-size:20px;font-weight:900;color:#fde047;text-shadow:0 2px 0 #000">⚡ ЯРИК-ИВЕНТ! x5 МОНЕТ!</div>
+  <div id="bannerSub" style="font-size:13px;color:#fff;margin-top:4px">Редкий прок сработал! 10 секунд легендарного шлейфа x5!</div>
 </div>
 
 <!-- MOBILE TOUCH CONTROLS -->
@@ -1534,7 +1534,7 @@ html, body {
       <div class="intro-story" style="margin-bottom:0">
         <b>ОБНОВЛЕНИЕ 4.0:</b><br>
         Сабир и Нурик рубились в <b>УНО</b> на 3-м этаже общаги, и теперь весь мир стал «шлифованным»!<br><br>
-        В 4.0: перебалансированы боссы (честный радиус удара и КД стана 7с), добавлено <b>переключение героев №1–№4</b>, обновлены комнаты общаги (<b>312 Нурислам</b>, <b>319 К. Арслан</b>, <b>320 Таймасов</b>, <b>321 Сабир</b>), открыт <b>Актовый зал</b> в Школе, редкий <b>Ярик-ивент x10</b>, а также <b>«Умывашка носком»</b>, <b>«Таймасов футбол»</b> и <b>«Колесо фортуны»</b>!
+        В 4.0: перебалансированы боссы (честный радиус удара и КД стана 7с), добавлено <b>переключение героев №1–№4</b>, обновлены комнаты общаги (<b>312 Нурислам</b>, <b>319 К. Арслан</b>, <b>320 Таймасов</b>, <b>321 Сабир</b>), открыт <b>Актовый зал</b> в Школе, редкий <b>Ярик-ивент x5</b>, а также <b>«Умывашка носком»</b>, <b>«Таймасов футбол»</b> и <b>«Колесо фортуны»</b>!
       </div>
     </div>
     <div class="modal-footer">
@@ -1943,7 +1943,7 @@ html, body {
         <polygon points="24,35 42,35 39,45 27,45" fill="#fef08a" stroke="#000" stroke-width="2"/>
         <polygon points="46,35 64,35 61,45 49,45" fill="#fef08a" stroke="#000" stroke-width="2"/>
         <path d="M33 52 Q44 62 55 52 Z" fill="#fff" stroke="#000" stroke-width="2"/>
-        <text x="72" y="24" font-size="14" font-weight="900" fill="#fff" stroke="#000" stroke-width="0.6">x10</text>
+        <text x="72" y="24" font-size="14" font-weight="900" fill="#fff" stroke="#000" stroke-width="0.6">x5</text>
       `;
     } else if (id === 'nurislam') {
       shirt = '#c026d3'; hair = '#18181b';
@@ -2176,25 +2176,25 @@ html, body {
       desc: 'Надёжный герой с балансом скорости и урона. После проигрыша в УНО идёт мстить носком!'
     },
     {
-      id: 'yarik', order: 2, name: 'Ярик (Ярослав)', title: 'Магнат удачи x10',
+      id: 'yarik', order: 2, name: 'Ярик (Ярослав)', title: 'Магнат удачи x5',
       portrait: 'yarik', bodyColor: '#facc15', badge: '№2',
-      speedMult: 1.08, dmgMult: 1.15, coinMult: 1.25, luckBonus: 0.03,
+      speedMult: 1.08, dmgMult: 1.15, coinMult: 1.25, luckBonus: 0.001,
       reqText: 'Победи Дежурного (Общага) и Магистра Гульфару (Школа)',
-      desc: '+25% к монетам, +8% скорость и повышенный шанс (+3%) призвать Ярик-ивент x10!'
+      desc: '+25% к монетам, +8% скорость и повышенный шанс (+0.1%) призвать Ярик-ивент x5!'
     },
     {
       id: 'tamasek', order: 3, name: 'Таймасов (Тамасек)', title: 'Легенда 320-й и футбола',
       portrait: 'tamasek', bodyColor: '#a855f7', badge: '№3',
-      speedMult: 1.25, dmgMult: 1.42, coinMult: 1.22, luckBonus: 0.01,
+      speedMult: 1.25, dmgMult: 1.42, coinMult: 1.22, luckBonus: 0.0005,
       reqText: 'Открой №2 Ярика + победи Тамасека в Комнате 320',
       desc: 'Молниеносный спринтер: +25% скорость бега, +42% урон по боссам и фирменный стиль 320-й!'
     },
     {
       id: 'sabir', order: 4, name: 'Сабир', title: 'Самый главный Сабир',
       portrait: 'sabir', bodyColor: '#f59e0b', badge: '№4', hasCrown: true,
-      speedMult: 1.35, dmgMult: 1.75, coinMult: 1.65, luckBonus: 0.04,
+      speedMult: 1.35, dmgMult: 1.75, coinMult: 1.65, luckBonus: 0.001,
       reqText: 'Открой №3 Таймасова + победи всех 7 боссов и Комнату 320',
-      desc: 'Финальный босс в твоих руках! +35% скорость, +75% урон, +65% монет, +4% шанс Ярика и золотая аура!'
+      desc: 'Финальный босс в твоих руках! +35% скорость, +75% урон, +65% монет, +0.1% шанс Ярика и золотая аура!'
     }
   ];
 
@@ -2378,6 +2378,7 @@ html, body {
       S.washWins = Math.max(0, Number(S.washWins) || 0);
       S.footballWins = Math.max(0, Number(S.footballWins) || 0);
       S.arslanCompleted = Math.max(0, Number(S.arslanCompleted) || 0);
+      S.yarikActiveLeft = Math.min(10, Math.max(0, Number(S.yarikActiveLeft) || 0));
       if (!HEROES.some(h => h.id === S.hero)) S.hero = 'nurik';
       AudioEngine.setEnabled(S.soundOn !== false);
     } catch (_) {
@@ -2790,7 +2791,7 @@ html, body {
         { x: 1020, y: 710, w: 40, h: 40, type: 'lamp', label: 'Фонарь', shine: 0, cd: 0 },
         { x: 700, y: 800, w: 150, h: 52, type: 'bench', label: 'Дворовая лавка', shine: 0, cd: 0 }
       );
-      world.storyNpcs.push({ id: 'timur', name: 'Тимур (Ивенты)', x: 260, y: 380, color: '#ec4899', role: 'Ярик-ивент x10' });
+      world.storyNpcs.push({ id: 'timur', name: 'Тимур (Ивенты)', x: 260, y: 380, color: '#ec4899', role: 'Ярик-ивент x5' });
       world.footballPitch = { x: 1330, y: 805, r: 74 };
       addNpc('Прохожий', 540, 440, 'walk', '#38bdf8', 2.2);
       addNpc('Скейтер', 880, 520, 'walk', '#fde047', 2.2);
@@ -2961,7 +2962,7 @@ html, body {
     if (pet && pet.id === 'tecno') m *= 2.5;
     if (pet && pet.id === 'tamasyonok' && isPolish) m *= 2.5;
     if (S.cutletLeft > 0) m *= 2.5;
-    if (S.yarikActiveLeft > 0) m *= 10.0;
+    if (S.yarikActiveLeft > 0) m *= 5.0;
     m *= getComboMultiplier();
     return m;
   }
@@ -3067,7 +3068,7 @@ html, body {
       addBurst(n.x, n.y, '#fde047', 18, 190);
       addFloatText(n.x, n.y - 52, `💥 ПОБЕЖДЁН! +${fmtNum(bonus)}`, '#fde047', 15);
       advanceArslanQuest('fighter', 1);
-      tryTriggerYarikEvent(0.03);
+      tryTriggerYarikEvent(0);
     }
   }
 
@@ -3132,12 +3133,12 @@ html, body {
     addBurst(b.x, b.y, '#fde047', 38, 260);
     world.rings.push({ x: b.x, y: b.y, r: 10, maxR: 180, color: '#fde047', life: 0.65, maxLife: 0.65 });
 
-    const mult = S.yarikActiveLeft > 0 ? 10 : 1;
+    const mult = S.yarikActiveLeft > 0 ? 5 : 1;
     const reward = Math.round(b.reward * mult);
     spawnCoins(b.x, b.y, reward, 14);
     const bossXp = b.id === 'tamasek' ? 850 : (b.id === 'sabir' ? 700 : Math.round(150 + b.maxHp * 0.035));
     grantXp(bossXp);
-    tryTriggerYarikEvent(0.06);
+    tryTriggerYarikEvent(0);
 
     if (b.id === 'tamasek') {
       S.tamasekWins += 1;
@@ -3420,7 +3421,7 @@ html, body {
     if (hitCount > 0) {
       grantXp(isLegendaryBurst ? 35 : 14);
       advanceArslanQuest('polish', hitCount);
-      tryTriggerYarikEvent(isLegendaryBurst ? 0.02 : 0);
+      tryTriggerYarikEvent(0);
     }
 
     if (!isLegendaryBurst && hitCount > 0) {
@@ -3577,11 +3578,18 @@ html, body {
   }
 
   // =========================================================================
-  // 9. YARIK EVENT (UPDATE 4.0: RARE % CHANCE ON POLISH/DEFEAT -> 45s x10)
+  // 9. YARIK EVENT (0.1% CHANCE ON POLISH/DEFEAT -> 10s x5)
   // =========================================================================
+  const YARIK_BASE_CHANCE = 0.001; // 0.1%
+  const YARIK_DURATION = 10;       // 10 секунд
+
+  function formatChancePct(val) {
+    return (Math.round(val * 10000) / 100) + '%';
+  }
+
   function tryTriggerYarikEvent(extraChance = 0) {
     if (S.yarikActiveLeft > 0) return false;
-    const chance = 0.04 + (getHero().luckBonus || 0) + extraChance;
+    const chance = YARIK_BASE_CHANCE + (getHero().luckBonus || 0) + extraChance;
     if (Math.random() < chance) {
       triggerYarikEvent();
       return true;
@@ -3590,7 +3598,7 @@ html, body {
   }
 
   function triggerYarikEvent() {
-    S.yarikActiveLeft = 45;
+    S.yarikActiveLeft = YARIK_DURATION;
     spawnYarikEntity();
     AudioEngine.yarik();
     haptic(true);
@@ -3601,7 +3609,7 @@ html, body {
     ban.classList.add('show');
     document.getElementById('yarikBorder').classList.add('active');
     setTimeout(() => ban.classList.remove('show'), 3600);
-    showToast('⚡ РЕДКИЙ ШАНС! ЯРИК НА КАРТЕ: 45 секунд x10 ШЛЕЙФМОНЕТОК!');
+    showToast('⚡ РЕДКИЙ ШАНС! ЯРИК НА КАРТЕ: 10 секунд x5 ШЛЕЙФМОНЕТОК!');
     saveGame();
     updateHud();
   }
@@ -4030,7 +4038,7 @@ html, body {
           <span class="tag">👟 Скорость x${h.speedMult.toFixed(2)}</span>
           <span class="tag">💪 Урон x${h.dmgMult.toFixed(2)}</span>
           <span class="tag drop">🪙 Монеты x${h.coinMult.toFixed(2)}</span>
-          ${h.luckBonus > 0 ? `<span class="tag boss-ok">⚡ Ярик +${Math.round(h.luckBonus * 100)}%</span>` : ''}
+          ${h.luckBonus > 0 ? `<span class="tag boss-ok">⚡ Ярик +${formatChancePct(h.luckBonus)}</span>` : ''}
         </div>
         ${!unlocked ? `<div class="tag lock" style="margin-top:2px">🔒 Условие: ${h.reqText}</div>` : ''}
         <button class="item-btn ${selected ? 'active' : (unlocked ? 'equip' : 'disabled')}">
@@ -4171,7 +4179,7 @@ html, body {
       const tips = [
         '«Загляни в новые комнаты этажа: в 312-й ждёт Нурислам с Умывашкой, в 319-й — К. Арслан с квестами, а в 321-й сидит сам Сабир!»',
         '«В 4.0 у всех боссов есть кулдаун стана 7 сек и уменьшен радиус удара — смело уклоняйся Рывком!»',
-        '«Ярик-ивент x10 теперь выпадает с редким шансом при каждой шлифовке или победе над врагом. С героем Яриком (№2) шанс выше!»',
+        '«Ярик-ивент x5 теперь выпадает с ультраредким шансом (0.1%) на 10 секунд при каждой шлифовке или победе над врагом. С героем Яриком (№2) шанс выше!»',
         '«В Школе справа в коридоре появилась дверь в Актовый зал — там много зрителей и отличного фарма!»',
         '«После победы в 320-й комнате откроется герой №3 Таймасов, а титры всегда можно пересмотреть в «⚙️ Настройки»!»'
       ];
@@ -4179,11 +4187,11 @@ html, body {
     } else if (currentInteract.type === 'tuz') {
       openShop();
     } else if (currentInteract.type === 'timur') {
-      const chancePct = Math.round((0.04 + (getHero().luckBonus || 0)) * 100);
+      const chancePct = formatChancePct(YARIK_BASE_CHANCE + (getHero().luckBonus || 0));
       openDialog('timur', 'ТИМУР • ОРГАНИЗАТОР ИВЕНТОВ',
         S.yarikActiveLeft > 0
-          ? `«ЯРИК УЖЕ НА КАРТЕ! Лови x10 к шлейфмонеткам ещё ${Math.ceil(S.yarikActiveLeft)} сек!»`
-          : `«Салют! В 4.0 мы убрали скучный 10-минутный таймер! Теперь Ярик-ивент (x10 монет на 45с) срабатывает с редким шансом (${chancePct}% сейчас) при шлифовке и победах над врагами! Выбери героя Ярика (№2), чтобы поднять шанс!»`
+          ? `«ЯРИК УЖЕ НА КАРТЕ! Лови x5 к шлейфмонеткам ещё ${Math.ceil(S.yarikActiveLeft)} сек!»`
+          : `«Салют! В 4.0 мы убрали скучный 10-минутный таймер! Теперь Ярик-ивент (x5 монет на 10с) срабатывает с редким шансом (${chancePct} сейчас) при шлифовке и победах над врагами! Выбери героя Ярика (№2), чтобы поднять шанс!»`
       );
     } else if (currentInteract.type === 'door320') {
       if (!allMainBossesDone()) {
@@ -5476,16 +5484,16 @@ html, body {
     document.getElementById('shinePct').textContent = Math.floor(player.legendaryShine) + '%';
     document.getElementById('shineBarFill').style.width = player.legendaryShine + '%';
 
-    // Yarik Rare Proc Status (x10)
+    // Yarik Rare Proc Status (0.1% -> x5 / 10s)
     const yp = document.getElementById('yarikPill');
     const yt = document.getElementById('yarikTimer');
     if (S.yarikActiveLeft > 0) {
       yp.classList.add('live');
-      yt.textContent = `x10 • ${Math.ceil(S.yarikActiveLeft)}с!`;
+      yt.textContent = `x5 • ${Math.ceil(S.yarikActiveLeft)}с!`;
     } else {
       yp.classList.remove('live');
-      const pct = Math.round((0.04 + (hero.luckBonus || 0)) * 100);
-      yt.textContent = `${pct}% шанс`;
+      const pct = formatChancePct(YARIK_BASE_CHANCE + (hero.luckBonus || 0));
+      yt.textContent = `${pct} шанс`;
     }
 
     // Active temporary buffs (Cutlet, Wash Duel, Wheel Speed)
@@ -5569,7 +5577,7 @@ html, body {
         S.yarikActiveLeft = 0;
         world.yarikEntity = null;
         document.getElementById('yarikBorder').classList.remove('active');
-        showToast('⚡ Ярик-ивент завершён! Продолжай шлифовать ради нового редкого шанса x10!');
+        showToast('⚡ Ярик-ивент завершён! Продолжай шлифовать ради нового редкого шанса x5!');
       }
     }
 
@@ -6529,13 +6537,13 @@ html, body {
       ctx.restore();
     }
 
-    // 11. Yarik Event Companion (x10)
+    // 11. Yarik Event Companion (x5)
     if (world.yarikEntity) {
       const ye = world.yarikEntity;
       drawCharacter(ye.x, ye.y, 21, '#facc15', '#fde68a', player.facing, ye.phase, {
         hat: 'crown',
         auraColor: '#fde047',
-        label: '⚡ ЯРИК x10!',
+        label: '⚡ ЯРИК x5!',
         labelColor: '#fde047',
         emoji: '🔥'
       });

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#141024">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Шлейф симулятор 5.0</title>
+<title>Шлейф симулятор 5.1</title>
 <style>
 :root {
   --sat: env(safe-area-inset-top, 0px);
@@ -1649,8 +1649,8 @@ html, body {
 <div class="modal-backdrop" id="introModal">
   <div class="modal-card">
     <div class="modal-header">
-      <div class="modal-title">🧦 ШЛЕЙФ СИМУЛЯТОР 5.0</div>
-      <span class="tag drop">СКИНЫ • ДОСПЕХИ • ДАНИЛ • 3 СТАДИИ</span>
+      <div class="modal-title">🧦 ШЛЕЙФ СИМУЛЯТОР 5.1</div>
+      <span class="tag drop">ХОТФИКС 5.1 • ХАРДКОР-БАЛАНС</span>
     </div>
     <div class="modal-scroll">
       <div class="intro-hero">
@@ -1670,9 +1670,9 @@ html, body {
         </div>
       </div>
       <div class="intro-story" style="margin-bottom:0">
-        <b>ОБНОВЛЕНИЕ 5.0:</b><br>
+        <b>ОБНОВЛЕНИЕ 5.1 (ХАРДКОР-РЕБАЛАНС):</b><br>
         Сабир и Нурик рубились в <b>УНО</b> на 3-м этаже общаги, и теперь весь мир стал «шлифованным»!<br><br>
-        В 5.0: <b>10 новых скинов носков</b> с эффектами шлейфа, <b>полноценные 2.5D доспехи на герое</b> и их закалка (Ур. 1–5), 3-стадийный босс-раш в <b>Комнате 320</b> (<b>Таймасов → Мурзик → Алсын</b>) и новый босс <b>Данил</b> с 3-стадийной ЛАРП-викториной по <b>«Неуязвимому»</b> и легендарным сине-жёлтым сетом!
+        В 5.1: <b>10 новых скинов носков</b>, <b>2.5D доспехи на герое</b> с честным балансом прочности и закалки, 3-стадийный босс-раш в <b>Комнате 320</b> (<b>Таймасов → Мурзик → Алсын</b>), босс <b>Данил</b> с 3-стадийной ЛАРП-викториной по <b>«Неуязвимому»</b> и жёсткая хардкорная экономика!
       </div>
     </div>
     <div class="modal-footer">
@@ -1958,8 +1958,8 @@ html, body {
     <div class="credits-viewport">
       <div class="credits-roll" id="creditsRoll">
         <div id="creditsVictoryBadge" class="tag drop" style="display:none;font-size:13px;padding:6px 12px">🏆 ЛЕГЕНДАРНАЯ ПОБЕДА! МИР ОТШЛИФОВАН! 🏆</div>
-        <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 10px rgba(250,204,21,0.5)">🧦 ШЛЕЙФ СИМУЛЯТОР 5.0</div>
-        <div style="font-size:12px;color:#c4b5fd">СКИНЫ НОСКОВ • ДОСПЕХИ • БОСС ДАНИЛ • 3 СТАДИИ</div>
+        <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 10px rgba(250,204,21,0.5)">🧦 ШЛЕЙФ СИМУЛЯТОР 5.1</div>
+        <div style="font-size:12px;color:#c4b5fd">СКИНЫ НОСКОВ • ДОСПЕХИ • БОСС ДАНИЛ • ХАРДКОР-БАЛАНС</div>
 
         <div class="credit-person">
           <div class="credit-role">Главный разработчик и автор проекта</div>
@@ -2369,25 +2369,25 @@ html, body {
       desc: 'Надёжный герой с балансом скорости и урона. После проигрыша в УНО идёт мстить носком!'
     },
     {
-      id: 'yarik', order: 2, name: 'Ярик (Ярослав)', title: 'Магнат удачи x5',
+      id: 'yarik', order: 2, name: 'Ярик (Ярослав)', title: 'Ловкий шлифовщик',
       portrait: 'yarik', bodyColor: '#facc15', badge: '№2',
-      speedMult: 1.08, dmgMult: 1.15, coinMult: 1.25, luckBonus: 0.001,
+      speedMult: 1.06, dmgMult: 1.12, coinMult: 1.05, luckBonus: 0,
       reqText: 'Победи Дежурного (Общага) и Магистра Гульфару (Школа)',
-      desc: '+25% к монетам, +8% скорость и повышенный шанс (+0.1%) призвать Ярик-ивент x5!'
+      desc: '+5% к шлейфмонеткам, +6% скорость бега и +12% урон. Шанс Ярик-ивента базовый для всех.'
     },
     {
       id: 'tamasek', order: 3, name: 'Таймасов (Тамасек)', title: 'Легенда 320-й и футбола',
       portrait: 'tamasek', bodyColor: '#a855f7', badge: '№3',
-      speedMult: 1.25, dmgMult: 1.42, coinMult: 1.22, luckBonus: 0.0005,
-      reqText: 'Открой №2 Ярика + победи Тамасека в Комнате 320',
-      desc: 'Молниеносный спринтер: +25% скорость бега, +42% урон по боссам и фирменный стиль 320-й!'
+      speedMult: 1.18, dmgMult: 1.28, coinMult: 1.10, luckBonus: 0,
+      reqText: 'Открой №2 Ярика + победи босс-раш в Комнате 320',
+      desc: 'Быстрый спринтер: +18% скорость бега, +28% урон и +10% к шлейфмонеткам!'
     },
     {
       id: 'sabir', order: 4, name: 'Сабир', title: 'Самый главный Сабир',
       portrait: 'sabir', bodyColor: '#f59e0b', badge: '№4', hasCrown: true,
-      speedMult: 1.35, dmgMult: 1.75, coinMult: 1.65, luckBonus: 0.001,
+      speedMult: 1.24, dmgMult: 1.45, coinMult: 1.15, luckBonus: 0,
       reqText: 'Открой №3 Таймасова + победи всех 7 боссов и Комнату 320',
-      desc: 'Финальный босс в твоих руках! +35% скорость, +75% урон, +65% монет, +0.1% шанс Ярика и золотая аура!'
+      desc: 'Финальный босс в твоих руках! +24% скорость, +45% урон, +15% шлейфмонеток и золотая аура!'
     }
   ];
 
@@ -2427,27 +2427,27 @@ html, body {
     { id: 'stealth', name: 'Скрытность', icon: '🕶️', max: 10, baseCost: 1150, desc: 'Сужает угол и дальность обзора NPC и боссов.' }
   ];
 
-  // Strictly ascending durability & shop prices + Temper levels (1..5) + Full Visual Armor styles
+  // Strictly ascending balanced durability & shop prices + Temper levels (1..5) + Full Visual Armor styles
   const ARMORS = [
     { id: 'none', name: 'Без брони', maxHp: 0, price: 0, reqLevel: 1, dropOnly: false, color: '#475569', accent: '#94a3b8', visor: '#cbd5e1', style: 'none', baseResist: 0, markMult: 1.0, antiStun: false, desc: 'Обычная футболка. Боссы легко оглушают!' },
-    { id: 'curd_armor', name: 'Творожочная броня', maxHp: 10, price: 1500, reqLevel: 2, dropOnly: false, color: '#fffbeb', accent: '#fde68a', visor: '#f59e0b', style: 'curd', baseResist: 0.05, markMult: 1.0, antiStun: false, desc: 'Белый творожный доспех. Мягкий, но спасает от первого удара.' },
-    { id: 'gold_armor', name: 'Голдовая броня', maxHp: 100, price: 9500, reqLevel: 5, reqBoss: 'school', dropOnly: false, color: '#facc15', accent: '#fef08a', visor: '#ea580c', style: 'gold', baseResist: 0.10, markMult: 1.15, antiStun: false, desc: 'Блестящие золотые латы с наплечниками и визором.' },
-    { id: 'strike_armor', name: 'Ударная броня', maxHp: 350, price: 0, reqLevel: 8, reqBoss: 'embankment', dropOnly: true, dropHint: 'Выпадает с Босса Ударов на «Набережных ударах»', color: '#e11d48', accent: '#fda4af', visor: '#fde047', style: 'strike', baseResist: 0.15, markMult: 2.5, antiStun: false, desc: 'Штурмовой алый доспех! Усиливает «Метить» в 2.5 раза!' },
-    { id: 'mukhametovich_armor', name: 'Броня Мухаметовича', maxHp: 600, price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается на карте «МК»', color: '#10b981', accent: '#fde047', visor: '#a7f3d0', style: 'mukhametovich', baseResist: 0.18, markMult: 1.6, antiStun: true, desc: 'Изумрудно-золотые рыцарские латы! Защита от оглушения в 320 комнате!' },
-    { id: 'elpatron_armor', name: 'Броня Эль-Патрона', maxHp: 1000, price: 65000, reqLevel: 9, reqBoss: 'street', dropOnly: false, color: '#f59e0b', accent: '#1e1b4b', visor: '#38bdf8', style: 'elpatron', baseResist: 0.20, markMult: 1.35, antiStun: false, desc: 'Тяжёлый янтарный доспех! Самая прочная броня в Шкафе Туза.' },
-    { id: 'secret_armor', name: 'Секретная броня', maxHp: 2500, price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за победу в босс-раше 320 комнаты', color: '#9333ea', accent: '#f0abfc', visor: '#fde047', style: 'secret', baseResist: 0.24, markMult: 3.0, antiStun: true, regen: 18, desc: 'Призматический доспех 320-й! Иммунитет к стану, авто-реген и x3 мечение!' },
-    { id: 'invincible_armor', name: 'Броня Неуязвимого', maxHp: 4000, price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзивная награда за победу над боссом Данилом (ЛАРП-Арена)', color: '#2563eb', accent: '#facc15', visor: '#38bdf8', style: 'invincible', baseResist: 0.28, markMult: 3.5, antiStun: true, regen: 26, desc: 'Легендарный сине-жёлтый супергеройский доспех! Огромная прочность, защита от оглушения и авто-реген!' }
+    { id: 'curd_armor', name: 'Творожочная броня', maxHp: 15, price: 1500, reqLevel: 2, dropOnly: false, color: '#fffbeb', accent: '#fde68a', visor: '#f59e0b', style: 'curd', baseResist: 0.03, markMult: 1.0, antiStun: false, desc: 'Белый творожный доспех. Мягкий, но спасает от первого удара.' },
+    { id: 'gold_armor', name: 'Голдовая броня', maxHp: 85, price: 9500, reqLevel: 5, reqBoss: 'school', dropOnly: false, color: '#facc15', accent: '#fef08a', visor: '#ea580c', style: 'gold', baseResist: 0.06, markMult: 1.05, antiStun: false, desc: 'Блестящие золотые латы с наплечниками и визором.' },
+    { id: 'strike_armor', name: 'Ударная броня', maxHp: 200, price: 0, reqLevel: 8, reqBoss: 'embankment', dropOnly: true, dropHint: 'Выпадает с Босса Ударов на «Набережных ударах»', color: '#e11d48', accent: '#fda4af', visor: '#fde047', style: 'strike', baseResist: 0.09, markMult: 1.35, antiStun: false, desc: 'Штурмовой алый доспех! Усиливает «Метить» на +35%!' },
+    { id: 'mukhametovich_armor', name: 'Броня Мухаметовича', maxHp: 340, price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается на карте «МК»', color: '#10b981', accent: '#fde047', visor: '#a7f3d0', style: 'mukhametovich', baseResist: 0.12, markMult: 1.20, antiStun: true, desc: 'Изумрудно-золотые рыцарские латы! Защита от оглушения в 320 комнате!' },
+    { id: 'elpatron_armor', name: 'Броня Эль-Патрона', maxHp: 480, price: 65000, reqLevel: 9, reqBoss: 'street', dropOnly: false, color: '#f59e0b', accent: '#1e1b4b', visor: '#38bdf8', style: 'elpatron', baseResist: 0.14, markMult: 1.15, antiStun: false, desc: 'Тяжёлый янтарный доспех! Самая прочная броня в Шкафе Туза.' },
+    { id: 'secret_armor', name: 'Секретная броня', maxHp: 750, price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за победу в босс-раше 320 комнаты', color: '#9333ea', accent: '#f0abfc', visor: '#fde047', style: 'secret', baseResist: 0.17, markMult: 1.40, antiStun: true, regen: 4, desc: 'Призматический доспех 320-й! Иммунитет к стану, лёгкий реген и +40% к мечению!' },
+    { id: 'invincible_armor', name: 'Броня Неуязвимого', maxHp: 1100, price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзивная награда за победу над боссом Данилом (ЛАРП-Арена)', color: '#2563eb', accent: '#facc15', visor: '#38bdf8', style: 'invincible', baseResist: 0.20, markMult: 1.50, antiStun: true, regen: 6, desc: 'Сине-жёлтый супергеройский доспех! Надёжная прочность, защита от стана и авто-реген!' }
   ];
 
   const ARTIFACTS = [
     { id: 'curd_chunk', name: 'Творожочный ошмёток', icon: '🧀', color: '#fef08a', dropHint: 'Выпадает из Магистра Гульфары (Школа) или Босса Баньки', desc: 'Усиливает Творожочный шлейф x1.6 и любую шлифовку на +45%!' },
-    { id: 'gold_bar', name: 'Голдовый слиток', icon: '🪙', color: '#facc15', dropHint: 'Выпадает из Босса Лестницы или Босса Улицы', desc: '+50% к доходу шлейфмонеток и -30% урона по твоей броне.' },
+    { id: 'gold_bar', name: 'Голдовый слиток', icon: '🪙', color: '#facc15', dropHint: 'Выпадает из Босса Лестницы или Босса Улицы', desc: '+50% к доходу шлейфмонеток и -15% урона по твоей броне.' },
     { id: 'elpatron_shards', name: 'Осколки Эль-Патрона', icon: '💎', color: '#f59e0b', dropHint: 'Выпадает из Босса Ударов или Сабира (МК)', desc: '+70% урона по боссам и усиленный пробивной Рывок!' }
   ];
 
   const PETS = [
     { id: 'nurik_cat', name: 'Нурик-кот', icon: '🐱', price: 4500, reqLevel: 3, dropOnly: false, color: '#fb923c', desc: 'Собирает шлейфмонетки вокруг и авто-метит ближайших NPC!' },
-    { id: 'shamiburger', name: 'Шамибургер', icon: '🍔', price: 16000, reqLevel: 6, reqBoss: 'stairs', dropOnly: false, color: '#f59e0b', desc: '+22% скорости бега и постоянно восстанавливает прочность брони!' },
+    { id: 'shamiburger', name: 'Шамибургер', icon: '🍔', price: 16000, reqLevel: 6, reqBoss: 'stairs', dropOnly: false, color: '#f59e0b', desc: '+22% скорости бега и понемногу чинит броню в бою!' },
     { id: 'ladya', name: 'Ладья-Челн', icon: '⛵', price: 0, reqLevel: 8, reqBoss: 'embankment', dropOnly: true, dropHint: 'Редкий дроп с Босса Ударов на «Набережных ударах»', color: '#38bdf8', desc: 'Стильный кораблик! Умножает награду за «Метить» в 3 раза!' },
     { id: 'ball', name: 'Мяч', icon: '⚽', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Секретный пэт за победу в комнате 320', color: '#f8fafc', desc: 'Отскакивает рядом, +35% скорость и двойная длительность комбо!' },
     { id: 'tecno', name: 'Tecno Spark Go 1', icon: '📱', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Секретный пэт за победу в комнате 320', color: '#22d3ee', desc: 'Легендарный смартфон! x2.5 ко всем монетам и авто-импульс блеска!' },
@@ -2457,43 +2457,43 @@ html, body {
   const MAPS = [
     {
       id: 'dorm3', name: 'Общежитие — 3 этаж', icon: '🏢', unlockBoss: null, reqLevel: 1, unlockCost: 0,
-      bossId: 'dezhurny', bossName: 'Дежурный по этажу', bossHp: 950, bossReward: 800,
+      bossId: 'dezhurny', bossName: 'Дежурный по этажу', bossHp: 950, bossReward: 200,
       coinBase: 5, desc: 'Комнаты 312 (Нурислам), 319 (К. Арслан), тайная 320 и 321 (Сабир), стол УНО и Нурик!',
       drops: ['Комната 312: Умывашка', 'Комната 319: Квесты Арслана', 'Тайная дверь 320']
     },
     {
       id: 'school', name: 'Школа + Актовый зал', icon: '🏫', unlockBoss: 'dorm3', reqLevel: 3, unlockCost: 3500,
-      bossId: 'gulfara', bossName: 'Магистр Гульфара', bossHp: 2200, bossReward: 1900,
+      bossId: 'gulfara', bossName: 'Магистр Гульфара', bossHp: 2200, bossReward: 450,
       coinBase: 10, desc: 'Классы, спортзал, Рыбный маг и новый вход в Актовый зал со сценой и зрителями!',
       drops: ['Актовый зал (новая зона)', 'Артефакт: Творожочный ошмёток']
     },
     {
       id: 'banya', name: 'Банька', icon: '🧖', unlockBoss: 'school', reqLevel: 5, unlockCost: 9500,
-      bossId: 'bathboss', bossName: 'Босс Баньки', bossHp: 4200, bossReward: 3600,
-      coinBase: 18, desc: 'Горячая парная, деревянные лавки, тазики, веники и клубы пара!',
+      bossId: 'bathboss', bossName: 'Босс Баньки', bossHp: 4200, bossReward: 850,
+      coinBase: 18, desc: 'Горячая парная, парильщики, веники и клубы пара!',
       drops: ['Артефакт: Творожочный ошмёток']
     },
     {
       id: 'stairs', name: 'Лестница', icon: '🪜', unlockBoss: 'banya', reqLevel: 7, unlockCost: 22000,
-      bossId: 'stairboss', bossName: 'Босс Лестницы', bossHp: 6800, bossReward: 5800,
+      bossId: 'stairboss', bossName: 'Босс Лестницы', bossHp: 6800, bossReward: 1400,
       coinBase: 28, desc: 'Пролёты общежития с перилами и суровый Гладиатор на площадках.',
       drops: ['Артефакт: Голдовый слиток']
     },
     {
       id: 'street', name: 'Улица', icon: '🌃', unlockBoss: 'stairs', reqLevel: 9, unlockCost: 48000,
-      bossId: 'streetboss', bossName: 'Босс Улицы', bossHp: 10500, bossReward: 9200,
+      bossId: 'streetboss', bossName: 'Босс Улицы', bossHp: 10500, bossReward: 2200,
       coinBase: 42, desc: 'Вечерний двор, футбольная коробка Таймасова, Тимур и Светящийся шлейф!',
       drops: ['Футбол Таймасова', 'Светящийся шлейф', 'Голдовый слиток']
     },
     {
       id: 'embankment', name: 'Набережные удары', icon: '🌊', unlockBoss: 'street', reqLevel: 11, unlockCost: 105000,
-      bossId: 'hitboss', bossName: 'Босс Ударов', bossHp: 17000, bossReward: 15000,
+      bossId: 'hitboss', bossName: 'Босс Ударов', bossHp: 17000, bossReward: 3500,
       coinBase: 62, desc: 'Набережная у реки. Босс Ударов — мастер мечения с редким лутом!',
       drops: ['Ударная броня', 'Пэт: Ладья-Челн', 'Осколки Эль-Патрона']
     },
     {
       id: 'mk', name: 'МК (Финал)', icon: '🏟️', unlockBoss: 'embankment', reqLevel: 13, unlockCost: 220000,
-      bossId: 'sabir', bossName: 'Сабир — Шлифованный Босс', bossHp: 28000, bossReward: 28000,
+      bossId: 'sabir', bossName: 'Сабир — Шлифованный Босс', bossHp: 28000, bossReward: 6000,
       coinBase: 95, desc: 'Финальная арена Сабира! Здесь добывается сет Мухаметовича для 320 комнаты.',
       drops: ['Броня Мухаметовича', 'Шлейф Мухаметовича', 'Осколки Эль-Патрона']
     }
@@ -2592,6 +2592,8 @@ html, body {
       S.arslanCompleted = Math.max(0, Number(S.arslanCompleted) || 0);
       S.yarikActiveLeft = Math.min(10, Math.max(0, Number(S.yarikActiveLeft) || 0));
       if (!HEROES.some(h => h.id === S.hero)) S.hero = 'nurik';
+      const loadedArmorMax = getArmorStats().maxHp;
+      S.armorHp = clamp(Number(S.armorHp) || 0, 0, loadedArmorMax);
       AudioEngine.setEnabled(S.soundOn !== false);
     } catch (_) {
       S = defaultState();
@@ -2629,9 +2631,10 @@ html, body {
       return { lvl: 0, maxHp: 0, dmgResist: 0, upgradeCost: 0 };
     }
     const lvl = getArmorLevel(armorObj.id);
-    const maxHp = Math.round(armorObj.maxHp * (1 + (lvl - 1) * 0.35));
-    const dmgResist = Math.min(0.65, (armorObj.baseResist || 0.05) + (lvl - 1) * 0.09);
-    const baseBase = armorObj.price > 0 ? armorObj.price : Math.round(armorObj.maxHp * 32);
+    // Hotfix 5.1: balanced tempering (+12% HP & +3% resist per level, hard resist cap 35%)
+    const maxHp = Math.round(armorObj.maxHp * (1 + (lvl - 1) * 0.12));
+    const dmgResist = Math.min(0.35, (armorObj.baseResist || 0.03) + (lvl - 1) * 0.03);
+    const baseBase = armorObj.price > 0 ? armorObj.price : Math.round(armorObj.maxHp * 45);
     const upgradeCost = lvl >= 5 ? 0 : Math.round(Math.max(1800, baseBase * 0.45) * Math.pow(1.9, lvl - 1));
     return { lvl, maxHp, dmgResist, upgradeCost };
   }
@@ -2793,15 +2796,9 @@ html, body {
         { x: 0, y: 0, w: t, h: world.h },
         { x: world.w - t, y: 0, w: t, h: world.h }
       );
-      world.props.push(
-        { x: 70, y: 70, w: 140, h: 74, type: 'bed', label: 'Кровать 320', shine: 0, cd: 0 },
-        { x: 670, y: 65, w: 115, h: 66, type: 'wardrobe', label: 'Шкаф 320', shine: 0, cd: 0 },
-        { x: 80, y: 490, w: 110, h: 62, type: 'table', label: 'Стол с УНО', shine: 0, cd: 0 },
-        { x: 680, y: 490, w: 96, h: 64, type: 'sofa', label: 'Пуфик', shine: 0, cd: 0 }
-      );
       player.x = 180; player.y = 320;
       player.petX = 140; player.petY = 320;
-      spawnBoss('tamasek', 'Тамасек (1/3 • Таймасов)', 610, 320, 20000, 25000);
+      spawnBoss('tamasek', 'Тамасек (1/3 • Таймасов)', 610, 320, 20000, 4500);
       if (world.boss) {
         world.boss.speech = 'РАУНД 1/3! НЕЕЕЕЕЕЕТ!';
         world.boss.speechTimer = 3.2;
@@ -2819,15 +2816,9 @@ html, body {
         { x: 0, y: 0, w: t, h: world.h },
         { x: world.w - t, y: 0, w: t, h: world.h }
       );
-      world.props.push(
-        { x: 170, y: 150, w: 66, h: 66, type: 'pillar', label: 'Тотем Вилтрума', shine: 0, cd: 0 },
-        { x: 924, y: 150, w: 66, h: 66, type: 'pillar', label: 'Тотем Вилтрума', shine: 0, cd: 0 },
-        { x: 170, y: 540, w: 66, h: 66, type: 'pillar', label: 'Щит GDA', shine: 0, cd: 0 },
-        { x: 924, y: 540, w: 66, h: 66, type: 'pillar', label: 'Щит GDA', shine: 0, cd: 0 }
-      );
       player.x = 240; player.y = 430;
       player.petX = 200; player.petY = 440;
-      spawnBoss('danil', 'Данил • ЛАРП «Неуязвимый»', 820, 410, 18000, 80000);
+      spawnBoss('danil', 'Данил • ЛАРП «Неуязвимый»', 820, 410, 18000, 10000);
       if (world.boss) {
         world.boss.speech = 'ПРОВЕРИМ ТВОЙ ЛОР «НЕУЯЗВИМОГО»!';
         world.boss.speechTimer = 3.2;
@@ -2849,21 +2840,6 @@ html, body {
       world.zones.push(
         { x: 28, y: 28, w: 1424, h: 864, label: 'АКТОВЫЙ ЗАЛ • ШКОЛА', floor: '#2a1b2e' },
         { x: 320, y: 40, w: 840, h: 215, label: 'СЦЕНА • ЗАНАВЕС', floor: '#5c3317' }
-      );
-      world.props.push(
-        { x: 320, y: 42, w: 84, h: 195, type: 'curtain', label: 'Левый занавес', shine: 0, cd: 0 },
-        { x: 1076, y: 42, w: 84, h: 195, type: 'curtain', label: 'Правый занавес', shine: 0, cd: 0 },
-        { x: 430, y: 66, w: 620, h: 48, type: 'stage', label: 'Главная сцена', shine: 0, cd: 0 },
-        { x: 716, y: 158, w: 48, h: 48, type: 'mic', label: 'Микрофон', shine: 0, cd: 0 },
-        // 4 rows of auditorium seats (left & right blocks)
-        { x: 250, y: 340, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 1', shine: 0, cd: 0 },
-        { x: 840, y: 340, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 1', shine: 0, cd: 0 },
-        { x: 250, y: 470, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 2', shine: 0, cd: 0 },
-        { x: 840, y: 470, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 2', shine: 0, cd: 0 },
-        { x: 250, y: 600, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 3', shine: 0, cd: 0 },
-        { x: 840, y: 600, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 3', shine: 0, cd: 0 },
-        { x: 250, y: 730, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 4', shine: 0, cd: 0 },
-        { x: 840, y: 730, w: 390, h: 52, type: 'seat_row', label: 'Ряд кресел 4', shine: 0, cd: 0 }
       );
       world.hallExitDoor = { x: 86, y: 460, r: 64 };
       addNpc('Ведущий концерта', 640, 175, 'walk', '#fde047', 1.8);
@@ -2921,22 +2897,6 @@ html, body {
       world.door320 = { x: 1010, y: 318, r: 58 };
       world.unoTable = { x: 760, y: 740, r: 66 };
 
-      // Furniture in 312, 319, 321, and corridor
-      world.props.push(
-        { x: 56, y: 62, w: 115, h: 60, type: 'bed', label: 'Кровать 312', shine: 0, cd: 0 },
-        { x: 275, y: 64, w: 110, h: 56, type: 'table', label: 'Стол 312', shine: 0, cd: 0 },
-        { x: 458, y: 62, w: 118, h: 60, type: 'bed', label: 'Кровать 319', shine: 0, cd: 0 },
-        { x: 684, y: 64, w: 112, h: 58, type: 'table', label: 'Стол 319', shine: 0, cd: 0 },
-        { x: 1236, y: 64, w: 128, h: 64, type: 'bed', label: 'Кровать 321', shine: 0, cd: 0 },
-        { x: 1555, y: 72, w: 136, h: 64, type: 'table', label: 'Тронный стол 321', shine: 0, cd: 0 },
-        // Corridor lockers & sofas
-        { x: 80, y: 830, w: 150, h: 62, type: 'sofa', label: 'Диван общаги', shine: 0, cd: 0 },
-        { x: 380, y: 845, w: 140, h: 55, type: 'locker', label: 'Шкафчики', shine: 0, cd: 0 },
-        { x: 820, y: 830, w: 165, h: 62, type: 'sofa', label: 'Диван УНО', shine: 0, cd: 0 },
-        { x: 1160, y: 845, w: 145, h: 55, type: 'locker', label: 'Шкафчики', shine: 0, cd: 0 },
-        { x: 1460, y: 830, w: 150, h: 62, type: 'sofa', label: 'Диван 321', shine: 0, cd: 0 }
-      );
-
       // Friendly story NPCs: Nurislam (312), K. Arslan (319), Sabir (321), Nurik & Tuz (corridor)
       world.storyNpcs.push(
         { id: 'nurislam', name: 'Нурислам (312)', x: 215, y: 200, color: '#d946ef', role: 'Умывашка 🧦' },
@@ -2968,18 +2928,6 @@ html, body {
         { x: 746, y: 388, w: 300, h: 22 },
         { x: 1160, y: 388, w: 372, h: 22 }
       );
-      world.props.push(
-        { x: 220, y: 42, w: 240, h: 26, type: 'board', label: 'Меловая доска', shine: 0, cd: 0 },
-        { x: 90, y: 150, w: 110, h: 50, type: 'desk', label: 'Парта 1', shine: 0, cd: 0 },
-        { x: 270, y: 150, w: 110, h: 50, type: 'desk', label: 'Парта 2', shine: 0, cd: 0 },
-        { x: 460, y: 150, w: 110, h: 50, type: 'desk', label: 'Парта 3', shine: 0, cd: 0 },
-        { x: 180, y: 265, w: 110, h: 50, type: 'desk', label: 'Парта 4', shine: 0, cd: 0 },
-        { x: 860, y: 110, w: 160, h: 58, type: 'table', label: 'Стол столовой', shine: 0, cd: 0 },
-        { x: 1160, y: 110, w: 160, h: 58, type: 'table', label: 'Стол столовой', shine: 0, cd: 0 },
-        { x: 120, y: 855, w: 180, h: 54, type: 'locker', label: 'Раздевалка', shine: 0, cd: 0 },
-        { x: 520, y: 855, w: 180, h: 54, type: 'locker', label: 'Раздевалка', shine: 0, cd: 0 },
-        { x: 980, y: 855, w: 180, h: 54, type: 'locker', label: 'Раздевалка', shine: 0, cd: 0 }
-      );
       world.storyNpcs.push({ id: 'nurik', name: 'Нурик', x: 180, y: 540, color: '#0ea5e9', role: 'Подсказки' });
       world.hallDoor = { x: 1468, y: 660, r: 64 };
       addNpc('Отличник', 310, 230, 'phone', '#60a5fa', 1.4);
@@ -2993,15 +2941,6 @@ html, body {
       world.zones.push(
         { x: 28, y: 28, w: 1504, h: 924, label: 'ПАРНАЯ • БАНЬКА', floor: '#4a2e1b' },
         { x: 580, y: 80, w: 420, h: 240, label: 'КАМЕНКА И ПАР', floor: '#5c3820' }
-      );
-      world.props.push(
-        { x: 90, y: 90, w: 280, h: 58, type: 'bench', label: 'Полок 1', shine: 0, cd: 0 },
-        { x: 1160, y: 90, w: 280, h: 58, type: 'bench', label: 'Полок 2', shine: 0, cd: 0 },
-        { x: 700, y: 120, w: 150, h: 110, type: 'stove', label: 'Печь-каменка', shine: 0, cd: 0 },
-        { x: 140, y: 450, w: 74, h: 74, type: 'basin', label: 'Тазик', shine: 0, cd: 0 },
-        { x: 420, y: 740, w: 74, h: 74, type: 'basin', label: 'Тазик с веником', shine: 0, cd: 0 },
-        { x: 1120, y: 740, w: 74, h: 74, type: 'basin', label: 'Тазик', shine: 0, cd: 0 },
-        { x: 720, y: 820, w: 220, h: 58, type: 'bench', label: 'Банная лавка', shine: 0, cd: 0 }
       );
       for (let i = 0; i < 24; i++) {
         world.ambient.push({ x: 100 + Math.random() * 1360, y: 100 + Math.random() * 780, r: 28 + Math.random() * 44, phase: Math.random() * 6.28, type: 'steam' });
@@ -3021,13 +2960,6 @@ html, body {
         { x: 320, y: 270, w: 780, h: 24 },
         { x: 460, y: 620, w: 820, h: 24 }
       );
-      world.props.push(
-        { x: 90, y: 80, w: 160, h: 70, type: 'stairs', label: 'Ступени 4 этажа', shine: 0, cd: 0 },
-        { x: 1220, y: 80, w: 180, h: 70, type: 'stairs', label: 'Пролёт вверх', shine: 0, cd: 0 },
-        { x: 520, y: 420, w: 200, h: 66, type: 'stairs', label: 'Центральный марш', shine: 0, cd: 0 },
-        { x: 180, y: 810, w: 190, h: 66, type: 'stairs', label: 'Пролёт 2 этажа', shine: 0, cd: 0 },
-        { x: 1120, y: 810, w: 160, h: 55, type: 'locker', label: 'Электрощиток', shine: 0, cd: 0 }
-      );
       addNpc('Прохожий', 420, 170, 'walk', '#60a5fa', 1.9);
       addNpc('Курьер', 880, 440, 'walk', '#34d399', 1.9);
       addNpc('Сосед на перекуре', 300, 470, 'phone', '#f472b6', 2.0);
@@ -3040,16 +2972,6 @@ html, body {
         { x: 28, y: 28, w: 1504, h: 250, label: 'ГАЗОН И ФОНАРИ', floor: '#183829' },
         { x: 28, y: 278, w: 1504, h: 420, label: 'ДВОР • УЛИЦА', floor: '#272936' },
         { x: 28, y: 698, w: 1504, h: 254, label: 'ПАРКОВАЯ ЗОНА', floor: '#183829' }
-      );
-      world.props.push(
-        { x: 220, y: 120, w: 130, h: 48, type: 'bench', label: 'Лавочка', shine: 0, cd: 0 },
-        { x: 720, y: 120, w: 130, h: 48, type: 'bench', label: 'Лавочка', shine: 0, cd: 0 },
-        { x: 1200, y: 120, w: 130, h: 48, type: 'bench', label: 'Лавочка', shine: 0, cd: 0 },
-        { x: 450, y: 230, w: 40, h: 40, type: 'lamp', label: 'Фонарь', shine: 0, cd: 0 },
-        { x: 1020, y: 230, w: 40, h: 40, type: 'lamp', label: 'Фонарь', shine: 0, cd: 0 },
-        { x: 450, y: 710, w: 40, h: 40, type: 'lamp', label: 'Фонарь', shine: 0, cd: 0 },
-        { x: 1020, y: 710, w: 40, h: 40, type: 'lamp', label: 'Фонарь', shine: 0, cd: 0 },
-        { x: 700, y: 800, w: 150, h: 52, type: 'bench', label: 'Дворовая лавка', shine: 0, cd: 0 }
       );
       world.storyNpcs.push({ id: 'timur', name: 'Тимур (Ивенты)', x: 260, y: 380, color: '#ec4899', role: 'Ярик-ивент x5' });
       world.footballPitch = { x: 1330, y: 805, r: 74 };
@@ -3065,13 +2987,6 @@ html, body {
         { x: 28, y: 278, w: 1504, h: 674, label: 'НАБЕРЕЖНАЯ', floor: '#333042' }
       );
       world.walls.push({ x: 28, y: 266, w: 1504, h: 24 }); // Stone parapet along river
-      world.props.push(
-        { x: 240, y: 320, w: 42, h: 42, type: 'lamp', label: 'Фонарь', shine: 0, cd: 0 },
-        { x: 740, y: 320, w: 42, h: 42, type: 'lamp', label: 'Фонарь', shine: 0, cd: 0 },
-        { x: 1240, y: 320, w: 42, h: 42, type: 'lamp', label: 'Фонарь', shine: 0, cd: 0 },
-        { x: 340, y: 780, w: 160, h: 54, type: 'bench', label: 'Лавка у воды', shine: 0, cd: 0 },
-        { x: 940, y: 780, w: 160, h: 54, type: 'bench', label: 'Лавка у воды', shine: 0, cd: 0 }
-      );
       addNpc('Боец набережной', 500, 480, 'walk', '#fb7185', 2.6);
       addNpc('Рыбный маг', 760, 440, 'fishmage', '#22d3ee', 3.4);
       addNpc('Гладиатор', 960, 640, 'gladiator', '#ef4444', 3.5);
@@ -3081,13 +2996,6 @@ html, body {
     } else if (mapId === 'mk') {
       world.zones.push(
         { x: 28, y: 28, w: 1504, h: 924, label: 'МК • ФИНАЛЬНАЯ АРЕНА САБИРА', floor: '#1c122e' }
-      );
-      world.props.push(
-        { x: 360, y: 220, w: 72, h: 72, type: 'pillar', label: 'Колонна МК', shine: 0, cd: 0 },
-        { x: 360, y: 670, w: 72, h: 72, type: 'pillar', label: 'Колонна МК', shine: 0, cd: 0 },
-        { x: 1080, y: 220, w: 72, h: 72, type: 'pillar', label: 'Колонна МК', shine: 0, cd: 0 },
-        { x: 1080, y: 670, w: 72, h: 72, type: 'pillar', label: 'Колонна МК', shine: 0, cd: 0 },
-        { x: 720, y: 120, w: 120, h: 64, type: 'table', label: 'Тронный стол УНО', shine: 0, cd: 0 }
       );
       addNpc('Элитный Рыбный маг', 600, 320, 'fishmage', '#22d3ee', 4.2);
       addNpc('Элитный Рыбный маг', 640, 680, 'fishmage', '#22d3ee', 4.2);
@@ -3731,7 +3639,10 @@ html, body {
 
     const mult = S.yarikActiveLeft > 0 ? 5 : 1;
     const reward = Math.round(b.reward * mult);
-    spawnCoins(b.x, b.y, reward, 14);
+    // Avoid double-payout for Alsyn & Danil (they grant directly before teleporting out)
+    if (b.id !== 'alsyn' && b.id !== 'danil') {
+      spawnCoins(b.x, b.y, reward, 10);
+    }
     const bossXp = (b.id === 'alsyn' || b.id === 'danil') ? 1000 : (b.id === 'tamasek' || b.id === 'murzik' ? 500 : (b.id === 'sabir' ? 700 : Math.round(150 + b.maxHp * 0.035)));
     grantXp(bossXp);
     tryTriggerYarikEvent(0);
@@ -3746,7 +3657,7 @@ html, body {
         `«Таймасов сдулся, но комната 320 не сдаётся! (+${fmtNum(reward)} 🪙, броня подлатана +30%). Теперь сразись со мной — берегись кошачьих прыжков и когтей!»`,
         () => {
           world.room320Stage = 2;
-          spawnBoss('murzik', 'Мурзик (2/3 • Муратшин)', 620, 320, 26000, 35000);
+          spawnBoss('murzik', 'Мурзик (2/3 • Муратшин)', 620, 320, 26000, 6500);
           if (world.boss) {
             world.boss.speech = 'РАУНД 2/3! КОГТИ МУРЗИКА!';
             world.boss.speechTimer = 3.0;
@@ -3767,7 +3678,7 @@ html, body {
         `«Мурзик повержен! (+${fmtNum(reward)} 🪙, броня подлатана +35%). Я — Алсын, последний страж комнаты 320! Мои энергощиты и ударные волны сотрут тебя в пыль!»`,
         () => {
           world.room320Stage = 3;
-          spawnBoss('alsyn', 'Алсын (3/3 • Финал 320)', 620, 320, 34000, 150000);
+          spawnBoss('alsyn', 'Алсын (3/3 • Финал 320)', 620, 320, 34000, 15000);
           if (world.boss) {
             world.boss.speech = 'ФИНАЛ 3/3! ЩИТ АЛСЫНА АКТИВИРОВАН!';
             world.boss.speechTimer = 3.2;
@@ -3865,7 +3776,7 @@ html, body {
         S.armor = 'invincible_armor';
         S.armorLevels['invincible_armor'] = Math.max(1, S.armorLevels['invincible_armor'] || 1);
         S.armorHp = getArmorStats(ARMORS.find(a => a.id === 'invincible_armor')).maxHp;
-        rewards.push('🛡️ Броня Неуязвимого (4000 прочн.)');
+        rewards.push('🛡️ Броня Неуязвимого (1100 прочн.)');
       } else {
         S.armorHp = getArmorStats().maxHp;
       }
@@ -3979,15 +3890,15 @@ html, body {
 
     const armor = getArmor();
     const aStats = getArmorStats(armor);
-    let dmg = rawDmg;
-    if (hasArtifact('gold_bar')) dmg *= 0.7;
-    if (aStats.dmgResist > 0 && S.armorHp > 0) {
-      dmg *= (1 - aStats.dmgResist);
-    }
+    // Hotfix 5.1: strict combined mitigation cap (max 45%) so enemies & bosses always punch through armor
+    const totalMitigation = S.armorHp > 0
+      ? Math.min(0.45, (aStats.dmgResist || 0) + (hasArtifact('gold_bar') ? 0.15 : 0))
+      : 0;
+    const dmg = Math.max(4, Math.round(rawDmg * (1 - totalMitigation)));
 
     if (S.armorHp > 0) {
-      S.armorHp = Math.max(0, S.armorHp - Math.round(dmg));
-      addFloatText(player.x, player.y - 34, `🛡️ -${Math.round(dmg)}`, '#38bdf8', 15);
+      S.armorHp = Math.max(0, S.armorHp - dmg);
+      addFloatText(player.x, player.y - 34, `🛡️ -${dmg}`, '#38bdf8', 15);
       if (S.armorHp === 0) showToast('🛡️ Броня сломана! Почини в «Шкафе Туза»!');
     } else {
       causesStun = true;
@@ -4021,7 +3932,7 @@ html, body {
     }
     const rad = fromPet ? 85 : getActionRadius();
     const mapMeta = MAPS.find(m => m.id === (world.mapId === 'school_hall' ? 'school' : world.mapId));
-    const baseCoin = mapMeta ? mapMeta.coinBase : 120;
+    const baseCoin = mapMeta ? mapMeta.coinBase : 15;
     let hitAny = false;
 
     for (const n of world.npcs) {
@@ -4039,20 +3950,6 @@ html, body {
         if (n.maxHp > 0) damageFighterNpc(n, 38 * getArmor().markMult, false);
         addCombo();
         checkStreetGlowDrop(false);
-      }
-    }
-
-    for (const p of world.props) {
-      if (p.cd > 0) continue;
-      const cx = p.x + p.w / 2, cy = p.y + p.h / 2;
-      if (dist(originX, originY, cx, cy) <= rad + Math.max(p.w, p.h) * 0.45) {
-        hitAny = true;
-        p.cd = 3.0;
-        p.shine = 0.6;
-        const val = Math.round(baseCoin * 0.65 * getGlobalCoinMult(false, true));
-        spawnCoins(cx, cy, val, 2);
-        addFloatText(cx, cy - 22, `+${fmtNum(val)}`, '#a7f3d0', 12);
-        addBurst(cx, cy, '#34d399', 6, 80);
       }
     }
 
@@ -4078,7 +3975,7 @@ html, body {
     const sock = getSock();
     const trail = getTrail();
     const mapMeta = MAPS.find(m => m.id === (world.mapId === 'school_hall' ? 'school' : world.mapId));
-    const baseCoin = mapMeta ? mapMeta.coinBase : 140;
+    const baseCoin = mapMeta ? mapMeta.coinBase : 20;
     const rewardMult = isLegendaryBurst ? 5.0 : 3.6;
 
     player.legKick = 0.42;
@@ -4117,19 +4014,6 @@ html, body {
         if (n.maxHp > 0) damageFighterNpc(n, (isLegendaryBurst ? 130 : 78) * trail.polishMult * critMult * (sock.trailFx === 'fire' ? 1.2 : 1), true);
         addCombo();
         checkStreetGlowDrop(false);
-      }
-    }
-
-    for (const p of world.props) {
-      const cx = p.x + p.w / 2, cy = p.y + p.h / 2;
-      if (p.cd <= 0.5 && dist(player.x, player.y, cx, cy) <= rad + Math.max(p.w, p.h) * 0.48) {
-        hitCount++;
-        p.cd = 4.0;
-        p.shine = 1.0;
-        const val = Math.round(baseCoin * 2.4 * critMult * getGlobalCoinMult(true, false));
-        spawnCoins(cx, cy, val, 4);
-        addFloatText(cx, cy - 26, `✨ БЛЕСК! +${fmtNum(val)}`, '#fde047', 13);
-        addBurst(cx, cy, '#fde047', 10, 130);
       }
     }
 
@@ -4314,7 +4198,8 @@ html, body {
 
   function tryTriggerYarikEvent(extraChance = 0) {
     if (S.yarikActiveLeft > 0) return false;
-    const chance = YARIK_BASE_CHANCE + (getHero().luckBonus || 0) + extraChance;
+    // Hotfix 5.1: strictly base Yarik chance for ALL heroes (no hero luck bonus)
+    const chance = YARIK_BASE_CHANCE + extraChance;
     if (Math.random() < chance) {
       triggerYarikEvent();
       return true;
@@ -4782,7 +4667,7 @@ html, body {
       <div class="badge-row">
         <span class="tag drop">🧦 Неуязвимый пропитанный носок</span>
         <span class="tag drop">⚡ Молниеносный шлейф x6</span>
-        <span class="tag drop">🛡️ Броня Неуязвимого (4000)</span>
+        <span class="tag drop">🛡️ Броня Неуязвимого (1100)</span>
       </div>
       <button class="item-btn ${isDanilCur ? 'active' : 'buy'}">${isDanilCur ? '📍 ТЫ НА ЛАРП-АРЕНЕ' : '⚡ ВЫЗВАТЬ ДАНИЛА НА ЛАРП-АРЕНУ!'}</button>`;
     dCard.querySelector('button').onclick = () => {
@@ -4839,8 +4724,7 @@ html, body {
         <div class="badge-row">
           <span class="tag">👟 Скорость x${h.speedMult.toFixed(2)}</span>
           <span class="tag">💪 Урон x${h.dmgMult.toFixed(2)}</span>
-          <span class="tag drop">🪙 Монеты x${h.coinMult.toFixed(2)}</span>
-          ${h.luckBonus > 0 ? `<span class="tag boss-ok">⚡ Ярик +${formatChancePct(h.luckBonus)}</span>` : ''}
+          <span class="tag drop">🪙 Монеты +${Math.round((h.coinMult - 1) * 100)}%</span>
         </div>
         ${!unlocked ? `<div class="tag lock" style="margin-top:2px">🔒 Условие: ${h.reqText}</div>` : ''}
         <button class="item-btn ${selected ? 'active' : (unlocked ? 'equip' : 'disabled')}">
@@ -4883,7 +4767,7 @@ html, body {
     const curArmor = getArmor();
     const curArmorStats = getArmorStats(curArmor);
     document.getElementById('settingsJournal').innerHTML = `
-      <div style="font-weight:900;font-size:14px;color:#fde047">📖 ЖУРНАЛ ПРОГРЕССА 5.0</div>
+      <div style="font-weight:900;font-size:14px;color:#fde047">📖 ЖУРНАЛ ПРОГРЕССА 5.1</div>
       <div>🦸 Активный герой: <b>${activeHero.badge} ${activeHero.name}</b> (открыто ${unlockedHeroesCount}/4)</div>
       <div>🛡️ Доспех: <b>${curArmor.name}</b> ${curArmorStats.lvl > 0 ? `(Закалка Ур. ${curArmorStats.lvl}/5, блок -${Math.round(curArmorStats.dmgResist * 100)}%)` : ''} • Скины носков: <b>${S.ownedSocks.length}/${SOCKS.length}</b></div>
       <div>⚔️ Основные боссы побеждены: <b>${S.defeatedBosses.length}/7</b> • Уровень шлейфа: <b>${S.shleifLevel}</b></div>
@@ -4983,9 +4867,9 @@ html, body {
       openFunModal('football');
     } else if (currentInteract.type === 'nurik') {
       const tips = [
-        '«В 5.0 многостадийные бои ждут у Данила на ЛАРП-Арене и в Комнате 320 (Таймасов → Мурзик → Алсын): там остерегайся ударных волн и серий рывков!»',
+        '«В 5.1 многостадийные бои ждут у Данила на ЛАРП-Арене и в Комнате 320 (Таймасов → Мурзик → Алсын): там остерегайся ударных волн и серий рывков!»',
         '«Открой «🗺️ Карта» — там появилась ЛАРП-Арена Данила по «Неуязвимому»! Победи его в викторине и забери Броню Неуязвимого!»',
-        '«Закаляй свою броню до 5 уровня в «Шкафе Туза» — доспех реально надевается на героя и даёт до 65% блока урона!»',
+        '«Закаляй свою броню до 5 уровня в «Шкафе Туза» — доспех реально надевается на героя и даёт до 35% блока урона!»',
         '«Загляни в новые комнаты этажа: 312 Нурислам, 319 К. Арслан, 321 Сабир, а в 320-й ждёт 3-стадийный босс-раш: Таймасов → Мурзик → Алсын!»',
         '«В Шкафе Туза 10 новых скинов носков: Ледяной замедляет врагов, Утята дают крит, а Адидас ускоряет Рывок!»'
       ];
@@ -4993,11 +4877,11 @@ html, body {
     } else if (currentInteract.type === 'tuz') {
       openShop();
     } else if (currentInteract.type === 'timur') {
-      const chancePct = formatChancePct(YARIK_BASE_CHANCE + (getHero().luckBonus || 0));
+      const chancePct = formatChancePct(YARIK_BASE_CHANCE);
       openDialog('timur', 'ТИМУР • ОРГАНИЗАТОР ИВЕНТОВ',
         S.yarikActiveLeft > 0
           ? `«ЯРИК УЖЕ НА КАРТЕ! Лови x5 к шлейфмонеткам ещё ${Math.ceil(S.yarikActiveLeft)} сек!»`
-          : `«Салют! Ярик-ивент (x5 монет на 10с) срабатывает с редким шансом (${chancePct} сейчас) при шлифовке и победах над врагами! Выбери героя Ярика (№2), чтобы поднять шанс!»`
+          : `«Салют! Ярик-ивент (x5 монет на 10с) срабатывает с базовым редким шансом (${chancePct}) для всех героев при шлифовке и победах над врагами!»`
       );
     } else if (currentInteract.type === 'door320') {
       if (!allMainBossesDone()) {
@@ -6300,7 +6184,7 @@ html, body {
       yt.textContent = `x5 • ${Math.ceil(S.yarikActiveLeft)}с!`;
     } else {
       yp.classList.remove('live');
-      const pct = formatChancePct(YARIK_BASE_CHANCE + (hero.luckBonus || 0));
+      const pct = formatChancePct(YARIK_BASE_CHANCE);
       yt.textContent = `${pct} шанс`;
     }
 
@@ -6408,15 +6292,15 @@ html, body {
     if (S.speedBoostLeft > 0) S.speedBoostLeft = Math.max(0, S.speedBoostLeft - dt);
     if (S.wheelFreeCd > 0) S.wheelFreeCd = Math.max(0, S.wheelFreeCd - dt);
 
-    // Passive armor regen (Shamiburger / Secret / Invincible Armor, temper-aware)
+    // Passive armor regen (Hotfix 5.1: balanced modest regen so armor can break in combat)
     const armor = getArmor();
     const aStats = getArmorStats(armor);
     const pet = getPet();
     const activeSock = getSock();
     if (aStats.maxHp > 0 && S.armorHp < aStats.maxHp) {
       let regenRate = 0;
-      if (pet && pet.id === 'shamiburger') regenRate += Math.max(2, aStats.maxHp * 0.04);
-      if (armor.regen) regenRate += armor.regen * (1 + (aStats.lvl - 1) * 0.15);
+      if (pet && pet.id === 'shamiburger') regenRate += Math.min(8, Math.max(1.5, aStats.maxHp * 0.012));
+      if (armor.regen) regenRate += armor.regen;
       if (regenRate > 0) S.armorHp = Math.min(aStats.maxHp, S.armorHp + regenRate * dt);
     }
 
@@ -6465,7 +6349,7 @@ html, body {
           n.stun = 1.1;
           n.emoji = '👟'; n.emojiTimer = 1.2;
           const mapMeta = MAPS.find(m => m.id === (world.mapId === 'school_hall' ? 'school' : world.mapId));
-          const val = Math.round((mapMeta ? mapMeta.coinBase : 100) * 1.5 * n.mult * getGlobalCoinMult(false, true));
+          const val = Math.round((mapMeta ? mapMeta.coinBase : 18) * 1.5 * n.mult * getGlobalCoinMult(false, true));
           spawnCoins(n.x, n.y, val, 4);
           if (n.maxHp > 0) damageFighterNpc(n, 36 + S.skills.dash * 6, false);
           addCombo();
@@ -6548,7 +6432,7 @@ html, body {
           if (dist(player.x, player.y, n.x, n.y) <= hRad + n.r) {
             n.shine = 1; n.emoji = '✨'; n.emojiTimer = 1.6; n.stun = 0.8;
             const mapMeta = MAPS.find(m => m.id === (world.mapId === 'school_hall' ? 'school' : world.mapId));
-            const val = Math.round((mapMeta ? mapMeta.coinBase : 140) * 1.8 * n.mult * getGlobalCoinMult(true, false));
+            const val = Math.round((mapMeta ? mapMeta.coinBase : 20) * 1.8 * n.mult * getGlobalCoinMult(true, false));
             spawnCoins(n.x, n.y, val, 3);
             addBurst(n.x, n.y, '#e879f9', 6, 110);
             if (n.maxHp > 0) damageFighterNpc(n, 48 * getTrail().polishMult, true);

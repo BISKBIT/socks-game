@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#141024">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Шлейф симулятор 2.0</title>
+<title>Шлейф симулятор 5.0</title>
 <style>
 :root {
   --sat: env(safe-area-inset-top, 0px);
@@ -247,6 +247,7 @@ html, body {
 }
 
 .boss-track {
+  position: relative;
   height: 11px;
   background: #1f0a12;
   border-radius: 999px;
@@ -254,11 +255,135 @@ html, body {
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
+.boss-track.staged::before,
+.boss-track.staged::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.55);
+  z-index: 2;
+}
+.boss-track.staged::before { left: 33.3%; }
+.boss-track.staged::after { left: 66.6%; }
+
 #bossHpFill {
   height: 100%;
   width: 100%;
   background: linear-gradient(90deg, #dc2626, #f97316, #facc15);
   transition: width 0.12s linear;
+}
+.boss-phase-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  margin-left: 5px;
+  background: rgba(239, 68, 68, 0.35);
+  border: 1px solid #fca5a5;
+  color: #fff;
+}
+.boss-phase-tag.p2 { background: rgba(249, 115, 22, 0.45); border-color: #fdba74; color: #ffedd5; }
+.boss-phase-tag.p3 { background: rgba(217, 70, 239, 0.5); border-color: #f0abfc; color: #fae8ff; }
+
+/* Danil LARP Invincible Live Quiz Overlay (non-blocking top dock so player can dodge!) */
+#danilQuizHud {
+  display: none;
+  pointer-events: auto;
+  align-self: center;
+  width: 96%;
+  max-width: 500px;
+  margin-top: 2px;
+  background: linear-gradient(180deg, rgba(15, 23, 56, 0.94), rgba(14, 18, 38, 0.96));
+  border: 2.5px solid #facc15;
+  border-radius: 16px;
+  padding: 9px 11px;
+  box-shadow: 0 8px 26px rgba(37, 99, 235, 0.55), 0 0 18px rgba(250, 204, 21, 0.28);
+}
+#danilQuizHud.visible { display: flex; flex-direction: column; gap: 6px; }
+.dq-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dq-stage {
+  font-size: 11px;
+  font-weight: 900;
+  color: #fde047;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.dq-timer-pill {
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.35);
+  border: 1.5px solid #60a5fa;
+  color: #e0f2fe;
+}
+.dq-timer-pill.urgent {
+  background: rgba(220, 38, 38, 0.5);
+  border-color: #fca5a5;
+  color: #fff;
+}
+.dq-timer-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+#dqTimerFill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #38bdf8, #facc15);
+  transition: width 0.08s linear;
+}
+.dq-qtext {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.28;
+}
+.dq-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.dq-opt-btn {
+  padding: 7px 8px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(96, 165, 250, 0.55);
+  background: rgba(30, 58, 138, 0.55);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.dq-opt-btn:active { transform: scale(0.97); }
+.dq-opt-btn.correct { background: #15803d; border-color: #86efac; }
+.dq-opt-btn.wrong { background: #b91c1c; border-color: #fca5a5; }
+.armor-temper-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 2px;
+}
+.item-btn.temper {
+  background: linear-gradient(180deg, #0ea5e9, #1d4ed8);
+  color: #fff;
+  border-color: #93c5fd;
+}
+.map-card.invincible {
+  border-color: #facc15;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.92), rgba(15, 23, 42, 0.95));
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.35);
 }
 
 /* Yarik screen border aura */
@@ -1438,8 +1563,21 @@ html, body {
     </div>
   </div>
   <div id="bossBarWrap">
-    <div class="boss-head"><span id="bossNameHud">БОСС</span><span id="bossHpText">100/100</span></div>
+    <div class="boss-head"><span><span id="bossNameHud">БОСС</span><span class="boss-phase-tag" id="bossPhaseTag">СТАДИЯ 1/3</span></span><span id="bossHpText">100/100</span></div>
     <div class="boss-track"><div id="bossHpFill"></div></div>
+  </div>
+  <!-- DANIL LARP INVINCIBLE QUIZ HUD -->
+  <div id="danilQuizHud">
+    <div class="dq-top">
+      <div class="dq-stage" id="dqStageLabel">🦸 ЛАРП-ВИКТОРИНА • СТАДИЯ 1/3 (ЗЕМЛЯ)</div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="dq-timer-pill" id="dqProgPill">0/3</span>
+        <span class="dq-timer-pill" id="dqTimerPill">⏱️ 18с</span>
+      </div>
+    </div>
+    <div class="dq-timer-track"><div id="dqTimerFill"></div></div>
+    <div class="dq-qtext" id="dqQuestionText">Вопрос по «Неуязвимому»...</div>
+    <div class="dq-opts" id="dqOptions"></div>
   </div>
 </div>
 
@@ -1511,8 +1649,8 @@ html, body {
 <div class="modal-backdrop" id="introModal">
   <div class="modal-card">
     <div class="modal-header">
-      <div class="modal-title">🧦 ШЛЕЙФ СИМУЛЯТОР 4.0</div>
-      <span class="tag drop">РЕБАЛАНС • ГЕРОИ • МИНИ-ИГРЫ</span>
+      <div class="modal-title">🧦 ШЛЕЙФ СИМУЛЯТОР 5.0</div>
+      <span class="tag drop">СКИНЫ • ДОСПЕХИ • ДАНИЛ • 3 СТАДИИ</span>
     </div>
     <div class="modal-scroll">
       <div class="intro-hero">
@@ -1532,9 +1670,9 @@ html, body {
         </div>
       </div>
       <div class="intro-story" style="margin-bottom:0">
-        <b>ОБНОВЛЕНИЕ 4.0:</b><br>
+        <b>ОБНОВЛЕНИЕ 5.0:</b><br>
         Сабир и Нурик рубились в <b>УНО</b> на 3-м этаже общаги, и теперь весь мир стал «шлифованным»!<br><br>
-        В 4.0: перебалансированы боссы (честный радиус удара и КД стана 7с), добавлено <b>переключение героев №1–№4</b>, обновлены комнаты общаги (<b>312 Нурислам</b>, <b>319 К. Арслан</b>, <b>320 Таймасов</b>, <b>321 Сабир</b>), открыт <b>Актовый зал</b> в Школе, редкий <b>Ярик-ивент x5</b>, а также <b>«Умывашка носком»</b>, <b>«Таймасов футбол»</b> и <b>«Колесо фортуны»</b>!
+        В 5.0: <b>10 новых скинов носков</b> с эффектами шлейфа, <b>полноценные 2.5D доспехи на герое</b> и их закалка (Ур. 1–5), 3-стадийный босс-раш в <b>Комнате 320</b> (<b>Таймасов → Мурзик → Алсын</b>) и новый босс <b>Данил</b> с 3-стадийной ЛАРП-викториной по <b>«Неуязвимому»</b> и легендарным сине-жёлтым сетом!
       </div>
     </div>
     <div class="modal-footer">
@@ -1579,7 +1717,7 @@ html, body {
 <div class="modal-backdrop" id="mapModal">
   <div class="modal-card">
     <div class="modal-header">
-      <div class="modal-title">🗺️ КАРТА ЛОКАЦИЙ (7 + 320)</div>
+      <div class="modal-title">🗺️ КАРТА ЛОКАЦИЙ (7 + 320 + ЛАРП)</div>
       <div style="display:flex;align-items:center;gap:8px">
         <div class="hud-pill gold" style="padding:4px 9px">🪙 <span id="mapCoins">0</span></div>
         <button class="close-btn" id="closeMapBtn">✕</button>
@@ -1820,8 +1958,8 @@ html, body {
     <div class="credits-viewport">
       <div class="credits-roll" id="creditsRoll">
         <div id="creditsVictoryBadge" class="tag drop" style="display:none;font-size:13px;padding:6px 12px">🏆 ЛЕГЕНДАРНАЯ ПОБЕДА! МИР ОТШЛИФОВАН! 🏆</div>
-        <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 10px rgba(250,204,21,0.5)">🧦 ШЛЕЙФ СИМУЛЯТОР 4.0</div>
-        <div style="font-size:12px;color:#c4b5fd">РЕБАЛАНС • ГЕРОИ • МИНИ-ИГРЫ • ЛЕГЕНДАРНЫЙ БЛЕСК</div>
+        <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 10px rgba(250,204,21,0.5)">🧦 ШЛЕЙФ СИМУЛЯТОР 5.0</div>
+        <div style="font-size:12px;color:#c4b5fd">СКИНЫ НОСКОВ • ДОСПЕХИ • БОСС ДАНИЛ • 3 СТАДИИ</div>
 
         <div class="credit-person">
           <div class="credit-role">Главный разработчик и автор проекта</div>
@@ -1885,6 +2023,9 @@ html, body {
       streetboss: ['#0d9488', '#042f2e'],
       hitboss: ['#e11d48', '#4c0519'],
       tamasek: ['#a855f7', '#090214'],
+      murzik: ['#f97316', '#4c1d95'],
+      alsyn: ['#06b6d4', '#1e1b4b'],
+      danil: ['#2563eb', '#eab308'],
       nurislam: ['#d946ef', '#4c1d95'],
       k_arslan: ['#10b981', '#064e3b'],
       hero: ['#10b981', '#064e3b']
@@ -1989,6 +2130,39 @@ html, body {
         <ellipse cx="44" cy="54" rx="9" ry="7" fill="#7f1d1d" stroke="#000" stroke-width="2.5"/>
         <path d="M22 25 L31 31 M66 25 L57 31" stroke="#000" stroke-width="3" stroke-linecap="round"/>
         <text x="72" y="26" font-size="14">💦</text>
+      `;
+    } else if (id === 'murzik') {
+      shirt = '#ea580c'; hair = '#18181b';
+      extra = `
+        <polygon points="22,26 27,8 38,22" fill="#f97316" stroke="#000" stroke-width="2.5"/>
+        <polygon points="66,26 61,8 50,22" fill="#f97316" stroke="#000" stroke-width="2.5"/>
+        <ellipse cx="35" cy="40" rx="5" ry="3.5" fill="#fde047" stroke="#000" stroke-width="2"/><line x1="35" y1="37" x2="35" y2="43" stroke="#000" stroke-width="2"/>
+        <ellipse cx="53" cy="40" rx="5" ry="3.5" fill="#fde047" stroke="#000" stroke-width="2"/><line x1="53" y1="37" x2="53" y2="43" stroke="#000" stroke-width="2"/>
+        <path d="M35 53 Q44 59 53 53" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 48 L29 49 M18 53 L29 52 M70 48 L59 49 M70 53 L59 52" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+        <text x="72" y="25" font-size="14">🐾</text>
+      `;
+    } else if (id === 'alsyn') {
+      shirt = '#0f172a'; hair = '#0891b2';
+      extra = `
+        <rect x="22" y="33" width="44" height="12" rx="4" fill="#06b6d4" stroke="#000" stroke-width="2.5"/>
+        <line x1="27" y1="39" x2="61" y2="39" stroke="#e0f2fe" stroke-width="2.5"/>
+        <path d="M35 54 L53 54" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="15,66 28,60 26,76" fill="#22d3ee" stroke="#000" stroke-width="2"/>
+        <polygon points="73,66 60,60 62,76" fill="#22d3ee" stroke="#000" stroke-width="2"/>
+        <text x="72" y="24" font-size="14">⚡</text>
+      `;
+    } else if (id === 'danil') {
+      shirt = '#2563eb'; hair = '#111827';
+      extra = `
+        <path d="M23 36 Q24 17 44 17 Q64 17 65 36 L61 48 L50 47 L44 42 L38 47 L27 48 Z" fill="#facc15" stroke="#000" stroke-width="2.5"/>
+        <ellipse cx="35" cy="39" rx="7" ry="4.8" fill="#38bdf8" stroke="#000" stroke-width="2"/>
+        <ellipse cx="53" cy="39" rx="7" ry="4.8" fill="#38bdf8" stroke="#000" stroke-width="2"/>
+        <line x1="31" y1="37" x2="37" y2="37" stroke="#fff" stroke-width="1.8"/>
+        <line x1="49" y1="37" x2="55" y2="37" stroke="#fff" stroke-width="1.8"/>
+        <path d="M36 53 Q44 59 52 53" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="39" y="69" width="10" height="14" rx="3" fill="#facc15" stroke="#000" stroke-width="2"/>
+        <text x="44" y="80" font-size="11" font-weight="900" fill="#1d4ed8" text-anchor="middle">i</text>
       `;
     } else {
       const shirtByBoss = {
@@ -2118,6 +2292,25 @@ html, body {
       goal() {
         [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 'sawtooth', 0.20, 0.09, f * 1.03, i * 0.07));
       },
+      phaseShift() {
+        [180, 260, 390, 520].forEach((f, i) => tone(f, 'sawtooth', 0.24, 0.13, f * 1.35, i * 0.07));
+      },
+      quizOk() {
+        tone(587, 'triangle', 0.10, 0.13, 880);
+        tone(1174, 'sine', 0.20, 0.12, 1318, 0.08);
+      },
+      quizBad() {
+        tone(220, 'sawtooth', 0.22, 0.14, 110);
+        tone(150, 'square', 0.25, 0.11, 80, 0.09);
+      },
+      claw() {
+        tone(540, 'sawtooth', 0.11, 0.12, 160);
+        tone(420, 'triangle', 0.09, 0.10, 140, 0.04);
+      },
+      shield() {
+        tone(340, 'sine', 0.22, 0.11, 680);
+        tone(510, 'triangle', 0.18, 0.08, 760, 0.06);
+      },
       creditsMelody() {
         this.stopCreditsMelody();
         const notes = [
@@ -2199,20 +2392,31 @@ html, body {
   ];
 
   const SOCKS = [
-    { id: 'holey', name: 'Обычный дырявый носок', price: 0, reqLevel: 1, color: '#94a3b8', stripe: '#475569', speedMult: 1.0, coinMult: 1.0, radiusBonus: 0, stun: false, desc: 'Стартовый боевой носок с вентиляцией на пятке.' },
-    { id: 'cotton', name: 'Хлопковый спортивный', price: 1600, reqLevel: 2, color: '#f8fafc', stripe: '#2563eb', speedMult: 1.38, coinMult: 1.15, radiusBonus: 6, stun: false, desc: '+38% скорость шлифовки и лёгкий плюс к доходу.' },
-    { id: 'terry', name: 'Махровый тёплый', price: 6000, reqLevel: 4, reqBoss: 'dorm3', color: '#fbbf24', stripe: '#b45309', speedMult: 1.25, coinMult: 1.65, radiusBonus: 10, stun: false, desc: '+65% доход шлейфмонеток с каждого обтирания!' },
-    { id: 'wool', name: 'Шерстяной колючий', price: 18000, reqLevel: 6, reqBoss: 'banya', color: '#ea580c', stripe: '#7c2d12', speedMult: 1.45, coinMult: 1.9, radiusBonus: 14, stun: true, desc: 'Колется так сильно, что оглушает цель на 2.2с при шлифовке!' },
-    { id: 'neon', name: 'Неоновый турбо-шлифовальщик', price: 55000, reqLevel: 9, reqBoss: 'street', color: '#22d3ee', stripe: '#d946ef', speedMult: 2.1, coinMult: 2.6, radiusBonus: 34, stun: true, desc: 'Огромный радиус, оглушение и молниеносная полировка!' }
+    { id: 'holey', name: 'Обычный дырявый носок', price: 0, reqLevel: 1, color: '#94a3b8', stripe: '#475569', pattern: 'basic', speedMult: 1.0, coinMult: 1.0, radiusBonus: 0, stun: false, desc: 'Стартовый боевой носок с вентиляцией на пятке.' },
+    { id: 'cotton', name: 'Хлопковый спортивный', price: 1600, reqLevel: 2, color: '#f8fafc', stripe: '#2563eb', pattern: 'basic', speedMult: 1.38, coinMult: 1.15, radiusBonus: 6, stun: false, desc: '+38% скорость шлифовки и лёгкий плюс к доходу.' },
+    { id: 'adidas', name: 'Полосатый адидас-носок', price: 3800, reqLevel: 2, color: '#f8fafc', stripe: '#111827', trailTint: '#e2e8f0', pattern: 'adidas', dashBonus: 0.28, speedMult: 1.35, coinMult: 1.28, radiusBonus: 8, stun: false, desc: 'Три фирменные полосы! +28% к скорости и откату Рывка!' },
+    { id: 'terry', name: 'Махровый тёплый', price: 6000, reqLevel: 4, reqBoss: 'dorm3', color: '#fbbf24', stripe: '#b45309', pattern: 'basic', speedMult: 1.25, coinMult: 1.65, radiusBonus: 10, stun: false, desc: '+65% доход шлейфмонеток с каждого обтирания!' },
+    { id: 'duck', name: 'Носок с утятами', price: 8200, reqLevel: 3, reqBoss: 'dorm3', color: '#38bdf8', stripe: '#facc15', trailTint: '#fde047', pattern: 'duck', critChance: 0.30, speedMult: 1.34, coinMult: 1.48, radiusBonus: 10, stun: false, desc: 'Весёлые жёлтые утята! +30% шанс крита x2.2 при шлифовке!' },
+    { id: 'dragon', name: 'Огненный драконий носок', price: 14500, reqLevel: 4, reqBoss: 'school', color: '#dc2626', stripe: '#f97316', trailTint: '#fb923c', trailFx: 'fire', pattern: 'dragon', speedMult: 1.50, coinMult: 1.80, radiusBonus: 14, stun: false, desc: 'Оставляет след из искр и огня! Усиливает урон шлифовки!' },
+    { id: 'wool', name: 'Шерстяной колючий', price: 18000, reqLevel: 6, reqBoss: 'banya', color: '#ea580c', stripe: '#7c2d12', pattern: 'basic', speedMult: 1.45, coinMult: 1.9, radiusBonus: 14, stun: true, desc: 'Колется так сильно, что оглушает цель на 2.2с при шлифовке!' },
+    { id: 'cyber', name: 'Киберпанк-носок', price: 26000, reqLevel: 6, reqBoss: 'banya', color: '#0f172a', stripe: '#ec4899', trailTint: '#22d3ee', trailFx: 'cyber', pattern: 'cyber', comboBonus: 1.35, speedMult: 1.65, coinMult: 2.05, radiusBonus: 18, stun: false, desc: 'Неоновая сетка! +35% к бонусу комбо и продлённый таймер комбо!' },
+    { id: 'ice', name: 'Ледяной носок', price: 34000, reqLevel: 6, reqBoss: 'banya', color: '#bae6fd', stripe: '#0284c7', trailTint: '#7dd3fc', trailFx: 'ice', pattern: 'ice', chillAura: true, speedMult: 1.65, coinMult: 2.15, radiusBonus: 20, stun: false, desc: 'Морозный шлейф! Замедляет всех врагов и боссов рядом на 35%!' },
+    { id: 'galaxy', name: 'Космический галактический носок', price: 42000, reqLevel: 7, reqBoss: 'stairs', color: '#312e81', stripe: '#a855f7', trailTint: '#c084fc', trailFx: 'stars', pattern: 'galaxy', speedMult: 1.78, coinMult: 2.35, radiusBonus: 22, stun: false, desc: 'Звёздный космический след и ускоренный набор легендарного блеска!' },
+    { id: 'neon', name: 'Неоновый турбо-шлифовальщик', price: 55000, reqLevel: 9, reqBoss: 'street', color: '#22d3ee', stripe: '#d946ef', trailTint: '#22d3ee', pattern: 'basic', speedMult: 2.1, coinMult: 2.6, radiusBonus: 34, stun: true, desc: 'Огромный радиус, оглушение и молниеносная полировка!' },
+    { id: 'royal_gold', name: 'Золотой царский носок', price: 75000, reqLevel: 9, reqBoss: 'street', color: '#facc15', stripe: '#b45309', trailTint: '#fde047', trailFx: 'gold', pattern: 'royal_gold', speedMult: 1.9, coinMult: 3.15, radiusBonus: 24, stun: false, desc: 'Царский золотой блеск! Огромный доход +215% шлейфмонеток!' },
+    { id: 'diamond', name: 'Алмазный пиксельный носок', price: 115000, reqLevel: 10, reqBoss: 'embankment', color: '#22d3ee', stripe: '#0284c7', trailTint: '#67e8f9', trailFx: 'voxel', pattern: 'diamond', critChance: 0.25, speedMult: 2.05, coinMult: 3.35, radiusBonus: 28, stun: true, desc: 'В стиле вокселей! Пиксельный след, +25% крит и оглушение!' },
+    { id: 'champion320', name: 'Носок Повелителя 320-й', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзив за все 3 стадии Комнаты 320 (Таймасов → Мурзик → Алсын)', color: '#a855f7', stripe: '#fde047', trailTint: '#e879f9', trailFx: 'stars', pattern: 'champion320', critChance: 0.35, dashBonus: 0.25, comboBonus: 1.3, speedMult: 2.35, coinMult: 3.9, radiusBonus: 36, stun: true, desc: 'Королевский скин чемпиона 320-й! Крит 35%, рывок +25% и комбо +30%!' },
+    { id: 'invincible_sock', name: 'Неуязвимый ультимативно-пропитанный носок', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзивный лут за победу над боссом Данилом (ЛАРП-Арена)', color: '#facc15', stripe: '#2563eb', trailTint: '#38bdf8', trailFx: 'invincible', pattern: 'invincible', critChance: 0.40, dashBonus: 0.35, comboBonus: 1.4, speedMult: 2.75, coinMult: 4.8, radiusBonus: 44, stun: true, desc: 'Сине-жёлтая молниеносная пропитка! Максимальная полировка, крит 40% и рывок +35%!' }
   ];
 
   const TRAILS = [
-    { id: 'none', name: 'Базовый след', price: 0, reqLevel: 1, dropOnly: false, color: '#cbd5e1', glow: '#94a3b8', polishMult: 1.0, coinMult: 1.0, style: 'basic', desc: 'Обычный пыльный след от носка.' },
+    { id: 'none', name: 'Базовый след', price: 0, reqLevel: 1, dropOnly: false, color: '#cbd5e1', glow: '#94a3b8', polishMult: 1.0, coinMult: 1.0, style: 'basic', desc: 'Обычный пыльный след от носка (перенимает эффекты скина носка).' },
     { id: 'curd', name: 'Творожочный шлейф', price: 8500, reqLevel: 3, reqBoss: 'dorm3', dropOnly: false, color: '#fffbeb', glow: '#fef3c7', polishMult: 1.75, coinMult: 1.35, style: 'curd', desc: 'Бело-кремовый след с частицами творога. Мощный бонус к шлифовке!' },
     { id: 'glow', name: 'Светящийся шлейф', price: 0, reqLevel: 6, dropOnly: true, dropHint: 'Редкий дроп на карте «Улица»', color: '#38bdf8', glow: '#22d3ee', polishMult: 1.9, coinMult: 2.1, style: 'glow', desc: 'Неоновое свечение и x2.1 к шлейфмонеткам!' },
     { id: 'chinese', name: 'Китайский', price: 0, reqLevel: 5, reqBoss: 'school', dropOnly: true, dropHint: 'Открывается «Волшебной пропиткой» (25 000 🪙 в «Особом»)', color: '#ef4444', glow: '#facc15', polishMult: 2.35, coinMult: 2.5, style: 'chinese', desc: 'Красно-золотой след с иероглифами 光福龍 и огромным блеском!' },
-    { id: 'mukhametovich', name: 'Шлейф Мухаметовича', price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается с Босса на карте «МК»', color: '#10b981', glow: '#fde047', polishMult: 3.1, coinMult: 3.2, style: 'mukhametovich', antiTamasek: true, desc: 'Королевский след с молниями. Критически важен для босса в 320 комнате!' },
-    { id: 'secret', name: 'Секретный шлейф', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за победу над Тамасеком в комнате 320', color: '#f472b6', glow: '#a855f7', polishMult: 5.0, coinMult: 5.0, style: 'secret', antiTamasek: true, desc: 'Призматический легендарный шлейф! x5 ко всему блеску и монетам!' }
+    { id: 'mukhametovich', name: 'Шлейф Мухаметовича', price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается с Босса на карте «МК»', color: '#10b981', glow: '#fde047', polishMult: 3.1, coinMult: 3.2, style: 'mukhametovich', antiTamasek: true, desc: 'Королевский след с молниями. Критически важен для боссов в 320 комнате!' },
+    { id: 'secret', name: 'Секретный шлейф', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за 3 стадии босс-раша в комнате 320', color: '#f472b6', glow: '#a855f7', polishMult: 5.0, coinMult: 5.0, style: 'secret', antiTamasek: true, desc: 'Призматический легендарный шлейф! x5 ко всему блеску и монетам!' },
+    { id: 'invincible_trail', name: 'Неуязвимый молниеносный шлейф', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзив за победу над боссом Данилом (ЛАРП-Арена)', color: '#facc15', glow: '#2563eb', polishMult: 6.0, coinMult: 5.8, style: 'invincible', antiTamasek: true, desc: 'Сине-жёлтая аура молний Вилтрума! Максимальный множитель x6 блеска и x5.8 монет!' }
   ];
 
   const SKILLS = [
@@ -2223,15 +2427,16 @@ html, body {
     { id: 'stealth', name: 'Скрытность', icon: '🕶️', max: 10, baseCost: 1150, desc: 'Сужает угол и дальность обзора NPC и боссов.' }
   ];
 
-  // Strictly ascending durability & shop prices: 0 -> 10 (1 500) -> 100 (9 500) -> 350 (drop) -> 600 (drop) -> 1000 (65 000) -> 2500 (drop)
+  // Strictly ascending durability & shop prices + Temper levels (1..5) + Full Visual Armor styles
   const ARMORS = [
-    { id: 'none', name: 'Без брони', maxHp: 0, price: 0, reqLevel: 1, dropOnly: false, color: '#475569', markMult: 1.0, antiStun: false, desc: 'Обычная футболка. Боссы легко оглушают!' },
-    { id: 'curd_armor', name: 'Творожочная броня', maxHp: 10, price: 1500, reqLevel: 2, dropOnly: false, color: '#fef3c7', markMult: 1.0, antiStun: false, desc: '10 прочности. Мягкая, но спасает от первого удара.' },
-    { id: 'gold_armor', name: 'Голдовая броня', maxHp: 100, price: 9500, reqLevel: 5, reqBoss: 'school', dropOnly: false, color: '#facc15', markMult: 1.15, antiStun: false, desc: '100 прочности и блестящий золотой статус.' },
-    { id: 'strike_armor', name: 'Ударная броня', maxHp: 350, price: 0, reqLevel: 8, reqBoss: 'embankment', dropOnly: true, dropHint: 'Выпадает с Босса Ударов на «Набережных ударах»', color: '#f43f5e', markMult: 2.5, antiStun: false, desc: '350 прочности. Усиливает «Метить» в 2.5 раза!' },
-    { id: 'mukhametovich_armor', name: 'Броня Мухаметовича', maxHp: 600, price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается на карте «МК»', color: '#10b981', markMult: 1.6, antiStun: true, desc: '600 прочности. Полная защита от оглушения в 320 комнате!' },
-    { id: 'elpatron_armor', name: 'Броня Эль-Патрона', maxHp: 1000, price: 65000, reqLevel: 9, reqBoss: 'street', dropOnly: false, color: '#f59e0b', markMult: 1.35, antiStun: false, desc: '1000 прочности! Самая дорогая и прочная броня в Шкафе Туза.' },
-    { id: 'secret_armor', name: 'Секретная броня', maxHp: 2500, price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за победу над боссом в 320 комнате', color: '#a855f7', markMult: 3.0, antiStun: true, regen: 18, desc: '2500 прочности, иммунитет к стану, авто-реген и x3 мечение!' }
+    { id: 'none', name: 'Без брони', maxHp: 0, price: 0, reqLevel: 1, dropOnly: false, color: '#475569', accent: '#94a3b8', visor: '#cbd5e1', style: 'none', baseResist: 0, markMult: 1.0, antiStun: false, desc: 'Обычная футболка. Боссы легко оглушают!' },
+    { id: 'curd_armor', name: 'Творожочная броня', maxHp: 10, price: 1500, reqLevel: 2, dropOnly: false, color: '#fffbeb', accent: '#fde68a', visor: '#f59e0b', style: 'curd', baseResist: 0.05, markMult: 1.0, antiStun: false, desc: 'Белый творожный доспех. Мягкий, но спасает от первого удара.' },
+    { id: 'gold_armor', name: 'Голдовая броня', maxHp: 100, price: 9500, reqLevel: 5, reqBoss: 'school', dropOnly: false, color: '#facc15', accent: '#fef08a', visor: '#ea580c', style: 'gold', baseResist: 0.10, markMult: 1.15, antiStun: false, desc: 'Блестящие золотые латы с наплечниками и визором.' },
+    { id: 'strike_armor', name: 'Ударная броня', maxHp: 350, price: 0, reqLevel: 8, reqBoss: 'embankment', dropOnly: true, dropHint: 'Выпадает с Босса Ударов на «Набережных ударах»', color: '#e11d48', accent: '#fda4af', visor: '#fde047', style: 'strike', baseResist: 0.15, markMult: 2.5, antiStun: false, desc: 'Штурмовой алый доспех! Усиливает «Метить» в 2.5 раза!' },
+    { id: 'mukhametovich_armor', name: 'Броня Мухаметовича', maxHp: 600, price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается на карте «МК»', color: '#10b981', accent: '#fde047', visor: '#a7f3d0', style: 'mukhametovich', baseResist: 0.18, markMult: 1.6, antiStun: true, desc: 'Изумрудно-золотые рыцарские латы! Защита от оглушения в 320 комнате!' },
+    { id: 'elpatron_armor', name: 'Броня Эль-Патрона', maxHp: 1000, price: 65000, reqLevel: 9, reqBoss: 'street', dropOnly: false, color: '#f59e0b', accent: '#1e1b4b', visor: '#38bdf8', style: 'elpatron', baseResist: 0.20, markMult: 1.35, antiStun: false, desc: 'Тяжёлый янтарный доспех! Самая прочная броня в Шкафе Туза.' },
+    { id: 'secret_armor', name: 'Секретная броня', maxHp: 2500, price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за победу в босс-раше 320 комнаты', color: '#9333ea', accent: '#f0abfc', visor: '#fde047', style: 'secret', baseResist: 0.24, markMult: 3.0, antiStun: true, regen: 18, desc: 'Призматический доспех 320-й! Иммунитет к стану, авто-реген и x3 мечение!' },
+    { id: 'invincible_armor', name: 'Броня Неуязвимого', maxHp: 4000, price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзивная награда за победу над боссом Данилом (ЛАРП-Арена)', color: '#2563eb', accent: '#facc15', visor: '#38bdf8', style: 'invincible', baseResist: 0.28, markMult: 3.5, antiStun: true, regen: 26, desc: 'Легендарный сине-жёлтый супергеройский доспех! Огромная прочность, защита от оглушения и авто-реген!' }
   ];
 
   const ARTIFACTS = [
@@ -2315,6 +2520,7 @@ html, body {
       ownedTrails: ['none'],
       armor: 'none',
       ownedArmors: ['none'],
+      armorLevels: {},
       armorHp: 0,
       ownedArtifacts: [],
       equippedArtifacts: [],
@@ -2326,6 +2532,7 @@ html, body {
       currentMap: 'dorm3',
       defeatedBosses: [],
       tamasekWins: 0,
+      danilWins: 0,
       room320Cleared: false,
       yarikActiveLeft: 0,
       cutletLeft: 0,
@@ -2350,6 +2557,7 @@ html, body {
       const parsed = JSON.parse(raw);
       S = Object.assign(defaultState(), parsed);
       S.skills = Object.assign(defaultState().skills, parsed.skills || {});
+      if (!S.armorLevels || typeof S.armorLevels !== 'object') S.armorLevels = {};
       if (!Array.isArray(S.ownedSocks)) S.ownedSocks = ['holey'];
       if (!Array.isArray(S.ownedTrails)) S.ownedTrails = ['none'];
       if (!Array.isArray(S.ownedArmors)) S.ownedArmors = ['none'];
@@ -2365,11 +2573,15 @@ html, body {
       if (S.currentMap === 'school_hall' && !S.unlockedMaps.includes('school')) {
         S.currentMap = 'dorm3';
       }
+      if (S.currentMap === 'danil_arena' || S.currentMap === 'room320') {
+        S.currentMap = 'dorm3';
+      }
       S.shleifLevel = Math.max(1, Number(S.shleifLevel) || 1);
       S.shleifXp = Math.max(0, Number(S.shleifXp) || 0);
       S.unoWinStreak = Math.max(0, Number(S.unoWinStreak) || 0);
       S.unoTotalWins = Math.max(0, Number(S.unoTotalWins) || 0);
       S.tamasekWins = Math.max(0, Number(S.tamasekWins) || 0);
+      S.danilWins = Math.max(0, Number(S.danilWins) || 0);
       if (S.tamasekWins > 0) S.room320Cleared = true;
       S.freeTickets = Math.max(0, Number(S.freeTickets) || 0);
       S.wheelFreeCd = Math.max(0, Number(S.wheelFreeCd) || 0);
@@ -2392,7 +2604,7 @@ html, body {
     } catch (_) {}
   }
 
-  // Helpers for equipment, Heroes & Hardcore 4.0 progression
+  // Helpers for equipment, Heroes, Armor Tempering (Lv 1..5) & Hardcore progression
   function isHeroUnlocked(idx) {
     if (idx === 0) return true;
     if (idx === 1) return S.defeatedBosses.includes('dorm3') && S.defeatedBosses.includes('school');
@@ -2408,6 +2620,21 @@ html, body {
   const getSock = () => SOCKS.find(x => x.id === S.sock) || SOCKS[0];
   const getTrail = () => TRAILS.find(x => x.id === S.trail) || TRAILS[0];
   const getArmor = () => ARMORS.find(x => x.id === S.armor) || ARMORS[0];
+  function getArmorLevel(armorId) {
+    if (!armorId || armorId === 'none') return 0;
+    return clamp(Number((S.armorLevels && S.armorLevels[armorId]) || 1), 1, 5);
+  }
+  function getArmorStats(armorObj = getArmor()) {
+    if (!armorObj || armorObj.id === 'none' || armorObj.maxHp <= 0) {
+      return { lvl: 0, maxHp: 0, dmgResist: 0, upgradeCost: 0 };
+    }
+    const lvl = getArmorLevel(armorObj.id);
+    const maxHp = Math.round(armorObj.maxHp * (1 + (lvl - 1) * 0.35));
+    const dmgResist = Math.min(0.65, (armorObj.baseResist || 0.05) + (lvl - 1) * 0.09);
+    const baseBase = armorObj.price > 0 ? armorObj.price : Math.round(armorObj.maxHp * 32);
+    const upgradeCost = lvl >= 5 ? 0 : Math.round(Math.max(1800, baseBase * 0.45) * Math.pow(1.9, lvl - 1));
+    return { lvl, maxHp, dmgResist, upgradeCost };
+  }
   const getPet = () => PETS.find(x => x.id === S.pet) || null;
   const hasArtifact = (id) => S.equippedArtifacts.includes(id);
   const allMainBossesDone = () => MAPS.every(m => S.defeatedBosses.includes(m.id));
@@ -2497,6 +2724,8 @@ html, body {
     trails: [],
     floatTexts: [],
     rings: [],
+    bossWaves: [],
+    room320Stage: 0,
     ambient: []
   };
 
@@ -2543,8 +2772,11 @@ html, body {
     world.trails = [];
     world.floatTexts = [];
     world.rings = [];
+    world.bossWaves = [];
+    world.room320Stage = 0;
     world.ambient = [];
     world.yarikEntity = null;
+    hideDanilQuiz();
     player.stunLeft = 0;
     player.polishing = false;
     player.polishHold = 0;
@@ -2552,7 +2784,8 @@ html, body {
     const mapMeta = MAPS.find(m => m.id === mapId);
 
     if (mapId === 'room320') {
-      world.w = 820; world.h = 620;
+      world.w = 880; world.h = 640;
+      world.room320Stage = 1;
       const t = 28;
       world.walls.push(
         { x: 0, y: 0, w: world.w, h: t },
@@ -2562,17 +2795,44 @@ html, body {
       );
       world.props.push(
         { x: 70, y: 70, w: 140, h: 74, type: 'bed', label: 'Кровать 320', shine: 0, cd: 0 },
-        { x: 630, y: 65, w: 115, h: 66, type: 'wardrobe', label: 'Шкаф 320', shine: 0, cd: 0 },
-        { x: 80, y: 470, w: 110, h: 62, type: 'table', label: 'Стол с УНО', shine: 0, cd: 0 },
-        { x: 640, y: 470, w: 96, h: 64, type: 'sofa', label: 'Пуфик', shine: 0, cd: 0 }
+        { x: 670, y: 65, w: 115, h: 66, type: 'wardrobe', label: 'Шкаф 320', shine: 0, cd: 0 },
+        { x: 80, y: 490, w: 110, h: 62, type: 'table', label: 'Стол с УНО', shine: 0, cd: 0 },
+        { x: 680, y: 490, w: 96, h: 64, type: 'sofa', label: 'Пуфик', shine: 0, cd: 0 }
       );
       player.x = 180; player.y = 320;
       player.petX = 140; player.petY = 320;
-      spawnBoss('tamasek', 'Тамасек (Таймасов)', 560, 310, 22000, 45000);
+      spawnBoss('tamasek', 'Тамасек (1/3 • Таймасов)', 610, 320, 20000, 25000);
       if (world.boss) {
-        world.boss.speech = 'НЕЕЕЕЕЕЕТ!';
+        world.boss.speech = 'РАУНД 1/3! НЕЕЕЕЕЕЕТ!';
         world.boss.speechTimer = 3.2;
       }
+      updateHud();
+      return;
+    }
+
+    if (mapId === 'danil_arena') {
+      world.w = 1160; world.h = 760;
+      const t = 28;
+      world.walls.push(
+        { x: 0, y: 0, w: world.w, h: t },
+        { x: 0, y: world.h - t, w: world.w, h: t },
+        { x: 0, y: 0, w: t, h: world.h },
+        { x: world.w - t, y: 0, w: t, h: world.h }
+      );
+      world.props.push(
+        { x: 170, y: 150, w: 66, h: 66, type: 'pillar', label: 'Тотем Вилтрума', shine: 0, cd: 0 },
+        { x: 924, y: 150, w: 66, h: 66, type: 'pillar', label: 'Тотем Вилтрума', shine: 0, cd: 0 },
+        { x: 170, y: 540, w: 66, h: 66, type: 'pillar', label: 'Щит GDA', shine: 0, cd: 0 },
+        { x: 924, y: 540, w: 66, h: 66, type: 'pillar', label: 'Щит GDA', shine: 0, cd: 0 }
+      );
+      player.x = 240; player.y = 430;
+      player.petX = 200; player.petY = 440;
+      spawnBoss('danil', 'Данил • ЛАРП «Неуязвимый»', 820, 410, 18000, 80000);
+      if (world.boss) {
+        world.boss.speech = 'ПРОВЕРИМ ТВОЙ ЛОР «НЕУЯЗВИМОГО»!';
+        world.boss.speechTimer = 3.2;
+      }
+      startDanilQuiz();
       updateHud();
       return;
     }
@@ -2873,18 +3133,273 @@ html, body {
     world.boss = {
       id, name, x, y,
       vx: 0, vy: 0, facing: Math.PI,
-      r: 30,
+      r: (id === 'alsyn' || id === 'danil') ? 32 : 30,
       hp, maxHp: hp,
       reward,
+      phase: 1,
+      phaseFlash: 0,
       stun: 0,
       stunCd: 0,
       attackCd: 2.0,
       telegraph: 0,
+      waveCd: 3.6,
+      waveTelegraph: 0,
+      waveRad: 155,
+      dashStreak: 0,
+      dashStreakCd: 4.5,
+      dashPrep: 0,
+      dashDur: 0,
+      dashVx: 0,
+      dashVy: 0,
+      summonCd: 5.5,
+      shieldTimer: 0,
+      shieldCd: 6.2,
+      pounceCd: 3.0,
+      chilled: 0,
       speech: '',
       speechTimer: 0,
       aiTimer: 0,
       shineFlash: 0
     };
+  }
+
+  function spawnBossMinions(b, count = 2) {
+    const activeMinions = world.npcs.filter(n => n.bossMinion && n.respawnTimer <= 0).length;
+    if (activeMinions >= 3) return;
+    const toSpawn = Math.min(count, 3 - activeMinions);
+    const labelByBoss = {
+      dezhurny: ['Младший дежурный', '#84cc16'],
+      gulfara: ['Шпаргалка-голем', '#a855f7'],
+      bathboss: ['Банный веник', '#fb923c'],
+      stairboss: ['Ступенькобот', '#94a3b8'],
+      streetboss: ['Дворовой хулиган', '#14b8a6'],
+      hitboss: ['Боец ударов', '#f43f5e'],
+      sabir: ['УНО-страж Сабира', '#facc15'],
+      tamasek: ['Мини-Тамасёнок', '#c084fc'],
+      murzik: ['Котёнок-коготь', '#f97316'],
+      alsyn: ['Энерго-дрон Алсына', '#22d3ee'],
+      danil: ['Дрон GDA', '#38bdf8']
+    };
+    const [mName, mCol] = labelByBoss[b.id] || ['Приспешник', '#ef4444'];
+    for (let i = 0; i < toSpawn; i++) {
+      const ang = (Math.PI * 2 * i) / Math.max(1, toSpawn) + Math.random();
+      const mx = clamp(b.x + Math.cos(ang) * 95, 60, world.w - 60);
+      const my = clamp(b.y + Math.sin(ang) * 95, 60, world.h - 60);
+      const maxHp = Math.round(Math.max(140, b.maxHp * 0.045));
+      world.npcs.push({
+        name: mName, x: mx, y: my, startX: mx, startY: my,
+        vx: 0, vy: 0, facing: ang,
+        behavior: 'gladiator', color: mCol, mult: 1.4,
+        r: 16, hp: maxHp, maxHp,
+        bossMinion: true,
+        respawnTimer: 0, shine: 0, polishedCd: 0, stun: 0, alert: 0,
+        emoji: '⚔️', emojiTimer: 1.5, aiTimer: 0.4, attackCd: 1.5
+      });
+      addBurst(mx, my, mCol, 12, 130);
+    }
+  }
+
+  // ===== DANIL LARP INVINCIBLE QUIZ ENGINE (3 STAGES) =====
+  const DANIL_QUIZ_BANK = {
+    1: [
+      { q: 'Как зовут главного героя комикса и сериала «Неуязвимый»?', opts: ['Марк Грейсон', 'Питер Паркер', 'Кларк Кент', 'Брюс Уэйн'], a: 0 },
+      { q: 'Кто сшил первый жёлто-синий костюм Неуязвимого?', opts: ['Сесил Стедман', 'Арт Розенбаум', 'Робот', 'Дональд Фергюсон'], a: 1 },
+      { q: 'Какой силой обладает Атомная Ева (Саманта Уилкинс)?', opts: ['Телепортация', 'Перестройка материи на атомном уровне', 'Управление временем', 'Невидимость'], a: 1 },
+      { q: 'Кто возглавляет Глобальное Агентство Защиты (GDA)?', opts: ['Сесил Стедман', 'Нолан Грейсон', 'Титан', 'Ангстром Леви'], a: 0 },
+      { q: 'Как называлась главная команда супергероев Земли в 1-й серии?', opts: ['Мстители Земли', 'Стражи Земного Шара', 'Лига Вилтрума', 'Отряд Икс'], a: 1 },
+      { q: 'Как зовут лучшего школьного друга Марка Грейсона?', opts: ['Рекс Сплоуд', 'Уильям Клоквелл', 'Оливер Грейсон', 'Дамиан Даркблад'], a: 1 }
+    ],
+    2: [
+      { q: 'Как зовут отца Марка (Омни-Мэна) в обычной жизни?', opts: ['Трэгг Грейсон', 'Нолан Грейсон', 'Аллен Грейсон', 'Конквест'], a: 1 },
+      { q: 'Кем работает Аллен Инопланетянин в Коалиции Планет?', opts: ['Оценщиком угроз и защитников планет', 'Императором Вилтрума', 'Инженером GDA', 'Главой Ящериц'], a: 0 },
+      { q: 'Как зовут свирепого львоподобного воина, едва не убившего Марка у Машинхеда?', opts: ['Боевой Зверь (Battle Beast)', 'Люкан', 'Доктор Сейсмик', 'Титан'], a: 0 },
+      { q: 'Чьё ДНК использовал Руди (Робот), чтобы создать себе новое тело?', opts: ['Марка Грейсона', 'Рекса Сплоуда', 'Сесила Стедмана', 'Бессмертного'], a: 1 },
+      { q: 'Какова истинная цель миссии Омни-Мэна на Земле?', opts: ['Спасти Землю от метеорита', 'Подготовить Землю к захвату Империей Вилтрум', 'Найти камень силы', 'Сбежать от налогов'], a: 1 },
+      { q: 'На какой планете Нолан нашёл новую семью и сына Оливера?', opts: ['Тракса (Thraxa)', 'Талескрия', 'Марс', 'Криптон'], a: 0 },
+      { q: 'Какая суперспособность отличает Бессмертного (The Immortal)?', opts: ['Воскрешение после смерти и тысячелетний возраст', 'Лазеры из глаз', 'Чтение мыслей', 'Сжатие до атома'], a: 0 }
+    ],
+    3: [
+      { q: 'В чём главная способность злодея Ангстрома Леви?', opts: ['Открывает порталы в альтернативные измерения', 'Управляет гравитацией', 'Замораживает планеты', 'Крадёт память'], a: 0 },
+      { q: 'Как зовут жестокого старого вилтрумита с металлическим протезом руки?', opts: ['Анисса', 'Конквест (Conquest)', 'Крейгг', 'Таддеус'], a: 1 },
+      { q: 'Кто был Великим Регентом и сильнейшим правителем Империи Вилтрум?', opts: ['Трэгг (Thragg)', 'Нолан', 'Аллен', 'Рекс'], a: 0 },
+      { q: 'Какое биологическое оружие едва не истребило вилтрумитов?', opts: ['Вирус Бича (Scourge Virus)', 'Сыворотка Секвидов', 'Яд Флаксанцев', 'Пыльца Траксы'], a: 0 },
+      { q: 'Почему вторжения флаксанцев опасны, но они быстро стареют на Земле?', opts: ['В их измерении время идёт намного быстрее', 'Земной воздух их отравляет', 'Они боятся воды', 'Они зависят от солнца'], a: 0 },
+      { q: 'Какую культовую фразу Омни-Мэн кричит Марку в финале 1 сезона?', opts: ['«Что у тебя останется через 500 лет?!»', '«Я есть Вилтрум!»', '«Никогда не снимай маску!»', '«Земля слишком мала!»'], a: 0 },
+      { q: 'Кто стал носителем марсианского роя Секвидов?', opts: ['Астронавт Расс Ливингстон', 'Шеф-повар Сесила', 'Уильям Клоквелл', 'Арт Розенбаум'], a: 0 }
+    ]
+  };
+
+  const danilQuiz = {
+    active: false,
+    stage: 1,
+    stageHits: 0,
+    usedIdx: { 1: [], 2: [], 3: [] },
+    curQ: null,
+    timer: 18,
+    maxTimer: 18,
+    lockout: 0
+  };
+
+  function hideDanilQuiz() {
+    danilQuiz.active = false;
+    const hud = document.getElementById('danilQuizHud');
+    if (hud) hud.classList.remove('visible');
+  }
+
+  function startDanilQuiz() {
+    danilQuiz.active = true;
+    danilQuiz.stage = 1;
+    danilQuiz.stageHits = 0;
+    danilQuiz.usedIdx = { 1: [], 2: [], 3: [] };
+    danilQuiz.lockout = 0;
+    document.getElementById('danilQuizHud').classList.add('visible');
+    loadDanilQuestion();
+  }
+
+  function syncDanilQuizStage(newStage) {
+    if (!danilQuiz.active || newStage <= danilQuiz.stage) return;
+    danilQuiz.stage = clamp(newStage, 1, 3);
+    danilQuiz.stageHits = 0;
+    danilQuiz.lockout = 0;
+    loadDanilQuestion();
+  }
+
+  function loadDanilQuestion() {
+    if (!danilQuiz.active) return;
+    const st = danilQuiz.stage;
+    const pool = DANIL_QUIZ_BANK[st] || DANIL_QUIZ_BANK[1];
+    let avail = pool.map((_, i) => i).filter(i => !danilQuiz.usedIdx[st].includes(i));
+    if (avail.length === 0) {
+      danilQuiz.usedIdx[st] = [];
+      avail = pool.map((_, i) => i);
+    }
+    const pick = avail[Math.floor(Math.random() * avail.length)];
+    danilQuiz.usedIdx[st].push(pick);
+    const rawQ = pool[pick];
+    // Shuffle options while preserving correct index
+    const indexed = rawQ.opts.map((txt, idx) => ({ txt, ok: idx === rawQ.a }));
+    for (let i = indexed.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+    }
+    danilQuiz.curQ = { q: rawQ.q, opts: indexed };
+    danilQuiz.maxTimer = st === 1 ? 18 : (st === 2 ? 14 : 10);
+    danilQuiz.timer = danilQuiz.maxTimer;
+
+    const stageTitles = {
+      1: '🦸 ЛАРП-ВИКТОРИНА • СТАДИЯ 1/3 (ЗЕМЛЯ)',
+      2: '🪐 ИСПЫТАНИЕ ВИЛТРУМА • СТАДИЯ 2/3 (УКЛОНЯЙСЯ!)',
+      3: '⚡ ФИНАЛ НЕУЯЗВИМОГО • СТАДИЯ 3/3 (ХАРДКОР!)'
+    };
+    document.getElementById('dqStageLabel').textContent = stageTitles[st];
+    document.getElementById('dqProgPill').textContent = `${danilQuiz.stageHits}/3`;
+    document.getElementById('dqQuestionText').textContent = rawQ.q;
+
+    const optsEl = document.getElementById('dqOptions');
+    optsEl.innerHTML = '';
+    indexed.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'dq-opt-btn';
+      btn.textContent = `${['A', 'B', 'C', 'D'][i]}) ${opt.txt}`;
+      btn.onclick = () => answerDanilQuestion(i, btn);
+      optsEl.appendChild(btn);
+    });
+    updateDanilQuizTimerUI();
+  }
+
+  function updateDanilQuizTimerUI() {
+    if (!danilQuiz.active) return;
+    const tp = document.getElementById('dqTimerPill');
+    const tf = document.getElementById('dqTimerFill');
+    const sec = Math.max(0, Math.ceil(danilQuiz.timer));
+    tp.textContent = `⏱️ ${sec}с`;
+    tp.classList.toggle('urgent', danilQuiz.timer <= 4);
+    tf.style.width = `${clamp((danilQuiz.timer / Math.max(1, danilQuiz.maxTimer)) * 100, 0, 100)}%`;
+  }
+
+  function answerDanilQuestion(optIdx, btnEl) {
+    if (!danilQuiz.active || danilQuiz.lockout > 0 || !danilQuiz.curQ) return;
+    const b = world.boss;
+    if (!b || b.id !== 'danil' || b.hp <= 0) { hideDanilQuiz(); return; }
+    danilQuiz.lockout = 0.65;
+    const chosen = danilQuiz.curQ.opts[optIdx];
+    const allBtns = document.querySelectorAll('#dqOptions .dq-opt-btn');
+
+    if (chosen && chosen.ok) {
+      if (btnEl) btnEl.classList.add('correct');
+      AudioEngine.quizOk();
+      haptic(true);
+      danilQuiz.stageHits += 1;
+      document.getElementById('dqProgPill').textContent = `${Math.min(3, danilQuiz.stageHits)}/3`;
+      // Massive Invincible lightning strike on Danil!
+      const strikeDmg = Math.ceil(b.maxHp / 9) + 120;
+      addBurst(b.x, b.y, '#facc15', 26, 230);
+      addBurst(b.x, b.y, '#38bdf8', 22, 210);
+      world.rings.push({ x: b.x, y: b.y, r: 10, maxR: 150, color: '#facc15', life: 0.45, maxLife: 0.45 });
+      addFloatText(b.x, b.y - 52, '⚡ ВЕРНО! УДАР ПО ДАНИЛУ!', '#fde047', 17);
+      b.speech = 'АЙ! ТЫ РЕАЛЬНО ЧИТАЛ КОМИКС!';
+      b.speechTimer = 1.8;
+      // Apply direct quiz damage bypassing resist
+      b.hp = Math.max(0, b.hp - strikeDmg);
+      b.shineFlash = 0.4;
+      grantXp(40);
+      spawnCoins(b.x, b.y, 650 * danilQuiz.stage, 5);
+      if (b.hp <= 0) {
+        hideDanilQuiz();
+        onBossDefeated(b);
+        return;
+      }
+      checkBossPhaseTransition(b);
+      if (danilQuiz.stageHits >= 3 && danilQuiz.stage < 3) {
+        danilQuiz.stage += 1;
+        danilQuiz.stageHits = 0;
+        if (b.phase < danilQuiz.stage) {
+          b.hp = Math.min(b.hp, Math.floor(b.maxHp * (danilQuiz.stage === 2 ? 0.65 : 0.32)));
+          checkBossPhaseTransition(b);
+        }
+      }
+    } else {
+      if (btnEl) btnEl.classList.add('wrong');
+      allBtns.forEach((el, idx) => { if (danilQuiz.curQ.opts[idx].ok) el.classList.add('correct'); });
+      AudioEngine.quizBad();
+      b.speech = 'МИМО! УЧИ ЛОР ВИЛТРУМА!';
+      b.speechTimer = 1.9;
+      addFloatText(player.x, player.y - 58, '❌ ОШИБКА ВИКТОРИНЫ!', '#f43f5e', 16);
+      hurtPlayer(36 + danilQuiz.stage * 24, false);
+    }
+    updateHud();
+    setTimeout(() => {
+      if (danilQuiz.active && world.boss && world.boss.id === 'danil' && world.boss.hp > 0) {
+        danilQuiz.lockout = 0;
+        loadDanilQuestion();
+      }
+    }, 650);
+  }
+
+  function tickDanilQuiz(dt) {
+    if (!danilQuiz.active) return;
+    const b = world.boss;
+    if (!b || b.id !== 'danil' || b.hp <= 0 || world.mapId !== 'danil_arena') {
+      hideDanilQuiz();
+      return;
+    }
+    if (danilQuiz.lockout > 0) return;
+    danilQuiz.timer -= dt;
+    updateDanilQuizTimerUI();
+    if (danilQuiz.timer <= 0) {
+      danilQuiz.lockout = 0.65;
+      AudioEngine.quizBad();
+      b.speech = 'ВРЕМЯ ВЫШЛО! НЕУЯЗВИМЫЙ БЫСТРЕЕ!';
+      b.speechTimer = 1.9;
+      addFloatText(player.x, player.y - 58, '⏱️ ВРЕМЯ ВЫШЛО!', '#f43f5e', 16);
+      hurtPlayer(42 + danilQuiz.stage * 22, false);
+      setTimeout(() => {
+        if (danilQuiz.active && world.boss && world.boss.id === 'danil' && world.boss.hp > 0) {
+          danilQuiz.lockout = 0;
+          loadDanilQuestion();
+        }
+      }, 650);
+    }
   }
 
   function spawnYarikEntity() {
@@ -2931,9 +3446,11 @@ html, body {
   // 7. ECONOMY, COMBO, LOOT & COMBAT MECHANICS
   // =========================================================================
   function getComboMultiplier() {
-    if (player.combo >= 10) return 3.0;
-    if (player.combo >= 5) return 2.0;
-    if (player.combo >= 2) return 1.5;
+    const sock = getSock();
+    const cb = sock.comboBonus || 1.0;
+    if (player.combo >= 10) return Number((3.0 * cb).toFixed(2));
+    if (player.combo >= 5) return Number((2.0 * cb).toFixed(2));
+    if (player.combo >= 2) return Number((1.5 * cb).toFixed(2));
     return 1.0;
   }
 
@@ -2975,7 +3492,9 @@ html, body {
   function addCombo() {
     player.combo += 1;
     const pet = getPet();
-    player.comboTimer = (pet && pet.id === 'ball') ? 7.5 : 4.2;
+    const sock = getSock();
+    const baseDur = (pet && pet.id === 'ball') ? 7.5 : 4.2;
+    player.comboTimer = sock.comboBonus ? baseDur * 1.4 : baseDur;
   }
 
   function spawnCoins(x, y, totalValue, count = 5) {
@@ -3059,7 +3578,6 @@ html, body {
     n.hp = Math.max(0, n.hp - dmg);
     addFloatText(n.x, n.y - 42, `⚔️ -${Math.round(dmg)}`, '#fb7185', 13);
     if (n.hp <= 0) {
-      n.respawnTimer = 14;
       const mapMeta = MAPS.find(m => m.id === (world.mapId === 'school_hall' ? 'school' : world.mapId));
       const baseC = mapMeta ? mapMeta.coinBase : 20;
       const bonus = Math.round(baseC * n.mult * 5.5 * getGlobalCoinMult(isPolish, !isPolish));
@@ -3069,6 +3587,55 @@ html, body {
       addFloatText(n.x, n.y - 52, `💥 ПОБЕЖДЁН! +${fmtNum(bonus)}`, '#fde047', 15);
       advanceArslanQuest('fighter', 1);
       tryTriggerYarikEvent(0);
+      if (n.bossMinion) {
+        const idx = world.npcs.indexOf(n);
+        if (idx >= 0) world.npcs.splice(idx, 1);
+      } else {
+        n.respawnTimer = 14;
+      }
+    }
+  }
+
+  function bossHasStages(b) {
+    return !!b && (b.id === 'danil' || b.id === 'tamasek' || b.id === 'murzik' || b.id === 'alsyn');
+  }
+
+  function checkBossPhaseTransition(b) {
+    if (!b || b.hp <= 0 || !bossHasStages(b)) return;
+    const ratio = b.hp / Math.max(1, b.maxHp);
+    const targetPhase = ratio <= 0.333 ? 3 : (ratio <= 0.666 ? 2 : 1);
+    if (targetPhase > b.phase) {
+      b.phase = targetPhase;
+      b.phaseFlash = 1.1;
+      b.waveCd = 1.6;
+      b.dashStreakCd = 1.8;
+      cam.shake = 13;
+      AudioEngine.phaseShift();
+      haptic(true);
+      const col = targetPhase === 2 ? '#f97316' : '#d946ef';
+      addBurst(b.x, b.y, col, 28, 220);
+      world.rings.push({ x: b.x, y: b.y, r: 14, maxR: 185, color: col, life: 0.55, maxLife: 0.55 });
+      const lines2 = {
+        tamasek: 'СТАДИЯ 2! НЕЕЕЕЕТ, УСКОРЕНИЕ!',
+        murzik: 'СТАДИЯ 2! КОГТИ НАГОТОВЕ! МЯУ!',
+        alsyn: 'СТАДИЯ 2! ЭНЕРГОЩИТ И ВОЛНЫ!',
+        danil: 'СТАДИЯ 2! ИСПЫТАНИЕ ВИЛТРУМА!'
+      };
+      const lines3 = {
+        tamasek: 'ЯРОСТЬ 3/3! Я НЕ СДАМСЯ ТАК ПРОСТО!',
+        murzik: 'ЯРОСТЬ 3/3! КОШАЧЬЯ ЯРОСТЬ!',
+        alsyn: 'ЯРОСТЬ 3/3! ПОЛНАЯ ПЕРЕГРУЗКА АЛСЫНА!',
+        danil: 'ЯРОСТЬ 3/3! ФИНАЛ НЕУЯЗВИМОГО!'
+      };
+      b.speech = (targetPhase === 2 ? lines2[b.id] : lines3[b.id]) || (targetPhase === 2 ? 'СТАДИЯ 2! УДАРНАЯ ВОЛНА!' : 'СТАДИЯ 3 — ЯРОСТЬ!');
+      b.speechTimer = 2.6;
+      showToast(targetPhase === 2 ? `⚡ ${b.name}: СТАДИЯ 2/3! Остерегайся ударных волн!` : `🔥 ${b.name}: СТАДИЯ 3/3 (ЯРОСТЬ)! Рывки и призыв помощников!`);
+      if (targetPhase === 3) {
+        spawnBossMinions(b, 2);
+        b.summonCd = 9.0;
+      }
+      if (b.id === 'danil') syncDanilQuizStage(targetPhase);
+      updateHud();
     }
   }
 
@@ -3076,24 +3643,44 @@ html, body {
     const b = world.boss;
     if (!b || b.hp <= 0) return;
 
+    const sock = getSock();
     let finalDmg = dmg * (1 + S.skills.power * 0.30) * getHero().dmgMult * 0.85;
+    if (sock.trailFx === 'fire' && isPolish) finalDmg *= 1.2;
     if (S.washBuffLeft > 0 && isPolish) finalDmg *= 1.35;
     if (hasArtifact('elpatron_shards')) finalDmg *= 1.7;
     if (isDash && hasArtifact('elpatron_shards')) finalDmg *= 1.5;
     if (S.cutletLeft > 0) finalDmg *= 2.0;
 
-    // Special Room 320 Tamasek mechanic
-    if (b.id === 'tamasek') {
+    // Sock crit chance on polish!
+    let isCrit = false;
+    if (isPolish && sock.critChance && Math.random() < sock.critChance) {
+      isCrit = true;
+      finalDmg *= 2.2;
+    }
+
+    // Room 320 Boss Rush: Mukhametovich / Secret / Invincible trail effective against Tamasek, Murzik & Alsyn
+    if (b.id === 'tamasek' || b.id === 'murzik' || b.id === 'alsyn') {
       const trail = getTrail();
       if (trail.antiTamasek) {
-        finalDmg *= 5.0; // Easy with Mukhametovich / Secret trail!
+        finalDmg *= 4.6;
       } else {
-        finalDmg *= 0.14; // Very hard without it!
+        finalDmg *= 0.16;
       }
-      if (Math.random() < 0.35 || b.speechTimer <= 0) {
+      if (b.id === 'tamasek' && (Math.random() < 0.35 || b.speechTimer <= 0)) {
         b.speech = b.hp < b.maxHp * 0.4 ? 'СДАЮСЬ!' : 'НЕЕЕЕЕЕЕТ!';
         b.speechTimer = 2.0;
       }
+    }
+
+    // Alsyn active energy shield reduces damage by 70%!
+    if (b.id === 'alsyn' && b.shieldTimer > 0) {
+      finalDmg *= 0.30;
+      addFloatText(b.x, b.y - 48, '🛡️ ЩИТ АЛСЫНА (-70%)', '#22d3ee', 13);
+    }
+
+    // Danil LARP Boss: direct sock hits deal light chip damage; Quiz answers deal the massive blows!
+    if (b.id === 'danil') {
+      finalDmg *= 0.28;
     }
 
     // Dorm 3 boss: bonus from behind!
@@ -3108,15 +3695,20 @@ html, body {
       }
     }
 
-    const sock = getSock();
     if (isPolish && sock.stun) {
       b.stun = Math.max(b.stun, 1.3);
     }
 
     b.hp = Math.max(0, b.hp - finalDmg);
     b.shineFlash = 0.25;
-    addBurst(b.x, b.y, '#fde047', 10, 160);
-    addFloatText(b.x + (Math.random() - 0.5) * 26, b.y - 32, '-' + Math.round(finalDmg), '#fde047', 16);
+    addBurst(b.x, b.y, isCrit ? '#f97316' : '#fde047', isCrit ? 16 : 10, 160);
+    addFloatText(
+      b.x + (Math.random() - 0.5) * 26,
+      b.y - 32,
+      (isCrit ? '💥 КРИТ! -' : '-') + Math.round(finalDmg),
+      isCrit ? '#fb923c' : '#fde047',
+      isCrit ? 18 : 16
+    );
 
     const mapMeta = MAPS.find(m => m.id === world.mapId);
     const baseC = mapMeta ? mapMeta.coinBase : 140;
@@ -3124,6 +3716,7 @@ html, body {
     grantXp(isPolish ? 8 : 4);
 
     if (b.hp <= 0) onBossDefeated(b);
+    else checkBossPhaseTransition(b);
   }
 
   function onBossDefeated(b) {
@@ -3132,20 +3725,96 @@ html, body {
     cam.shake = 14;
     addBurst(b.x, b.y, '#fde047', 38, 260);
     world.rings.push({ x: b.x, y: b.y, r: 10, maxR: 180, color: '#fde047', life: 0.65, maxLife: 0.65 });
+    // Clear boss minions and shockwaves
+    world.npcs = world.npcs.filter(n => !n.bossMinion);
+    world.bossWaves = [];
 
     const mult = S.yarikActiveLeft > 0 ? 5 : 1;
     const reward = Math.round(b.reward * mult);
     spawnCoins(b.x, b.y, reward, 14);
-    const bossXp = b.id === 'tamasek' ? 850 : (b.id === 'sabir' ? 700 : Math.round(150 + b.maxHp * 0.035));
+    const bossXp = (b.id === 'alsyn' || b.id === 'danil') ? 1000 : (b.id === 'tamasek' || b.id === 'murzik' ? 500 : (b.id === 'sabir' ? 700 : Math.round(150 + b.maxHp * 0.035)));
     grantXp(bossXp);
     tryTriggerYarikEvent(0);
 
+    // ===== ROOM 320 THREE-STAGE BOSS RUSH: ТАЙМАСОВ -> МУРЗИК -> АЛСЫН =====
     if (b.id === 'tamasek') {
+      world.boss = null;
+      const aStats = getArmorStats();
+      if (aStats.maxHp > 0) S.armorHp = Math.min(aStats.maxHp, S.armorHp + Math.round(aStats.maxHp * 0.3));
+      updateHud();
+      openDialog('murzik', 'СТАДИЯ 2/3 • МУРЗИК (МУРАТШИН)',
+        `«Таймасов сдулся, но комната 320 не сдаётся! (+${fmtNum(reward)} 🪙, броня подлатана +30%). Теперь сразись со мной — берегись кошачьих прыжков и когтей!»`,
+        () => {
+          world.room320Stage = 2;
+          spawnBoss('murzik', 'Мурзик (2/3 • Муратшин)', 620, 320, 26000, 35000);
+          if (world.boss) {
+            world.boss.speech = 'РАУНД 2/3! КОГТИ МУРЗИКА!';
+            world.boss.speechTimer = 3.0;
+          }
+          AudioEngine.claw();
+          updateHud();
+        }
+      );
+      return;
+    }
+
+    if (b.id === 'murzik') {
+      world.boss = null;
+      const aStats = getArmorStats();
+      if (aStats.maxHp > 0) S.armorHp = Math.min(aStats.maxHp, S.armorHp + Math.round(aStats.maxHp * 0.35));
+      updateHud();
+      openDialog('alsyn', 'СТАДИЯ 3/3 • АЛСЫН (ФИНАЛ 320-Й)',
+        `«Мурзик повержен! (+${fmtNum(reward)} 🪙, броня подлатана +35%). Я — Алсын, последний страж комнаты 320! Мои энергощиты и ударные волны сотрут тебя в пыль!»`,
+        () => {
+          world.room320Stage = 3;
+          spawnBoss('alsyn', 'Алсын (3/3 • Финал 320)', 620, 320, 34000, 150000);
+          if (world.boss) {
+            world.boss.speech = 'ФИНАЛ 3/3! ЩИТ АЛСЫНА АКТИВИРОВАН!';
+            world.boss.speechTimer = 3.2;
+          }
+          AudioEngine.shield();
+          updateHud();
+        }
+      );
+      return;
+    }
+
+    if (b.id === 'alsyn') {
       S.tamasekWins += 1;
       S.room320Cleared = true;
       const rewards = [];
-      if (!S.ownedTrails.includes('secret')) { S.ownedTrails.push('secret'); S.trail = 'secret'; rewards.push('Секретный шлейф'); }
-      if (!S.ownedArmors.includes('secret_armor')) { S.ownedArmors.push('secret_armor'); S.armor = 'secret_armor'; S.armorHp = 2500; rewards.push('Секретная броня'); }
+      // 1. Exclusive sock skin
+      if (!S.ownedSocks.includes('champion320')) {
+        S.ownedSocks.push('champion320');
+        S.sock = 'champion320';
+        rewards.push('🧦 Носок Повелителя 320-й');
+      }
+      // 2. Secret trail & armor
+      if (!S.ownedTrails.includes('secret')) { S.ownedTrails.push('secret'); S.trail = 'secret'; rewards.push('✨ Секретный шлейф'); }
+      if (!S.ownedArmors.includes('secret_armor')) {
+        S.ownedArmors.push('secret_armor');
+        S.armor = 'secret_armor';
+        S.armorLevels['secret_armor'] = Math.max(1, S.armorLevels['secret_armor'] || 1);
+        S.armorHp = getArmorStats(ARMORS.find(a => a.id === 'secret_armor')).maxHp;
+        rewards.push('🛡️ Секретная броня');
+      }
+      // 3. Free +1 Armor Temper Level!
+      if (S.armor && S.armor !== 'none') {
+        const curLvl = getArmorLevel(S.armor);
+        if (curLvl < 5) {
+          S.armorLevels[S.armor] = curLvl + 1;
+          S.armorHp = getArmorStats().maxHp;
+          rewards.push(`🔨 Закалка брони +1 (Ур. ${curLvl + 1}/5)`);
+        }
+      }
+      // 4. Rare artifact
+      const missingArt = ARTIFACTS.find(a => !S.ownedArtifacts.includes(a.id));
+      if (missingArt) {
+        S.ownedArtifacts.push(missingArt.id);
+        S.equippedArtifacts.push(missingArt.id);
+        rewards.push(`💎 Артефакт: ${missingArt.name}`);
+      }
+      // 5. Secret Pet
       const secretPool = ['ball', 'tecno', 'tamasyonok'];
       const unowned = secretPool.filter(pid => !S.ownedPets.includes(pid));
       const picked = unowned.length > 0 ? unowned[Math.floor(Math.random() * unowned.length)] : secretPool[Math.floor(Math.random() * secretPool.length)];
@@ -3153,8 +3822,9 @@ html, body {
         S.ownedPets.push(picked);
         S.pet = picked;
         const pObj = PETS.find(p => p.id === picked);
-        rewards.push('Пэт: ' + pObj.name);
+        rewards.push('🐾 Пэт: ' + pObj.name);
       }
+      grantCoins(reward);
       world.boss = null;
       player.stunLeft = 0;
       player.stunImmunity = 0;
@@ -3162,14 +3832,57 @@ html, body {
       joy.dx = 0; joy.dy = 0;
       saveGame();
       updateHud();
-      openDialog('tamasek', 'ТАМАСЕК (ТАЙМАСОВ)',
-        `«СДАЮСЬ!! Ты прошёл комнату 320! Забирай награду: ${rewards.length ? rewards.join(', ') : 'гора шлейфмонеток'} (+${fmtNum(reward)} 🪙, +${bossXp} XP)! Также в меню «🦸 Герои» открылся Таймасов (№3), а после титров тебя ждёт продолжение на 3-м этаже!»`,
+      openDialog('alsyn', 'КОМНАТА 320 ПОКОРЕНА! (3/3)',
+        `«НЕВЕРОЯТНО! Ты прошёл весь босс-раш Комнаты 320: Таймасов → Мурзик → Алсын! Награда: ${rewards.join(', ')} и +${fmtNum(reward)} 🪙 (+${bossXp} XP)! Открыт герой Таймасов (№3)!»`,
         () => {
           S.currentMap = 'dorm3';
           buildWorld('dorm3');
           saveGame();
-          showToast('🏆 Комната 320 пройдена! Загляни в «🦸 Герои» и «⚙️ Настройки»!');
-          openCredits(true, '🏆 ПОБЕДА НАД ТАМАСЕКОМ (КОМНАТА 320 ПРОЙДЕНА)!');
+          showToast('🏆 Босс-раш 320 пройден! Проверь Носки, Броню и Героев!');
+          openCredits(true, '🏆 ПОБЕДА В БОСС-РАШЕ 320 (ТАЙМАСОВ → МУРЗИК → АЛСЫН)!');
+        }
+      );
+      return;
+    }
+
+    // ===== DANIL LARP INVINCIBLE BOSS VICTORY =====
+    if (b.id === 'danil') {
+      hideDanilQuiz();
+      S.danilWins += 1;
+      const rewards = [];
+      if (!S.ownedSocks.includes('invincible_sock')) {
+        S.ownedSocks.push('invincible_sock');
+        S.sock = 'invincible_sock';
+        rewards.push('🧦 Неуязвимый ультимативно-пропитанный носок');
+      }
+      if (!S.ownedTrails.includes('invincible_trail')) {
+        S.ownedTrails.push('invincible_trail');
+        S.trail = 'invincible_trail';
+        rewards.push('⚡ Неуязвимый молниеносный шлейф');
+      }
+      if (!S.ownedArmors.includes('invincible_armor')) {
+        S.ownedArmors.push('invincible_armor');
+        S.armor = 'invincible_armor';
+        S.armorLevels['invincible_armor'] = Math.max(1, S.armorLevels['invincible_armor'] || 1);
+        S.armorHp = getArmorStats(ARMORS.find(a => a.id === 'invincible_armor')).maxHp;
+        rewards.push('🛡️ Броня Неуязвимого (4000 прочн.)');
+      } else {
+        S.armorHp = getArmorStats().maxHp;
+      }
+      grantCoins(reward);
+      world.boss = null;
+      player.stunLeft = 0;
+      player.polishing = false;
+      joy.dx = 0; joy.dy = 0;
+      saveGame();
+      updateHud();
+      openDialog('danil', 'ДАНИЛ • «НЕУЯЗВИМЫЙ» ПОВЕРЖЕН!',
+        `«РЕСПЕКТ! Ты прошёл все 3 стадии ЛАРП-викторины и выстоял против Вилтрума! Забирай легендарный лут: ${rewards.length ? rewards.join(', ') : 'гора шлейфмонеток'} (+${fmtNum(reward)} 🪙, +${bossXp} XP)!»`,
+        () => {
+          S.currentMap = 'dorm3';
+          buildWorld('dorm3');
+          saveGame();
+          showToast('🦸 Получен легендарный сет «Неуязвимого»! Закаляй броню в Шкафе Туза!');
         }
       );
       return;
@@ -3213,7 +3926,7 @@ html, body {
         S.ownedArmors.push('mukhametovich_armor');
         if (checkGearReq(ARMORS.find(a => a.id === 'mukhametovich_armor')).ok) {
           S.armor = 'mukhametovich_armor';
-          S.armorHp = 600;
+          S.armorHp = getArmorStats(ARMORS.find(a => a.id === 'mukhametovich_armor')).maxHp;
         }
         dropNotes.push('🛡️ Броня Мухаметовича');
       }
@@ -3243,7 +3956,7 @@ html, body {
       extraTxt += '\n🦸 В меню «Герои» открыт Ярик (№2)!';
     }
     if (allMainBossesDone()) {
-      extraTxt += '\n🚪 СЕКРЕТНАЯ КОМНАТА 320 на 3-м этаже Общежития ОТКРЫТА! Надень сет Мухаметовича и заходи!';
+      extraTxt += '\n🚪 СЕКРЕТНАЯ КОМНАТА 320 на 3-м этаже Общежития ОТКРЫТА! Внутри ждёт 3-стадийный босс-раш: Таймасов → Мурзик → Алсын!';
     }
     openDialog(bossPortrait, bossTitle + ' — ОТШЛИФОВАН!',
       `Миссия выполнена! Босс сверкает как зеркало! Награда: +${fmtNum(reward)} 🪙 и +${bossXp} XP.${extraTxt}`,
@@ -3265,8 +3978,12 @@ html, body {
     }
 
     const armor = getArmor();
+    const aStats = getArmorStats(armor);
     let dmg = rawDmg;
     if (hasArtifact('gold_bar')) dmg *= 0.7;
+    if (aStats.dmgResist > 0 && S.armorHp > 0) {
+      dmg *= (1 - aStats.dmgResist);
+    }
 
     if (S.armorHp > 0) {
       S.armorHp = Math.max(0, S.armorHp - Math.round(dmg));
@@ -3278,7 +3995,7 @@ html, body {
       addFloatText(player.x, player.y - 34, 'ОЙ! БЕЗ БРОНИ!', '#f43f5e', 15);
     }
 
-    // Strict 7-second stun cooldown (Update 4.0 fix — no chain-stunning!)
+    // Strict 7-second stun cooldown (no chain-stunning!)
     if (causesStun) {
       if (armor.antiStun && S.armorHp > 0) {
         addFloatText(player.x, player.y - 52, '🛡️ ЗАЩИТА ОТ СТАНА!', '#34d399', 14);
@@ -3379,6 +4096,11 @@ html, body {
     }
 
     let hitCount = 0;
+    const polishCrit = !!(sock.critChance && Math.random() < sock.critChance);
+    const critMult = polishCrit ? 2.2 : 1.0;
+    if (polishCrit) {
+      addFloatText(player.x, player.y - 62, '💥 КРИТ-ШЛИФОВКА x2.2!', '#fb923c', 16);
+    }
     for (const n of world.npcs) {
       if (n.respawnTimer > 0) continue;
       if (dist(player.x, player.y, n.x, n.y) <= rad + n.r) {
@@ -3388,11 +4110,11 @@ html, body {
         n.emoji = isLegendaryBurst ? '✨' : (Math.random() < 0.5 ? '😳' : '✨');
         n.emojiTimer = 2.2;
         if (sock.stun) n.stun = 2.2;
-        const val = Math.round(baseCoin * rewardMult * n.mult * getGlobalCoinMult(true, false));
+        const val = Math.round(baseCoin * rewardMult * critMult * n.mult * getGlobalCoinMult(true, false));
         spawnCoins(n.x, n.y, val, isLegendaryBurst ? 8 : 5);
-        addFloatText(n.x, n.y - 30, `✨ ОТШЛИФОВАН! +${fmtNum(val)}`, '#fde047', 14);
-        addBurst(n.x, n.y, trail.glow, 16, 170);
-        if (n.maxHp > 0) damageFighterNpc(n, (isLegendaryBurst ? 130 : 78) * trail.polishMult, true);
+        addFloatText(n.x, n.y - 30, `${polishCrit ? '💥' : '✨'} ОТШЛИФОВАН! +${fmtNum(val)}`, polishCrit ? '#fb923c' : '#fde047', 14);
+        addBurst(n.x, n.y, sock.trailTint || trail.glow, 16, 170);
+        if (n.maxHp > 0) damageFighterNpc(n, (isLegendaryBurst ? 130 : 78) * trail.polishMult * critMult * (sock.trailFx === 'fire' ? 1.2 : 1), true);
         addCombo();
         checkStreetGlowDrop(false);
       }
@@ -3404,7 +4126,7 @@ html, body {
         hitCount++;
         p.cd = 4.0;
         p.shine = 1.0;
-        const val = Math.round(baseCoin * 2.4 * getGlobalCoinMult(true, false));
+        const val = Math.round(baseCoin * 2.4 * critMult * getGlobalCoinMult(true, false));
         spawnCoins(cx, cy, val, 4);
         addFloatText(cx, cy - 26, `✨ БЛЕСК! +${fmtNum(val)}`, '#fde047', 13);
         addBurst(cx, cy, '#fde047', 10, 130);
@@ -3425,7 +4147,8 @@ html, body {
     }
 
     if (!isLegendaryBurst && hitCount > 0) {
-      player.legendaryShine = Math.min(100, player.legendaryShine + 26);
+      const shineGain = sock.pattern === 'galaxy' ? 35 : 26;
+      player.legendaryShine = Math.min(100, player.legendaryShine + shineGain);
       if (player.legendaryShine >= 100) {
         player.legendaryShine = 0;
         completePolish(true);
@@ -3435,16 +4158,18 @@ html, body {
 
   function doDash() {
     if (player.dashCd > 0 || player.stunLeft > 0) return;
-    const cd = Math.max(1.2, 3.0 - S.skills.dash * 0.16);
+    const sock = getSock();
+    const dashMult = 1 - (sock.dashBonus || 0);
+    const cd = Math.max(0.85, (3.0 - S.skills.dash * 0.16) * dashMult);
     player.dashCd = cd;
-    player.dashActive = 0.22 + S.skills.dash * 0.012;
+    player.dashActive = (0.22 + S.skills.dash * 0.012) * (1 + (sock.dashBonus || 0) * 0.4);
     player.dashDirX = Math.cos(player.facing);
     player.dashDirY = Math.sin(player.facing);
     player.legKick = 0.35;
     player.legMode = 'polish';
     AudioEngine.dash();
     haptic(false);
-    addBurst(player.x, player.y, '#38bdf8', 14, 150);
+    addBurst(player.x, player.y, sock.trailTint || '#38bdf8', 14, 150);
   }
 
   function doHelicopter() {
@@ -3652,10 +4377,10 @@ html, body {
   document.getElementById('dialogNextBtn').addEventListener('click', closeDialog);
 
   const TUZ_QUOTES = [
-    '«В 4.0 экономика жёсткая, но честная: Броня Эль-Патрона — топ-защита за топ-цену!»',
-    '«Возьми Пропитку за 25 000 — откроешь Китайский шлейф с иероглифами!»',
-    '«Без Брони и Шлейфа Мухаметовича в 320-ю комнату лучше не суйся!»',
-    '«Сперва прокачай уровень шлейфа и побеждай боссов — или испытай удачу в Колесе фортуны!»'
+    '«В 5.0 завезли 10 новых скинов носков — от Адидаса и Утят до Алмазного и Ледяного!»',
+    '«Теперь любую броню можно закалить до 5 уровня — доспех сияет прямо на тебе!»',
+    '«Открой «🗺️ Карта» и вызови Данила на ЛАРП-Арене по «Неуязвимому» — лут просто космос!»',
+    '«В комнате 320 теперь 3 босса подряд: Таймасов, Мурзик и Алсын! Готовь доспехи!»'
   ];
 
   let activeShopTab = 'socks';
@@ -3676,30 +4401,44 @@ html, body {
     grid.innerHTML = '';
 
     if (activeShopTab === 'socks') {
+      const sockEmoji = {
+        adidas: '🏁', duck: '🦆', dragon: '🐉', cyber: '🤖', galaxy: '🌌',
+        royal_gold: '👑', diamond: '💎', ice: '❄️', champion320: '🏆', invincible: '⚡'
+      };
       SOCKS.forEach(item => {
         const owned = S.ownedSocks.includes(item.id);
         const eq = S.sock === item.id;
         const req = checkGearReq(item);
-        const canAct = eq || (req.ok && (owned || S.coins >= item.price));
+        const tags = [];
+        if (item.dashBonus) tags.push(`⚡ Рывок +${Math.round(item.dashBonus * 100)}%`);
+        if (item.critChance) tags.push(`💥 Крит ${Math.round(item.critChance * 100)}%`);
+        if (item.trailFx === 'fire') tags.push('🔥 Огонь +20%');
+        if (item.comboBonus) tags.push(`🌟 Комбо +${Math.round((item.comboBonus - 1) * 100)}%`);
+        if (item.chillAura) tags.push('❄️ Аура замедления');
+        if (item.pattern === 'galaxy') tags.push('🌌 +Блеск');
+        if (item.stun) tags.push('💫 Стан');
+        if (item.coinMult > 1) tags.push(`🪙 x${item.coinMult}`);
         const card = document.createElement('div');
-        card.className = 'item-card' + (eq ? ' equipped' : '') + (!req.ok ? ' locked-drop' : '');
+        card.className = 'item-card' + (eq ? ' equipped' : '') + ((!owned && item.dropOnly) || !req.ok ? ' locked-drop' : '');
         card.innerHTML = `
           <div class="item-head">
-            <div class="item-swatch" style="background:linear-gradient(135deg,${item.color},${item.stripe})">🧦</div>
+            <div class="item-swatch" style="background:linear-gradient(135deg,${item.color},${item.stripe})">${sockEmoji[item.pattern] || '🧦'}</div>
             <div>
               <div class="item-name">${item.name}</div>
-              <div class="item-sub">${item.desc}${!req.ok ? '<br><span class="tag lock">🔒 Требуется: ' + req.reason + '</span>' : ''}</div>
+              <div class="item-sub">${item.desc}${!owned && item.dropHint ? '<br><b style="color:#fde047">' + item.dropHint + '</b>' : ''}${!req.ok ? '<br><span class="tag lock">🔒 Требуется: ' + req.reason + '</span>' : ''}</div>
             </div>
           </div>
-          <button class="item-btn ${eq ? 'active' : (!req.ok ? 'disabled' : (owned ? 'equip' : (S.coins >= item.price ? 'buy' : 'disabled')))}">
-            ${eq ? '✓ НАДЕТО' : (!req.ok ? '🔒 ЗАКРЫТО (' + req.reason + ')' : (owned ? 'НАДЕТЬ' : 'КУПИТЬ • ' + fmtNum(item.price) + ' 🪙'))}
+          ${tags.length ? `<div class="badge-row">${tags.map(t => `<span class="tag drop">${t}</span>`).join('')}</div>` : ''}
+          <button class="item-btn ${eq ? 'active' : (!req.ok ? 'disabled' : (owned ? 'equip' : (item.dropOnly ? 'disabled' : (S.coins >= item.price ? 'buy' : 'disabled'))))}">
+            ${eq ? '✓ НАДЕТО' : (!req.ok ? '🔒 ЗАКРЫТО (' + req.reason + ')' : (owned ? 'НАДЕТЬ СКИН' : (item.dropOnly ? '🔒 ЭКСКЛЮЗИВНЫЙ ЛУТ' : 'КУПИТЬ • ' + fmtNum(item.price) + ' 🪙')))}
           </button>`;
         card.querySelector('button').onclick = () => {
           if (eq) return;
           if (!req.ok) { showToast('🔒 Нужно: ' + req.reason); return; }
-          if (owned) { S.sock = item.id; AudioEngine.blip(); }
-          else if (S.coins >= item.price) { S.coins -= item.price; S.ownedSocks.push(item.id); S.sock = item.id; AudioEngine.buy(); showToast('🧦 Куплен: ' + item.name); }
-          else { showToast('Мало шлейфмонеток!'); return; }
+          if (owned) { S.sock = item.id; AudioEngine.blip(); showToast('🧦 Надет скин: ' + item.name); }
+          else if (!item.dropOnly && S.coins >= item.price) { S.coins -= item.price; S.ownedSocks.push(item.id); S.sock = item.id; AudioEngine.buy(); showToast('🧦 Куплен скин: ' + item.name); }
+          else if (!item.dropOnly) { showToast('Мало шлейфмонеток!'); return; }
+          else return;
           saveGame(); updateHud(); renderShopTab();
         };
         grid.appendChild(card);
@@ -3761,29 +4500,65 @@ html, body {
         const owned = S.ownedArmors.includes(a.id);
         const eq = S.armor === a.id;
         const req = checkGearReq(a);
+        const stats = getArmorStats(a);
+        const maxed = stats.lvl >= 5;
+        const canTemper = owned && !maxed && S.coins >= stats.upgradeCost;
         const card = document.createElement('div');
         card.className = 'item-card' + (eq ? ' equipped' : '') + ((!owned && a.dropOnly) || !req.ok ? ' locked-drop' : '');
         card.innerHTML = `
           <div class="item-head">
-            <div class="item-swatch" style="background:${a.color}">🛡️</div>
+            <div class="item-swatch" style="background:linear-gradient(135deg,${a.color},${a.accent || a.color})">🛡️</div>
             <div>
-              <div class="item-name">${a.name} (${a.maxHp} прочн.)</div>
+              <div class="item-name">${a.name} ${owned ? `(Ур. ${stats.lvl}/5)` : ''}</div>
               <div class="item-sub">${a.desc}${!owned && a.dropHint ? '<br><b style="color:#fde047">' + a.dropHint + '</b>' : ''}${!req.ok ? '<br><span class="tag lock">🔒 Требуется: ' + req.reason + '</span>' : ''}</div>
             </div>
           </div>
-          <button class="item-btn ${eq ? 'active' : (!req.ok ? 'disabled' : (owned ? 'equip' : (a.dropOnly ? 'disabled' : (S.coins >= a.price ? 'buy' : 'disabled'))))}">
-            ${eq ? '✓ НАДЕТО' : (!req.ok ? '🔒 ' + req.reason : (owned ? 'НАДЕТЬ' : (a.dropOnly ? '🔒 ДРОП С БОССА' : 'КУПИТЬ • ' + fmtNum(a.price) + ' 🪙')))}
-          </button>`;
-        card.querySelector('button').onclick = () => {
+          <div class="badge-row">
+            <span class="tag drop">❤️ Прочность: ${stats.maxHp}</span>
+            <span class="tag">🛡️ Блок урона: -${Math.round(stats.dmgResist * 100)}%</span>
+            ${a.antiStun ? '<span class="tag boss-ok">✨ Иммун к стану</span>' : ''}
+            ${a.regen ? `<span class="tag boss-ok">💚 Реген +${a.regen}/с</span>` : ''}
+          </div>
+          <div class="armor-temper-row">
+            <button class="item-btn eq-btn ${eq ? 'active' : (!req.ok ? 'disabled' : (owned ? 'equip' : (a.dropOnly ? 'disabled' : (S.coins >= a.price ? 'buy' : 'disabled'))))}" style="flex:1">
+              ${eq ? '✓ НАДЕТО' : (!req.ok ? '🔒 ' + req.reason : (owned ? 'НАДЕТЬ' : (a.dropOnly ? '🔒 ДРОП С БОССА' : 'КУПИТЬ • ' + fmtNum(a.price) + ' 🪙')))}
+            </button>
+            ${owned ? `<button class="item-btn temper-btn ${maxed ? 'active' : (canTemper ? 'temper' : 'disabled')}" style="flex:1.15">${maxed ? '★ ЗАКАЛКА МАКС (5)' : `🔨 УР.${stats.lvl}→${stats.lvl + 1} • ${fmtNum(stats.upgradeCost)} 🪙`}</button>` : ''}
+          </div>`;
+        card.querySelector('.eq-btn').onclick = () => {
           if (eq) return;
           if (!req.ok) { showToast('🔒 Нужно: ' + req.reason); return; }
-          if (owned) { S.armor = a.id; S.armorHp = a.maxHp; AudioEngine.blip(); }
-          else if (!a.dropOnly && S.coins >= a.price) {
-            S.coins -= a.price; S.ownedArmors.push(a.id); S.armor = a.id; S.armorHp = a.maxHp;
-            AudioEngine.buy(); showToast('🛡️ Надета: ' + a.name);
+          if (owned) {
+            S.armor = a.id;
+            S.armorHp = getArmorStats(a).maxHp;
+            AudioEngine.blip();
+            showToast('🛡️ Надет доспех: ' + a.name);
+          } else if (!a.dropOnly && S.coins >= a.price) {
+            S.coins -= a.price;
+            S.ownedArmors.push(a.id);
+            S.armorLevels[a.id] = 1;
+            S.armor = a.id;
+            S.armorHp = getArmorStats(a).maxHp;
+            AudioEngine.buy();
+            showToast('🛡️ Куплен доспех: ' + a.name);
           } else return;
           saveGame(); updateHud(); renderShopTab();
         };
+        const tBtn = card.querySelector('.temper-btn');
+        if (tBtn) {
+          tBtn.onclick = () => {
+            if (!owned || maxed) return;
+            if (S.coins < stats.upgradeCost) { showToast('Не хватает шлейфмонеток для закалки!'); return; }
+            S.coins -= stats.upgradeCost;
+            S.armorLevels[a.id] = stats.lvl + 1;
+            const newStats = getArmorStats(a);
+            if (S.armor === a.id) S.armorHp = newStats.maxHp;
+            AudioEngine.levelUp();
+            haptic(true);
+            showToast(`🔨 ${a.name} закалена до Ур. ${newStats.lvl}/5! Прочность: ${newStats.maxHp}, блок -${Math.round(newStats.dmgResist * 100)}%`);
+            saveGame(); updateHud(); renderShopTab();
+          };
+        }
         grid.appendChild(card);
       });
     } else if (activeShopTab === 'artifacts') {
@@ -3892,23 +4667,24 @@ html, body {
       };
       grid.appendChild(c2);
 
-      // 3. Починка брони (Hardcore 4.0 price)
+      // 3. Починка брони (uses Temper-upgraded maxHp!)
       const armor = getArmor();
-      const needRepair = armor.maxHp > 0 && S.armorHp < armor.maxHp;
-      const repCost = Math.max(350, Math.round((armor.maxHp - S.armorHp) * 2.6));
+      const aStats = getArmorStats(armor);
+      const needRepair = aStats.maxHp > 0 && S.armorHp < aStats.maxHp;
+      const repCost = Math.max(350, Math.round((aStats.maxHp - S.armorHp) * 2.2));
       const c3 = document.createElement('div');
       c3.className = 'item-card';
       c3.innerHTML = `
         <div class="item-head">
           <div class="item-swatch" style="background:#0284c7">🔧</div>
-          <div><div class="item-name">Починка брони (${Math.ceil(S.armorHp)}/${armor.maxHp})</div><div class="item-sub">Мгновенно восстанавливает прочность текущей брони на 100%.</div></div>
+          <div><div class="item-name">Починка брони (${Math.ceil(S.armorHp)}/${aStats.maxHp})</div><div class="item-sub">Мгновенно восстанавливает прочность текущей брони на 100%.</div></div>
         </div>
         <button class="item-btn ${needRepair && S.coins >= repCost ? 'buy' : 'disabled'}">
-          ${armor.maxHp === 0 ? 'НЕТ БРОНИ' : (!needRepair ? '✓ БРОНЯ ЦЕЛА' : 'ПОЧИНИТЬ • ' + fmtNum(repCost) + ' 🪙')}
+          ${aStats.maxHp === 0 ? 'НЕТ БРОНИ' : (!needRepair ? '✓ БРОНЯ ЦЕЛА' : 'ПОЧИНИТЬ • ' + fmtNum(repCost) + ' 🪙')}
         </button>`;
       c3.querySelector('button').onclick = () => {
         if (!needRepair || S.coins < repCost) return;
-        S.coins -= repCost; S.armorHp = armor.maxHp;
+        S.coins -= repCost; S.armorHp = aStats.maxHp;
         AudioEngine.buy(); showToast('🛡️ Броня полностью восстановлена!');
         saveGame(); updateHud(); renderShopTab();
       };
@@ -3993,20 +4769,46 @@ html, body {
       grid.appendChild(card);
     });
 
-    // Secret room 320 info & post-victory continuation card
+    // Special Boss Arena: Danil LARP-Arena (Invincible 3-Stage Quiz Boss!)
+    const isDanilCur = world.mapId === 'danil_arena';
+    const dCard = document.createElement('div');
+    dCard.className = 'map-card invincible' + (isDanilCur ? ' current' : '');
+    dCard.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <div style="font-weight:900;font-size:15px;color:#fde047">🦸 ЛАРП-Арена • Босс Данил («Неуязвимый»)</div>
+        <span class="tag ${S.danilWins > 0 ? 'boss-ok' : 'boss-live'}">${S.danilWins > 0 ? '✓ Побеждён (' + S.danilWins + 'x)' : '⚡ 3 стадии викторины'}</span>
+      </div>
+      <div class="item-sub">Особая дуэль по комиксу и сериалу <b>«Неуязвимый»</b>: 3 стадии (Земля → Вилтрум → Финал) с вопросами на время и уклонением от энерговолн Данила!</div>
+      <div class="badge-row">
+        <span class="tag drop">🧦 Неуязвимый пропитанный носок</span>
+        <span class="tag drop">⚡ Молниеносный шлейф x6</span>
+        <span class="tag drop">🛡️ Броня Неуязвимого (4000)</span>
+      </div>
+      <button class="item-btn ${isDanilCur ? 'active' : 'buy'}">${isDanilCur ? '📍 ТЫ НА ЛАРП-АРЕНЕ' : '⚡ ВЫЗВАТЬ ДАНИЛА НА ЛАРП-АРЕНУ!'}</button>`;
+    dCard.querySelector('button').onclick = () => {
+      if (isDanilCur) return;
+      document.getElementById('mapModal').classList.remove('open');
+      openDialog('danil', 'ДАНИЛ • ЛАРП-АРЕНА «НЕУЯЗВИМЫЙ»',
+        '«Йоу! Я — Данил! Хочешь легендарную Броню Неуязвимого и ультимативно-пропитанный носок? Пройди 3 стадии викторины по «Неуязвимому» и уворачивайся от моих волн Вилтрума!»',
+        () => buildWorld('danil_arena')
+      );
+    };
+    grid.appendChild(dCard);
+
+    // Secret room 320 3-stage boss rush card
     const doneCount = S.defeatedBosses.length;
     const ready320 = allMainBossesDone();
     const sCard = document.createElement('div');
     sCard.className = 'map-card secret';
     sCard.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-        <div style="font-weight:900;font-size:15px;color:#e9d5ff">🚪 Тайная комната 320</div>
+        <div style="font-weight:900;font-size:15px;color:#e9d5ff">🚪 Тайная комната 320 • 3-Стадийный Босс-Раш</div>
         <span class="tag ${S.room320Cleared ? 'boss-ok' : (ready320 ? 'boss-ok' : 'boss-live')}">${S.room320Cleared ? '✓ Пройдена (' + S.tamasekWins + 'x)' : doneCount + '/7 боссов'}</span>
       </div>
       <div class="item-sub">${S.room320Cleared
-        ? 'Тамасек повержен! В «🦸 Герои» открыты Таймасов (№3) и Сабир (№4). Ты можешь в любой момент вернуться в комнату 320 на 3-м этаже за остальными секретными пэтами!'
-        : 'Вход находится на 1-й локации (Общежитие, 3 этаж). Внутри скрывается Тамасек! Надень Броню и Шлейф Мухаметовича.'}</div>
-      <div class="badge-row"><span class="tag drop">✨ Секретный шлейф</span><span class="tag drop">🛡️ Секретная броня</span><span class="tag drop">🦸 Таймасов (№3)</span><span class="tag drop">🐾 Мяч / Tecno / Тамасёнок</span></div>`;
+        ? 'Босс-раш 320 (Таймасов → Мурзик → Алсын) покорён! В «🦸 Герои» открыты Таймасов (№3) и Сабир (№4). Возвращайся в 320-ю на 3-м этаже за секретными пэтами и бесплатной закалкой брони!'
+        : 'Вход на 1-й локации (Общежитие, 3 этаж). Внутри эпический босс-раш из 3 боссов подряд: <b>1) Таймасов → 2) Мурзик → 3) Алсын</b>! Надень сет Мухаметовича или Неуязвимого.'}</div>
+      <div class="badge-row"><span class="tag drop">🧦 Носок Повелителя 320-й</span><span class="tag drop">🔨 Закалка брони +1</span><span class="tag drop">🛡️ Секретная броня</span><span class="tag drop">💎 Артефакты и пэты</span></div>`;
     grid.appendChild(sCard);
 
     document.getElementById('mapModal').classList.add('open');
@@ -4078,14 +4880,18 @@ html, body {
       ? `${q.label}: <b>${q.prog}/${q.goal}</b> ${q.prog >= q.goal ? '✅ (Забери награду в 319!)' : ''}`
       : 'Нет активного задания — загляни к К. Арслану в Комнату 319!';
 
+    const curArmor = getArmor();
+    const curArmorStats = getArmorStats(curArmor);
     document.getElementById('settingsJournal').innerHTML = `
-      <div style="font-weight:900;font-size:14px;color:#fde047">📖 ЖУРНАЛ ПРОГРЕССА И КОМНАТЫ 320</div>
+      <div style="font-weight:900;font-size:14px;color:#fde047">📖 ЖУРНАЛ ПРОГРЕССА 5.0</div>
       <div>🦸 Активный герой: <b>${activeHero.badge} ${activeHero.name}</b> (открыто ${unlockedHeroesCount}/4)</div>
+      <div>🛡️ Доспех: <b>${curArmor.name}</b> ${curArmorStats.lvl > 0 ? `(Закалка Ур. ${curArmorStats.lvl}/5, блок -${Math.round(curArmorStats.dmgResist * 100)}%)` : ''} • Скины носков: <b>${S.ownedSocks.length}/${SOCKS.length}</b></div>
       <div>⚔️ Основные боссы побеждены: <b>${S.defeatedBosses.length}/7</b> • Уровень шлейфа: <b>${S.shleifLevel}</b></div>
-      <div>🚪 Тайная комната 320: <b>${S.room320Cleared ? '✅ ПРОЙДЕНА (' + S.tamasekWins + ' побед над Тамасеком)' : (allMainBossesDone() ? '🔓 ДВЕРЬ ОТКРЫТА на 3-м этаже!' : '🔒 Нужно победить всех 7 боссов')}</b></div>
-      ${S.room320Cleared ? '<div style="color:#86efac">✨ Продолжение после 320-й: тебе открыт герой №3 Таймасов и №4 Сабир (после всех боссов), все секретные пэты и бесконечный хардкор-фарм!</div>' : ''}
+      <div>🦸 ЛАРП-Арена (Данил «Неуязвимый»): <b>${S.danilWins > 0 ? '✅ ПОБЕЖДЁН (' + S.danilWins + 'x)' : '⚡ Доступен в «🗺️ Карта»!'}</b></div>
+      <div>🚪 Комната 320 (Таймасов → Мурзик → Алсын): <b>${S.room320Cleared ? '✅ ПРОЙДЕНА (' + S.tamasekWins + 'x)' : (allMainBossesDone() ? '🔓 ДВЕРЬ ОТКРЫТА на 3-м этаже!' : '🔒 Нужно победить всех 7 боссов')}</b></div>
+      ${S.room320Cleared ? '<div style="color:#86efac">✨ Продолжение после 320-й: тебе открыт герой №3 Таймасов и №4 Сабир, Носок Повелителя 320-й, закалка брони и бесконечный хардкор-фарм!</div>' : ''}
       <div>🎯 Квест К. Арслана (Комната 319): ${questLine}</div>
-      <div>🎲 Статистика мини-игр: УНО побед — <b>${S.unoTotalWins}</b>, Умывашка — <b>${S.washWins}</b>, Футбол — <b>${S.footballWins}</b>, Билеты — <b>${S.freeTickets} 🎟️</b></div>
+      <div>🎲 Статистика мини-игр: УНО — <b>${S.unoTotalWins}</b>, Умывашка — <b>${S.washWins}</b>, Футбол — <b>${S.footballWins}</b>, Билеты — <b>${S.freeTickets} 🎟️</b></div>
     `;
   }
 
@@ -4177,11 +4983,11 @@ html, body {
       openFunModal('football');
     } else if (currentInteract.type === 'nurik') {
       const tips = [
-        '«Загляни в новые комнаты этажа: в 312-й ждёт Нурислам с Умывашкой, в 319-й — К. Арслан с квестами, а в 321-й сидит сам Сабир!»',
-        '«В 4.0 у всех боссов есть кулдаун стана 7 сек и уменьшен радиус удара — смело уклоняйся Рывком!»',
-        '«Ярик-ивент x5 теперь выпадает с ультраредким шансом (0.1%) на 10 секунд при каждой шлифовке или победе над врагом. С героем Яриком (№2) шанс выше!»',
-        '«В Школе справа в коридоре появилась дверь в Актовый зал — там много зрителей и отличного фарма!»',
-        '«После победы в 320-й комнате откроется герой №3 Таймасов, а титры всегда можно пересмотреть в «⚙️ Настройки»!»'
+        '«В 5.0 многостадийные бои ждут у Данила на ЛАРП-Арене и в Комнате 320 (Таймасов → Мурзик → Алсын): там остерегайся ударных волн и серий рывков!»',
+        '«Открой «🗺️ Карта» — там появилась ЛАРП-Арена Данила по «Неуязвимому»! Победи его в викторине и забери Броню Неуязвимого!»',
+        '«Закаляй свою броню до 5 уровня в «Шкафе Туза» — доспех реально надевается на героя и даёт до 65% блока урона!»',
+        '«Загляни в новые комнаты этажа: 312 Нурислам, 319 К. Арслан, 321 Сабир, а в 320-й ждёт 3-стадийный босс-раш: Таймасов → Мурзик → Алсын!»',
+        '«В Шкафе Туза 10 новых скинов носков: Ледяной замедляет врагов, Утята дают крит, а Адидас ускоряет Рывок!»'
       ];
       openDialog('nurik', 'НУРИК • СЮЖЕТНЫЙ NPC', tips[Math.floor(Math.random() * tips.length)]);
     } else if (currentInteract.type === 'tuz') {
@@ -4191,7 +4997,7 @@ html, body {
       openDialog('timur', 'ТИМУР • ОРГАНИЗАТОР ИВЕНТОВ',
         S.yarikActiveLeft > 0
           ? `«ЯРИК УЖЕ НА КАРТЕ! Лови x5 к шлейфмонеткам ещё ${Math.ceil(S.yarikActiveLeft)} сек!»`
-          : `«Салют! В 4.0 мы убрали скучный 10-минутный таймер! Теперь Ярик-ивент (x5 монет на 10с) срабатывает с редким шансом (${chancePct} сейчас) при шлифовке и победах над врагами! Выбери героя Ярика (№2), чтобы поднять шанс!»`
+          : `«Салют! Ярик-ивент (x5 монет на 10с) срабатывает с редким шансом (${chancePct} сейчас) при шлифовке и победах над врагами! Выбери героя Ярика (№2), чтобы поднять шанс!»`
       );
     } else if (currentInteract.type === 'door320') {
       if (!allMainBossesDone()) {
@@ -4199,10 +5005,10 @@ html, body {
           `Дверь заперта изнутри! Сначала отшлифуй всех основных боссов (${S.defeatedBosses.length}/7 побеждено), чтобы взломать замок.`
         );
       } else {
-        openDialog('tamasek', 'ТАЙНАЯ КОМНАТА 320',
+        openDialog('tamasek', 'БОСС-РАШ КОМНАТЫ 320 (3 СТАДИИ)',
           S.room320Cleared
-            ? 'Комната 320 уже пройдена тобой, но Тамасек снова прячется под кроватью с секретными пэтами! Вызвать его на реванш?'
-            : 'Из-под кровати и из шкафа с воплем «НЕЕЕЕЕЕЕТ!» выскакивает Тамасек (Таймасов) и затягивает тебя на закрытую арену!',
+            ? 'Комната 320 уже пройдена, но троица Таймасов → Мурзик → Алсын готова к реваншу за секретных пэтов и закалку брони! Войти?'
+            : 'Из-за двери 320 слышны крики Тамасека, рычание Мурзика и гул энергощита Алсына! Начать 3-стадийный босс-раш?',
           () => buildWorld('room320')
         );
       }
@@ -5456,9 +6262,10 @@ html, body {
       document.getElementById('mapCoins').textContent = fmtNum(S.coins);
     }
     const armor = getArmor();
-    document.getElementById('armorNameHud').textContent = armor.name;
-    document.getElementById('armorHpHud').textContent = `${Math.ceil(S.armorHp)}/${armor.maxHp}`;
-    document.getElementById('armorBarFill').style.width = armor.maxHp > 0 ? `${clamp((S.armorHp / armor.maxHp) * 100, 0, 100)}%` : '0%';
+    const aStats = getArmorStats(armor);
+    document.getElementById('armorNameHud').textContent = aStats.lvl > 0 ? `${armor.name} Ур.${aStats.lvl}` : armor.name;
+    document.getElementById('armorHpHud').textContent = `${Math.ceil(S.armorHp)}/${aStats.maxHp}`;
+    document.getElementById('armorBarFill').style.width = aStats.maxHp > 0 ? `${clamp((S.armorHp / aStats.maxHp) * 100, 0, 100)}%` : '0%';
 
     const sock = getSock();
     const trail = getTrail();
@@ -5467,8 +6274,9 @@ html, body {
 
     const mapMeta = MAPS.find(m => m.id === world.mapId);
     document.getElementById('locNameHud').textContent =
-      world.mapId === 'room320' ? '🚪 Тайная комната 320'
-        : (world.mapId === 'school_hall' ? '🎭 Школа — Актовый зал' : (mapMeta ? mapMeta.name : ''));
+      world.mapId === 'room320' ? `🚪 Комната 320 • Стадия ${world.room320Stage || 1}/3`
+        : (world.mapId === 'danil_arena' ? '🦸 ЛАРП-Арена • Босс Данил'
+          : (world.mapId === 'school_hall' ? '🎭 Школа — Актовый зал' : (mapMeta ? mapMeta.name : '')));
 
     // Combo
     const cp = document.getElementById('comboPill');
@@ -5530,18 +6338,32 @@ html, body {
       cb.classList.remove('visible');
     }
 
-    // Boss HP Bar & Respawn button
+    // Boss HP Bar, 3-Phase Indicator (only for Danil & Room 320 bosses) & Respawn button
     const bw = document.getElementById('bossBarWrap');
     const rb = document.getElementById('ctxRespawnBtn');
+    const pt = document.getElementById('bossPhaseTag');
+    const bTrack = bw ? bw.querySelector('.boss-track') : null;
     if (world.boss && world.boss.hp > 0) {
+      const staged = bossHasStages(world.boss);
       bw.classList.add('visible');
       document.getElementById('bossNameHud').textContent = '👑 ' + world.boss.name;
       document.getElementById('bossHpText').textContent = `${Math.ceil(world.boss.hp)}/${world.boss.maxHp}`;
       document.getElementById('bossHpFill').style.width = `${(world.boss.hp / world.boss.maxHp) * 100}%`;
+      if (bTrack) bTrack.classList.toggle('staged', staged);
+      if (pt) {
+        if (staged) {
+          const ph = world.boss.phase || 1;
+          pt.style.display = 'inline-block';
+          pt.textContent = ph === 3 ? '🔥 ЯРОСТЬ 3/3' : (ph === 2 ? '⚡ СТАДИЯ 2/3' : 'СТАДИЯ 1/3');
+          pt.className = `boss-phase-tag p${ph}`;
+        } else {
+          pt.style.display = 'none';
+        }
+      }
       rb.classList.remove('visible');
     } else {
       bw.classList.remove('visible');
-      if (world.mapId !== 'room320' && world.mapId !== 'school_hall' && S.defeatedBosses.includes(world.mapId)) {
+      if (world.mapId !== 'room320' && world.mapId !== 'school_hall' && world.mapId !== 'danil_arena' && S.defeatedBosses.includes(world.mapId)) {
         rb.classList.add('visible');
       } else {
         rb.classList.remove('visible');
@@ -5586,14 +6408,16 @@ html, body {
     if (S.speedBoostLeft > 0) S.speedBoostLeft = Math.max(0, S.speedBoostLeft - dt);
     if (S.wheelFreeCd > 0) S.wheelFreeCd = Math.max(0, S.wheelFreeCd - dt);
 
-    // Passive armor regen (Shamiburger / Secret Armor)
+    // Passive armor regen (Shamiburger / Secret / Invincible Armor, temper-aware)
     const armor = getArmor();
+    const aStats = getArmorStats(armor);
     const pet = getPet();
-    if (armor.maxHp > 0 && S.armorHp < armor.maxHp) {
+    const activeSock = getSock();
+    if (aStats.maxHp > 0 && S.armorHp < aStats.maxHp) {
       let regenRate = 0;
-      if (pet && pet.id === 'shamiburger') regenRate += Math.max(2, armor.maxHp * 0.04);
-      if (armor.regen) regenRate += armor.regen;
-      if (regenRate > 0) S.armorHp = Math.min(armor.maxHp, S.armorHp + regenRate * dt);
+      if (pet && pet.id === 'shamiburger') regenRate += Math.max(2, aStats.maxHp * 0.04);
+      if (armor.regen) regenRate += armor.regen * (1 + (aStats.lvl - 1) * 0.15);
+      if (regenRate > 0) S.armorHp = Math.min(aStats.maxHp, S.armorHp + regenRate * dt);
     }
 
     // Cooldowns & timers
@@ -5630,7 +6454,7 @@ html, body {
       player.polishing = false; player.polishHold = 0; updatePolishRing(0);
     } else if (player.dashActive > 0) {
       player.dashActive -= dt;
-      const dSpd = 660 + S.skills.dash * 32;
+      const dSpd = (660 + S.skills.dash * 32) * (1 + (activeSock.dashBonus || 0));
       player.vx = player.dashDirX * dSpd;
       player.vy = player.dashDirY * dSpd;
       // Dash hits enemies along path
@@ -5664,19 +6488,24 @@ html, body {
     player.y += player.vy * dt;
     resolveWallCollisions(player, 20);
 
-    // Spawn trail particles while moving or polishing
+    // Spawn trail particles (merges equipped Trail + custom Sock Skin trail effects!)
     trailSpawnCd -= dt;
     if ((Math.hypot(player.vx, player.vy) > 40 || player.polishing || player.heliActive > 0) && trailSpawnCd <= 0) {
       trailSpawnCd = 0.045;
       const tr = getTrail();
       const glyphs = ['光', '福', '龍', '滑', '金'];
+      const useSockFx = (tr.id === 'none' && (activeSock.trailFx || activeSock.trailTint)) ||
+        (activeSock.trailFx && Math.random() < 0.42);
+      const effStyle = useSockFx ? (activeSock.trailFx || 'basic') : tr.style;
+      const effColor = useSockFx ? (activeSock.trailTint || activeSock.color) : tr.color;
+      const effGlow = useSockFx ? (activeSock.trailTint || activeSock.stripe) : tr.glow;
       world.trails.push({
         x: player.x + (Math.random() - 0.5) * 16,
         y: player.y + 12 + (Math.random() - 0.5) * 10,
-        r: tr.style === 'curd' ? 7 + Math.random() * 6 : 8 + Math.random() * 5,
-        color: tr.color,
-        glow: tr.glow,
-        style: tr.style,
+        r: effStyle === 'curd' ? 7 + Math.random() * 6 : 8 + Math.random() * 5,
+        color: effColor,
+        glow: effGlow,
+        style: effStyle,
         glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
         hue: (performance.now() * 0.22) % 360,
         life: 0.65,
@@ -5767,7 +6596,7 @@ html, body {
       world.yarikEntity.y += (yty - world.yarikEntity.y) * dt * 4;
     }
 
-    // NPCs AI (with tougher fighters + respawn timer)
+    // NPCs AI (with tougher fighters, Ice Sock chill aura & respawn timer)
     const stealthFactor = Math.max(0.35, 1 - S.skills.stealth * 0.065);
     for (const n of world.npcs) {
       if (n.respawnTimer > 0) {
@@ -5783,6 +6612,8 @@ html, body {
       }
       if (n.polishedCd > 0) n.polishedCd -= dt;
       if (n.shine > 0) n.shine = Math.max(0, n.shine - dt * 0.08);
+      if (n.chilled > 0) n.chilled = Math.max(0, n.chilled - dt);
+      if (activeSock.chillAura && dist(player.x, player.y, n.x, n.y) < 200) n.chilled = 0.45;
       if (n.emojiTimer > 0) {
         n.emojiTimer -= dt;
         if (n.emojiTimer <= 0) n.emoji = n.behavior === 'sleep' ? '💤' : (n.behavior === 'phone' ? '📱' : '');
@@ -5796,11 +6627,12 @@ html, body {
         n.aiTimer -= dt;
         const dP = dist(n.x, n.y, player.x, player.y);
         const aggroRange = (n.behavior === 'gladiator' ? 275 : (n.behavior === 'fishmage' ? 295 : 0)) * stealthFactor;
+        const chillMult = n.chilled > 0 ? 0.65 : 1.0;
 
         if ((n.behavior === 'gladiator' || n.behavior === 'fishmage') && dP < aggroRange) {
           const ang = Math.atan2(player.y - n.y, player.x - n.x);
           n.facing = ang;
-          const spd = n.behavior === 'gladiator' ? 155 : 120;
+          const spd = (n.behavior === 'gladiator' ? 155 : 120) * chillMult;
           n.vx = Math.cos(ang) * spd;
           n.vy = Math.sin(ang) * spd;
           n.attackCd -= dt;
@@ -5813,15 +6645,15 @@ html, body {
           if (n.aiTimer <= 0) {
             n.aiTimer = 1.6 + Math.random() * 2.2;
             const ang = Math.random() * Math.PI * 2;
-            const spd = 62 + Math.random() * 40;
+            const spd = (62 + Math.random() * 40) * chillMult;
             n.vx = Math.cos(ang) * spd;
             n.vy = Math.sin(ang) * spd;
             n.facing = ang;
           }
           if (dist(n.x, n.y, n.startX, n.startY) > 260) {
             const ang = Math.atan2(n.startY - n.y, n.startX - n.x);
-            n.vx = Math.cos(ang) * 85;
-            n.vy = Math.sin(ang) * 85;
+            n.vx = Math.cos(ang) * 85 * chillMult;
+            n.vy = Math.sin(ang) * 85 * chillMult;
             n.facing = ang;
           }
         }
@@ -5837,12 +6669,23 @@ html, body {
       if (p.shine > 0) p.shine = Math.max(0, p.shine - dt * 0.12);
     }
 
-    // Boss AI (Update 4.0: strict 7s stun cooldown & smaller fair attack radius!)
+    // =========================================================================
+    // 5.0 UNIFIED 3-STAGE BOSS AI (Phase 1 / Phase 2 Shockwave / Phase 3 Rage)
+    // =========================================================================
     const b = world.boss;
     if (b && b.hp > 0) {
-      if (b.shineFlash > 0) b.shineFlash -= dt;
-      if (b.speechTimer > 0) b.speechTimer -= dt;
+      if (b.shineFlash > 0) b.shineFlash = Math.max(0, b.shineFlash - dt);
+      if (b.phaseFlash > 0) b.phaseFlash = Math.max(0, b.phaseFlash - dt);
+      if (b.speechTimer > 0) b.speechTimer = Math.max(0, b.speechTimer - dt);
       if (b.stunCd > 0) b.stunCd = Math.max(0, b.stunCd - dt);
+      if (b.shieldTimer > 0) b.shieldTimer = Math.max(0, b.shieldTimer - dt);
+      if (b.shieldCd > 0) b.shieldCd = Math.max(0, b.shieldCd - dt);
+      if (b.chilled > 0) b.chilled = Math.max(0, b.chilled - dt);
+      if (activeSock.chillAura && dist(player.x, player.y, b.x, b.y) < 210) b.chilled = 0.45;
+
+      // Danil LARP Invincible Quiz timer tick
+      if (b.id === 'danil') tickDanilQuiz(dt);
+
       if (b.stun > 0) {
         b.stun -= dt;
       } else {
@@ -5850,30 +6693,85 @@ html, body {
         const angToP = Math.atan2(player.y - b.y, player.x - b.x);
         const viewRange = (b.id === 'dezhurny' ? 255 : 420) * stealthFactor;
         const viewCone = (b.id === 'dezhurny' ? 0.95 : 2.0) * stealthFactor;
+        const phaseSpd = (b.phase === 3 ? 1.45 : (b.phase === 2 ? 1.25 : 1.0)) * (b.chilled > 0 ? 0.65 : 1.0);
+        const engaged = (dP < 680 || world.mapId === 'room320' || world.mapId === 'danil_arena');
 
-        if (b.id === 'dezhurny') {
-          b.aiTimer += dt;
-          b.facing = Math.sin(b.aiTimer * 1.25) * 1.65 + Math.PI;
-          b.x += Math.cos(b.aiTimer * 0.95) * 78 * dt;
-          b.y += Math.sin(b.aiTimer * 1.25) * 62 * dt;
+        // 1) Active Multi-Dash / Pounce Execution
+        if (b.dashPrep > 0) {
+          b.dashPrep -= dt;
+          b.facing = angToP;
+          if (b.dashPrep <= 0) {
+            const rushSpd = b.id === 'murzik' ? 560 : (b.id === 'danil' ? 540 : 490);
+            b.dashVx = Math.cos(b.facing) * rushSpd;
+            b.dashVy = Math.sin(b.facing) * rushSpd;
+            b.dashDur = 0.34;
+            AudioEngine.dash();
+            addBurst(b.x, b.y, b.id === 'murzik' ? '#f97316' : '#d946ef', 12, 160);
+          }
+        } else if (b.dashDur > 0) {
+          b.dashDur -= dt;
+          b.x += b.dashVx * dt;
+          b.y += b.dashVy * dt;
           resolveWallCollisions(b, b.r);
-          if (dP < viewRange && angleDiff(b.facing, angToP) < viewCone) {
-            b.attackCd -= dt;
-            if (b.attackCd <= 0) {
-              b.attackCd = 1.25;
-              b.speech = 'А НУ СТОЯТЬ!'; b.speechTimer = 1.2;
-              const canStun = b.stunCd <= 0;
-              if (canStun) b.stunCd = 7.0;
-              hurtPlayer(26, canStun, 1.15);
+          if (Math.random() < 0.6) {
+            world.particles.push({
+              x: b.x + (Math.random() - 0.5) * 16, y: b.y + (Math.random() - 0.5) * 16,
+              vx: -b.dashVx * 0.15, vy: -b.dashVy * 0.15,
+              r: 6, color: b.id === 'murzik' ? '#fb923c' : '#e879f9', life: 0.25, maxLife: 0.25
+            });
+          }
+          if (dP < b.r + 22) {
+            const dashDmg = b.id === 'alsyn' ? 95 : (b.id === 'murzik' ? 80 : (b.id === 'danil' ? 75 : 54));
+            if (b.id === 'murzik') AudioEngine.claw();
+            hurtPlayer(dashDmg, false);
+            b.dashDur = 0;
+          }
+          if (b.dashDur <= 0) {
+            if (b.id === 'murzik') {
+              world.rings.push({ x: b.x, y: b.y, r: 16, maxR: 112, color: '#fb923c', life: 0.32, maxLife: 0.32 });
+              if (dist(b.x, b.y, player.x, player.y) <= 112) {
+                AudioEngine.claw();
+                hurtPlayer(62, false);
+              }
+            }
+            if (b.dashStreak > 0) {
+              b.dashStreak -= 1;
+              b.dashPrep = 0.36;
             }
           }
         } else {
-          const chaseSpd = b.id === 'tamasek' ? 168 : (b.id === 'sabir' ? 164 : 136);
-          if (dP < 640 || world.mapId === 'room320') {
+          // 2) Standard Boss Movement & Base Attack (preserving strict 7s stun CD)
+          if (b.id === 'dezhurny') {
+            b.aiTimer += dt * phaseSpd;
+            b.facing = Math.sin(b.aiTimer * 1.25) * 1.65 + Math.PI;
+            b.x += Math.cos(b.aiTimer * 0.95) * 78 * phaseSpd * dt;
+            b.y += Math.sin(b.aiTimer * 1.25) * 62 * phaseSpd * dt;
+            resolveWallCollisions(b, b.r);
+            if (dP < viewRange && angleDiff(b.facing, angToP) < viewCone) {
+              b.attackCd -= dt;
+              if (b.attackCd <= 0) {
+                b.attackCd = b.phase >= 2 ? 1.05 : 1.25;
+                b.speech = 'А НУ СТОЯТЬ!'; b.speechTimer = 1.2;
+                const canStun = b.stunCd <= 0;
+                if (canStun) b.stunCd = 7.0;
+                hurtPlayer(26 + (b.phase - 1) * 6, canStun, 1.15);
+              }
+            }
+          } else if (engaged) {
+            const baseChase = b.id === 'murzik' ? 192
+              : (b.id === 'alsyn' ? 172
+                : (b.id === 'danil' ? 155
+                  : (b.id === 'tamasek' ? 168 : (b.id === 'sabir' ? 164 : 136))));
+            const chaseSpd = baseChase * phaseSpd;
             b.facing = angToP;
-            if (dP > 52) {
+            const keepDist = b.id === 'danil' ? 155 : 52;
+            if (dP > keepDist) {
               b.x += Math.cos(angToP) * chaseSpd * dt;
               b.y += Math.sin(angToP) * chaseSpd * dt;
+              resolveWallCollisions(b, b.r);
+            } else if (b.id === 'danil' && dP < 110) {
+              b.x -= Math.cos(angToP) * chaseSpd * 0.55 * dt;
+              b.y -= Math.sin(angToP) * chaseSpd * 0.55 * dt;
               resolveWallCollisions(b, b.r);
             }
             b.attackCd -= dt;
@@ -5882,24 +6780,138 @@ html, body {
             }
             if (b.attackCd <= 0) {
               b.telegraph = 0;
-              b.attackCd = b.id === 'tamasek' ? 1.65 : (b.id === 'sabir' ? 1.80 : 1.95);
-              // Reduced fair attack radius so players can dodge with Dash!
-              const hitRad = b.id === 'tamasek' ? 92 : (b.id === 'sabir' ? 78 : 74);
-              world.rings.push({ x: b.x, y: b.y, r: 14, maxR: hitRad, color: '#ef4444', life: 0.35, maxLife: 0.35 });
+              const cdScale = b.phase === 3 ? 0.8 : (b.phase === 2 ? 0.9 : 1.0);
+              b.attackCd = (b.id === 'murzik' ? 1.4 : (b.id === 'alsyn' ? 1.55 : (b.id === 'tamasek' ? 1.65 : (b.id === 'sabir' ? 1.80 : 1.95)))) * cdScale;
+              const hitRad = b.id === 'alsyn' ? 102 : (b.id === 'tamasek' ? 92 : (b.id === 'murzik' ? 88 : (b.id === 'sabir' ? 78 : 74)));
+              world.rings.push({ x: b.x, y: b.y, r: 14, maxR: hitRad, color: b.id === 'alsyn' ? '#22d3ee' : '#ef4444', life: 0.35, maxLife: 0.35 });
               if (dP <= hitRad) {
-                const dmg = b.id === 'tamasek' ? 88 : (b.id === 'sabir' ? 74 : 38);
-                const wantsStun = (b.id === 'tamasek' || b.id === 'sabir');
+                const dmg = b.id === 'alsyn' ? 105 : (b.id === 'murzik' ? 92 : (b.id === 'tamasek' ? 88 : (b.id === 'sabir' ? 74 : (b.id === 'danil' ? 68 : 38))));
+                const wantsStun = (b.id === 'tamasek' || b.id === 'sabir' || b.id === 'alsyn' || b.id === 'murzik');
                 const canStun = wantsStun && b.stunCd <= 0;
                 if (canStun) b.stunCd = 7.0;
-                hurtPlayer(dmg, canStun, b.id === 'tamasek' ? 1.85 : 1.2);
+                if (b.id === 'murzik') AudioEngine.claw();
+                hurtPlayer(dmg, canStun, b.id === 'tamasek' ? 1.85 : 1.25);
               }
               if (b.id === 'tamasek') {
                 b.speech = Math.random() < 0.55 ? 'НЕЕЕЕЕЕЕТ!' : 'СДАЮСЬ!';
                 b.speechTimer = 1.9;
+              } else if (b.id === 'murzik' && Math.random() < 0.45) {
+                b.speech = '🐾 ЦАРАП! МЯУ!';
+                b.speechTimer = 1.3;
               }
             }
           }
+
+          // 3) Phase 2+ Telegraphed Circular Shockwave (ALL bosses!)
+          if (b.phase >= 2 && engaged) {
+            if (b.waveTelegraph > 0) {
+              b.waveTelegraph -= dt;
+              if (b.waveTelegraph <= 0) {
+                const wRad = b.waveRad || 155;
+                world.rings.push({ x: b.x, y: b.y, r: 18, maxR: wRad, color: b.phase === 3 ? '#d946ef' : '#f97316', life: 0.45, maxLife: 0.45 });
+                addBurst(b.x, b.y, b.phase === 3 ? '#d946ef' : '#f97316', 18, 190);
+                cam.shake = Math.max(cam.shake, 9);
+                AudioEngine.bossHit();
+                if (dP <= wRad) {
+                  const wDmg = b.id === 'alsyn' ? 98 : (b.id === 'danil' ? 72 : (b.id === 'murzik' ? 84 : 58));
+                  hurtPlayer(wDmg, false);
+                }
+              }
+            } else {
+              b.waveCd -= dt;
+              if (b.waveCd <= 0) {
+                b.waveCd = b.phase === 3 ? 4.3 : 5.6;
+                b.waveTelegraph = 0.85;
+                b.waveRad = b.id === 'alsyn' ? 182 : (b.id === 'danil' ? 168 : 155);
+                b.speech = '💥 УДАРНАЯ ВОЛНА!';
+                b.speechTimer = 1.1;
+              }
+            }
+          }
+
+          // 4) Phase 3 (Ярость): Multi-Dash Streak & Minion Summon (ALL bosses!)
+          if (b.phase === 3 && engaged) {
+            b.dashStreakCd -= dt;
+            if (b.dashStreakCd <= 0) {
+              b.dashStreakCd = 6.2;
+              b.dashStreak = (b.id === 'murzik' || b.id === 'alsyn' || b.id === 'danil') ? 2 : 1; // 2–3 dashes total
+              b.dashPrep = 0.46;
+              b.speech = '⚡ СЕРИЯ РЫВКОВ!';
+              b.speechTimer = 1.2;
+            }
+            b.summonCd -= dt;
+            if (b.summonCd <= 0) {
+              b.summonCd = 10.5;
+              spawnBossMinions(b, 2);
+              b.speech = '📢 ПРИЗЫВАЮ ПОМОЩНИКОВ!';
+              b.speechTimer = 1.3;
+            }
+          }
+
+          // 5) Unique Boss Signatures: Murzik Pounce, Alsyn Energy Shield + Waves, Danil Quiz Waves
+          if (b.id === 'murzik' && engaged) {
+            b.pounceCd -= dt;
+            if (b.pounceCd <= 0) {
+              b.pounceCd = b.phase === 3 ? 2.5 : 3.4;
+              b.dashPrep = 0.32;
+              b.dashStreak = b.phase === 3 ? 1 : 0;
+              b.speech = '🐱 ПРЫЖОК КОГТЕЙ!';
+              b.speechTimer = 1.1;
+            }
+          } else if (b.id === 'alsyn' && engaged) {
+            if (b.shieldCd <= 0 && b.shieldTimer <= 0) {
+              b.shieldTimer = 3.5;
+              b.shieldCd = b.phase === 3 ? 6.8 : 8.5;
+              AudioEngine.shield();
+              b.speech = '🛡️ ЭНЕРГОЩИТ АЛСЫНА!';
+              b.speechTimer = 1.6;
+              const bolts = b.phase === 3 ? 8 : 6;
+              for (let k = 0; k < bolts; k++) {
+                const a = angToP + (Math.PI * 2 * k) / bolts;
+                world.bossWaves.push({
+                  x: b.x, y: b.y,
+                  vx: Math.cos(a) * 285, vy: Math.sin(a) * 285,
+                  r: 12, color: '#22d3ee', dmg: 64, life: 3.0
+                });
+              }
+            }
+          } else if (b.id === 'danil' && b.phase >= 2) {
+            b.pounceCd -= dt;
+            if (b.pounceCd <= 0) {
+              b.pounceCd = b.phase === 3 ? 2.0 : 2.8;
+              const fan = b.phase === 3 ? 5 : 3;
+              const spread = b.phase === 3 ? 0.34 : 0.38;
+              const spd = b.phase === 3 ? 340 : 265;
+              for (let k = 0; k < fan; k++) {
+                const a = angToP + (k - (fan - 1) / 2) * spread;
+                world.bossWaves.push({
+                  x: b.x, y: b.y,
+                  vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+                  r: 13, color: k % 2 === 0 ? '#facc15' : '#38bdf8',
+                  dmg: b.phase === 3 ? 68 : 50, life: 3.4
+                });
+              }
+              addBurst(b.x, b.y, '#facc15', 10, 140);
+            }
+          }
         }
+      }
+    }
+
+    // Boss Energy Wave Projectiles update & player dodge/hit
+    for (let i = world.bossWaves.length - 1; i >= 0; i--) {
+      const wv = world.bossWaves[i];
+      wv.life -= dt;
+      wv.x += wv.vx * dt;
+      wv.y += wv.vy * dt;
+      if (wv.life <= 0 || wv.x < 30 || wv.x > world.w - 30 || wv.y < 30 || wv.y > world.h - 30) {
+        world.bossWaves.splice(i, 1);
+        continue;
+      }
+      if (player.dashActive <= 0 && dist(wv.x, wv.y, player.x, player.y) < wv.r + 18) {
+        hurtPlayer(wv.dmg, false);
+        addBurst(wv.x, wv.y, wv.color, 10, 130);
+        world.bossWaves.splice(i, 1);
       }
     }
 
@@ -5980,7 +6992,7 @@ html, body {
       currentInteract = {
         type: 'door320',
         label: allMainBossesDone()
-          ? (S.room320Cleared ? '🚪 Комната 320 (Реванш с Тамасеком)' : '🚪 Войти в Тайную комнату 320!')
+          ? (S.room320Cleared ? '🚪 Комната 320 (Босс-Раш 3 стадии)' : '🚪 Войти в Тайную комнату 320!')
           : `🔒 Комната 320 (${S.defeatedBosses.length}/7 боссов)`
       };
     }
@@ -6011,6 +7023,110 @@ html, body {
   // =========================================================================
   // 13. TOP-DOWN 2.5D CANVAS RENDERER
   // =========================================================================
+  function drawSockVisual(sock, rx, ry, rw, rh) {
+    ctx.fillStyle = sock.color;
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, rw, rh, Math.min(6, rh / 2));
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(rx + 1, ry + 1, rw - 2, rh - 2, Math.min(5, rh / 2));
+    ctx.clip();
+
+    const pat = sock.pattern || 'basic';
+    if (pat === 'adidas') {
+      ctx.fillStyle = sock.stripe;
+      ctx.fillRect(rx + 6, ry, 3, rh);
+      ctx.fillRect(rx + 11, ry, 3, rh);
+      ctx.fillRect(rx + 16, ry, 3, rh);
+    } else if (pat === 'duck') {
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.arc(rx + rw * 0.35, ry + rh * 0.52, 3.2, 0, Math.PI * 2);
+      ctx.arc(rx + rw * 0.72, ry + rh * 0.48, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(rx + rw * 0.38, ry + rh * 0.44, 2.5, 1.8);
+      ctx.fillRect(rx + rw * 0.75, ry + rh * 0.40, 2.5, 1.8);
+    } else if (pat === 'dragon') {
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.moveTo(rx + 4, ry + rh);
+      ctx.lineTo(rx + 11, ry + 2);
+      ctx.lineTo(rx + 18, ry + rh - 2);
+      ctx.lineTo(rx + 25, ry + 2);
+      ctx.lineTo(rx + rw, ry + rh);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(rx + rw - 7, ry + 2, 5, rh - 4);
+    } else if (pat === 'cyber') {
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 1.2;
+      for (let gx = rx + 4; gx < rx + rw; gx += 6) {
+        ctx.beginPath(); ctx.moveTo(gx, ry); ctx.lineTo(gx, ry + rh); ctx.stroke();
+      }
+      ctx.strokeStyle = '#ec4899';
+      ctx.beginPath(); ctx.moveTo(rx, ry + rh * 0.5); ctx.lineTo(rx + rw, ry + rh * 0.5); ctx.stroke();
+    } else if (pat === 'galaxy') {
+      ctx.fillStyle = '#e879f9';
+      ctx.fillRect(rx + 6, ry + 2, 2.5, 2.5);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(rx + 14, ry + rh - 5, 2.2, 2.2);
+      ctx.fillRect(rx + 22, ry + 3, 2.6, 2.6);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(rx + rw - 8, ry + rh * 0.5, 2.5, 2.5);
+    } else if (pat === 'royal_gold') {
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(rx, ry + 1, rw, 3);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(rx + 7, ry, 4, rh);
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(rx + 14, ry + rh * 0.3, 4, rh * 0.4);
+    } else if (pat === 'diamond') {
+      const sq = 4;
+      for (let ix = 0; ix < rw; ix += sq) {
+        for (let iy = 0; iy < rh; iy += sq) {
+          ctx.fillStyle = ((ix / sq + iy / sq) % 2 === 0) ? '#67e8f9' : '#0284c7';
+          ctx.fillRect(rx + ix, ry + iy, sq, sq);
+        }
+      }
+    } else if (pat === 'ice') {
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillRect(rx, ry, rw, rh * 0.45);
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(rx + 10, ry + 2); ctx.lineTo(rx + 16, ry + rh - 2);
+      ctx.moveTo(rx + 16, ry + 2); ctx.lineTo(rx + 10, ry + rh - 2);
+      ctx.stroke();
+    } else if (pat === 'champion320') {
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(rx + 6, ry, 4, rh);
+      ctx.fillRect(rx + 15, ry + rh * 0.35, rw - 18, 3);
+    } else if (pat === 'invincible') {
+      ctx.fillStyle = '#2563eb';
+      ctx.fillRect(rx, ry + rh * 0.5, rw, rh * 0.5);
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.moveTo(rx + 6, ry + rh * 0.5);
+      ctx.lineTo(rx + 16, ry + 1);
+      ctx.lineTo(rx + 14, ry + rh * 0.55);
+      ctx.lineTo(rx + 24, ry + rh - 1);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      ctx.fillStyle = sock.stripe;
+      ctx.fillRect(rx + 8, ry + 1, 5, rh - 2);
+      ctx.fillRect(rx + 17, ry + 1, 4, rh - 2);
+    }
+    ctx.restore();
+  }
+
   function drawCharacter(x, y, r, bodyCol, headCol, facing, walkPhase, opts = {}) {
     ctx.save();
     ctx.translate(x, y);
@@ -6021,27 +7137,59 @@ html, body {
     ctx.ellipse(0, r * 0.78, r * 0.95, r * 0.45, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Extended Sock Leg animation (Player)
+    const bob = Math.sin(walkPhase) * 2.5;
+    const arm = opts.armor && opts.armor.id !== 'none' ? opts.armor : null;
+    const armLvl = opts.armorLvl || 0;
+
+    // Protective Armor Aura (scales visibly with Temper Lv 1-5!)
+    if (arm && armLvl > 0) {
+      const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.007);
+      ctx.save();
+      ctx.strokeStyle = arm.accent || arm.color;
+      ctx.lineWidth = opts.armorBroken ? 1.6 : (2 + armLvl * 0.7);
+      if (opts.armorBroken) ctx.setLineDash([5, 5]);
+      ctx.globalAlpha = opts.armorBroken ? 0.35 : (0.35 + armLvl * 0.1 + pulse * 0.18);
+      if (!opts.armorBroken && armLvl >= 2) {
+        ctx.shadowColor = arm.accent || arm.color;
+        ctx.shadowBlur = 6 + armLvl * 4;
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, r + 6 + armLvl * 1.6, 0, Math.PI * 2);
+      ctx.stroke();
+      // Orbiting temper sparks for Lv 2-5
+      if (!opts.armorBroken && armLvl >= 2) {
+        const t = performance.now() * 0.0035;
+        ctx.fillStyle = arm.accent || '#fde047';
+        for (let k = 0; k < armLvl; k++) {
+          const ang = t + (Math.PI * 2 * k) / armLvl;
+          ctx.beginPath();
+          ctx.arc(Math.cos(ang) * (r + 7 + armLvl * 1.6), Math.sin(ang) * (r + 7 + armLvl * 1.6), 2.3 + armLvl * 0.25, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    // Socked feet peeking underneath player while running
+    if (opts.showFeet) {
+      const sock = getSock();
+      const stride = Math.sin(walkPhase * 1.3) * 4.5;
+      drawSockVisual(sock, -r * 0.62, r * 0.42 + stride * 0.5, 11, 7);
+      drawSockVisual(sock, r * 0.08, r * 0.42 - stride * 0.5, 11, 7);
+    }
+
+    // Extended Sock Leg animation (Player Mark / Polish)
     if (opts.legKick > 0) {
       const sock = getSock();
       const trail = getTrail();
       const reach = r + (opts.legMode === 'polish' ? 28 : 20);
       ctx.save();
       ctx.rotate(facing);
-      if (opts.legMode === 'polish') {
-        ctx.shadowColor = trail.glow;
+      if (opts.legMode === 'polish' || sock.trailFx) {
+        ctx.shadowColor = sock.trailTint || trail.glow;
         ctx.shadowBlur = 16;
       }
-      ctx.fillStyle = sock.color;
-      ctx.strokeStyle = '#000';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.roundRect(6, -6, reach, 13, 6);
-      ctx.fill(); ctx.stroke();
-      // Sock stripes
-      ctx.fillStyle = sock.stripe;
-      ctx.fillRect(14, -5, 5, 11);
-      ctx.fillRect(23, -5, 4, 11);
+      drawSockVisual(sock, 6, -6, reach, 13);
       ctx.restore();
     }
 
@@ -6062,27 +7210,79 @@ html, body {
       ctx.restore();
     }
 
-    const bob = Math.sin(walkPhase) * 2.5;
-
-    // Aura for special trails or bosses
+    // Aura for special trails or bosses (3-phase boss aura + flash!)
     if (opts.auraColor) {
+      ctx.save();
       ctx.strokeStyle = opts.auraColor;
-      ctx.lineWidth = 3;
+      ctx.lineWidth = opts.phase === 3 ? 4.5 : 3;
       ctx.globalAlpha = 0.55 + Math.sin(performance.now() * 0.008) * 0.25;
+      if (opts.phase >= 2) {
+        ctx.shadowColor = opts.auraColor;
+        ctx.shadowBlur = opts.phase === 3 ? 20 : 12;
+      }
       ctx.beginPath(); ctx.arc(0, 0, r + 6, 0, Math.PI * 2); ctx.stroke();
-      ctx.globalAlpha = 1;
+      if (opts.phase === 3) {
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, r + 12 + Math.sin(performance.now() * 0.015) * 3, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Phase shift white-gold burst
+    if (opts.phaseFlash > 0) {
+      ctx.save();
+      ctx.fillStyle = `rgba(253,224,71,${clamp(opts.phaseFlash * 0.65, 0, 0.7)})`;
+      ctx.beginPath(); ctx.arc(0, 0, r + 24 * opts.phaseFlash, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
     }
 
     // Torso (2.5D rounded shoulders)
-    ctx.fillStyle = bodyCol;
+    ctx.fillStyle = arm ? arm.color : bodyCol;
     ctx.strokeStyle = '#000';
     ctx.lineWidth = 2.8;
     ctx.beginPath();
     ctx.roundRect(-r * 0.85, -r * 0.45 + bob, r * 1.7, r * 1.15, 8);
     ctx.fill(); ctx.stroke();
 
+    // Full Visual Chestplate & Pauldrons on Armored Hero!
+    if (arm) {
+      // Sculpted Pauldrons (Наплечники)
+      ctx.fillStyle = arm.accent;
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(-r * 1.08, -r * 0.48 + bob, r * 0.48, r * 0.52, 5);
+      ctx.roundRect(r * 0.60, -r * 0.48 + bob, r * 0.48, r * 0.52, 5);
+      ctx.fill(); ctx.stroke();
+
+      // Chestplate Crest / Trim (Нагрудник)
+      if (arm.style === 'invincible') {
+        // Iconic blue-yellow Invincible suit chest "i" emblem
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(-r * 0.42, -r * 0.40 + bob, r * 0.84, r * 0.36);
+        ctx.fillStyle = '#1e3a8a';
+        ctx.fillRect(-r * 0.14, -r * 0.32 + bob, r * 0.28, r * 0.88);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(-r * 0.14, -r * 0.02 + bob, r * 0.28, r * 0.55);
+      } else {
+        ctx.fillStyle = arm.accent;
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.52 + bob);
+        ctx.lineTo(-r * 0.46, -r * 0.18 + bob);
+        ctx.lineTo(r * 0.46, -r * 0.18 + bob);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#000';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+    }
+
     // Head
     ctx.fillStyle = headCol;
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 2.6;
     ctx.beginPath();
     ctx.arc(0, -r * 0.55 + bob, r * 0.62, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
@@ -6095,6 +7295,41 @@ html, body {
     ctx.arc(ex - 4, ey, 2.2, 0, Math.PI * 2);
     ctx.arc(ex + 4, ey, 2.2, 0, Math.PI * 2);
     ctx.fill();
+
+    // Armored Helmet & Glowing Visor (Шлем и визор)
+    if (arm) {
+      ctx.fillStyle = arm.color;
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, -r * 0.62 + bob, r * 0.66, Math.PI * 0.92, Math.PI * 2.08);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Glowing Visor / Goggles
+      ctx.save();
+      ctx.fillStyle = arm.visor || '#38bdf8';
+      ctx.shadowColor = arm.visor || '#38bdf8';
+      ctx.shadowBlur = armLvl >= 3 ? 10 : 4;
+      ctx.beginPath();
+      ctx.roundRect(ex - 8, ey - 3.5, 16, 6.2, 3);
+      ctx.fill();
+      ctx.strokeStyle = arm.style === 'invincible' ? '#facc15' : '#000';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+
+      // Helmet crest on Lv 3+ or legendary armor
+      if (armLvl >= 3 || arm.style === 'secret' || arm.style === 'invincible' || arm.style === 'elpatron') {
+        ctx.fillStyle = arm.accent;
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 1.48 + bob);
+        ctx.lineTo(-4, -r * 1.05 + bob);
+        ctx.lineTo(4, -r * 1.05 + bob);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
 
     // Special headwear
     if (opts.hat === 'fishmage') {
@@ -6109,6 +7344,27 @@ html, body {
       ctx.fillRect(-4, -r * 1.65 + bob, 8, 12);
       ctx.fillStyle = '#d97706';
       ctx.beginPath(); ctx.arc(0, -r * 0.85 + bob, r * 0.58, Math.PI, 0); ctx.fill(); ctx.stroke();
+    } else if (opts.hat === 'cat') {
+      // Murzik feline ears!
+      ctx.fillStyle = '#ea580c';
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.55, -r * 0.92 + bob); ctx.lineTo(-r * 0.72, -r * 1.55 + bob); ctx.lineTo(-r * 0.14, -r * 1.10 + bob);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(r * 0.55, -r * 0.92 + bob); ctx.lineTo(r * 0.72, -r * 1.55 + bob); ctx.lineTo(r * 0.14, -r * 1.10 + bob);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (opts.hat === 'invincible_boss') {
+      // Danil Invincible hero cowl & bright goggles
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath(); ctx.arc(0, -r * 0.62 + bob, r * 0.65, Math.PI, 0); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(-r * 0.45, -r * 0.25 + bob, r * 0.9, r * 0.45);
+      ctx.fillStyle = '#38bdf8';
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(ex - 10, ey - 4, 20, 7.5, 3); ctx.fill(); ctx.stroke();
     } else if (opts.hat === 'crown') {
       ctx.fillStyle = '#fde047';
       ctx.beginPath();
@@ -6118,6 +7374,30 @@ html, body {
       ctx.lineTo(8, -r * 1.55 + bob);
       ctx.lineTo(12, -r * 1.05 + bob);
       ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Alsyn Energy Shield Dome
+    if (opts.shieldActive) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(34,211,238,0.22)';
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 3.5;
+      ctx.shadowColor = '#22d3ee';
+      ctx.shadowBlur = 16;
+      ctx.beginPath(); ctx.arc(0, 0, r + 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Ice Sock Frost Ring on chilled enemies/bosses
+    if (opts.chilled > 0) {
+      ctx.save();
+      ctx.strokeStyle = '#7dd3fc';
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.arc(0, 0, r + 4, 0, Math.PI * 2); ctx.stroke();
+      ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('❄️', -r * 0.85, -r * 0.95);
+      ctx.restore();
     }
 
     // Shine sparkle overlay when polished
@@ -6190,7 +7470,8 @@ html, body {
       const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.006);
       ctx.fillStyle = '#1e1033';
       ctx.fillRect(0, 0, world.w, world.h);
-      ctx.fillStyle = `rgba(168,85,247,${0.12 + pulse * 0.1})`;
+      const stgCol = world.room320Stage === 3 ? '34,211,238' : (world.room320Stage === 2 ? '249,115,22' : '168,85,247');
+      ctx.fillStyle = `rgba(${stgCol},${0.12 + pulse * 0.1})`;
       ctx.fillRect(140, 120, world.w - 280, world.h - 240);
       ctx.strokeStyle = '#facc15';
       ctx.lineWidth = 4;
@@ -6198,7 +7479,40 @@ html, body {
       ctx.fillStyle = 'rgba(255,255,255,0.16)';
       ctx.font = '900 28px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('ТАЙНАЯ КОМНАТА 320', world.w / 2, world.h / 2 + 10);
+      ctx.fillText('ТАЙНАЯ КОМНАТА 320', world.w / 2, world.h / 2 - 4);
+      const stgLabel = world.room320Stage === 3 ? 'СТАДИЯ 3/3 • АЛСЫН' : (world.room320Stage === 2 ? 'СТАДИЯ 2/3 • МУРЗИК' : 'СТАДИЯ 1/3 • ТАЙМАСОВ');
+      ctx.fillStyle = 'rgba(253,224,71,0.38)';
+      ctx.font = '900 16px sans-serif';
+      ctx.fillText(stgLabel, world.w / 2, world.h / 2 + 24);
+    } else if (world.mapId === 'danil_arena') {
+      // Invincible comic-book blue/yellow LARP Arena floor!
+      ctx.fillStyle = '#0c1b3a';
+      ctx.fillRect(0, 0, world.w, world.h);
+      ctx.strokeStyle = 'rgba(56,189,248,0.12)';
+      ctx.lineWidth = 1.5;
+      for (let gx = 40; gx < world.w; gx += 64) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, world.h); ctx.stroke();
+      }
+      for (let gy = 40; gy < world.h; gy += 64) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(world.w, gy); ctx.stroke();
+      }
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(90, 90, world.w - 180, world.h - 180);
+      ctx.beginPath();
+      ctx.arc(world.w / 2, world.h / 2, 160, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(37,99,235,0.22)';
+      ctx.fill();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(250,204,21,0.28)';
+      ctx.font = '900 32px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('INVINCIBLE', world.w / 2, world.h / 2 - 4);
+      ctx.fillStyle = 'rgba(186,230,253,0.45)';
+      ctx.font = '900 15px sans-serif';
+      ctx.fillText('🦸 ЛАРП-АРЕНА ДАНИЛА • ВИКТОРИНА', world.w / 2, world.h / 2 + 24);
     } else {
       ctx.fillStyle = '#1d1832';
       ctx.fillRect(0, 0, world.w, world.h);
@@ -6405,7 +7719,7 @@ html, body {
       ctx.restore();
     }
 
-    // 4. Sock Trail Marks on Floor
+    // 4. Sock Trail Marks on Floor (supports all 5.0 sock skin & trail FX!)
     for (const tr of world.trails) {
       const alpha = tr.life / tr.maxLife;
       ctx.save();
@@ -6427,6 +7741,46 @@ html, body {
         ctx.strokeStyle = '#fde68a';
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (tr.style === 'fire') {
+        ctx.fillStyle = alpha > 0.5 ? '#fde047' : '#f97316';
+        ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(tr.x, tr.y - (1 - alpha) * 10, tr.r * alpha + 2, 0, Math.PI * 2); ctx.fill();
+      } else if (tr.style === 'cyber') {
+        ctx.strokeStyle = '#22d3ee';
+        ctx.fillStyle = 'rgba(236,72,153,0.45)';
+        ctx.lineWidth = 1.6;
+        const s = tr.r * alpha + 5;
+        ctx.fillRect(tr.x - s / 2, tr.y - s / 2, s, s);
+        ctx.strokeRect(tr.x - s / 2, tr.y - s / 2, s, s);
+      } else if (tr.style === 'stars') {
+        ctx.fillStyle = '#e879f9';
+        ctx.shadowColor = '#c084fc'; ctx.shadowBlur = 10;
+        ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('✦', tr.x, tr.y + 4);
+      } else if (tr.style === 'gold') {
+        ctx.fillStyle = '#facc15';
+        ctx.shadowColor = '#fde047'; ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r * alpha + 2.5, 0, Math.PI * 2); ctx.fill();
+      } else if (tr.style === 'voxel') {
+        const s = Math.max(5, Math.round(tr.r * alpha + 4));
+        ctx.fillStyle = '#22d3ee';
+        ctx.strokeStyle = '#e0f2fe';
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(tr.x - s / 2, tr.y - s / 2, s, s);
+        ctx.strokeRect(tr.x - s / 2, tr.y - s / 2, s, s);
+      } else if (tr.style === 'ice') {
+        ctx.fillStyle = '#bae6fd';
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 1.2;
+        const s = tr.r * alpha + 3;
+        ctx.beginPath();
+        ctx.moveTo(tr.x, tr.y - s); ctx.lineTo(tr.x + s, tr.y);
+        ctx.lineTo(tr.x, tr.y + s); ctx.lineTo(tr.x - s, tr.y);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (tr.style === 'invincible') {
+        ctx.fillStyle = (Math.floor(tr.hue / 30) % 2 === 0) ? '#facc15' : '#38bdf8';
+        ctx.shadowColor = '#2563eb'; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r * alpha + 3.5, 0, Math.PI * 2); ctx.fill();
       } else {
         ctx.fillStyle = tr.color;
         if (tr.style === 'glow' || tr.style === 'mukhametovich') {
@@ -6449,7 +7803,7 @@ html, body {
       ctx.restore();
     }
 
-    // 6. Boss Vision Cone / Telegraph (synced with 4.0 smaller fair attack radius!)
+    // 6. Boss Vision Cone, Attack Telegraph, Phase 2+ Shockwave Telegraph & Rage Dash Aim Line
     const b = world.boss;
     if (b && b.hp > 0) {
       if (b.id === 'dezhurny') {
@@ -6466,7 +7820,7 @@ html, body {
         ctx.restore();
       }
       if (b.telegraph > 0) {
-        const hitRad = b.id === 'tamasek' ? 92 : (b.id === 'sabir' ? 78 : 74);
+        const hitRad = b.id === 'alsyn' ? 102 : (b.id === 'tamasek' ? 92 : (b.id === 'murzik' ? 88 : (b.id === 'sabir' ? 78 : 74)));
         ctx.save();
         ctx.fillStyle = `rgba(239,68,68,${0.14 + b.telegraph * 0.28})`;
         ctx.strokeStyle = '#ef4444';
@@ -6474,6 +7828,44 @@ html, body {
         ctx.beginPath(); ctx.arc(b.x, b.y, hitRad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.restore();
       }
+      // Phase 2+ Circular Shockwave Danger Zone
+      if (b.waveTelegraph > 0) {
+        const prog = clamp(1 - b.waveTelegraph / 0.85, 0, 1);
+        const wRad = b.waveRad || 155;
+        ctx.save();
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.arc(b.x, b.y, wRad, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = `rgba(239,68,68,${0.12 + prog * 0.24})`;
+        ctx.beginPath(); ctx.arc(b.x, b.y, wRad * prog, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      // Phase 3 Rage Dash / Murzik Pounce Aim Line
+      if (b.dashPrep > 0) {
+        ctx.save();
+        ctx.strokeStyle = b.id === 'murzik' ? '#fb923c' : '#e879f9';
+        ctx.lineWidth = 5;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath();
+        ctx.moveTo(b.x, b.y);
+        ctx.lineTo(b.x + Math.cos(b.facing) * 210, b.y + Math.sin(b.facing) * 210);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // 6.5 Boss Energy Wave Projectiles (Alsyn & Danil)
+    for (const wv of world.bossWaves) {
+      ctx.save();
+      ctx.fillStyle = wv.color;
+      ctx.shadowColor = wv.color;
+      ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.arc(wv.x, wv.y, wv.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(wv.x, wv.y, wv.r * 0.45, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
     }
 
     // 7. Story NPCs
@@ -6488,13 +7880,14 @@ html, body {
       });
     }
 
-    // 8. Map NPCs & Tough Fighters (with HP bars)
+    // 8. Map NPCs & Tough Fighters (with HP bars & Chill indicator)
     for (const n of world.npcs) {
       if (n.respawnTimer > 0) continue;
       drawCharacter(n.x, n.y, n.r, n.color, n.behavior === 'fishmage' ? '#bae6fd' : '#f5c6a5', n.facing, performance.now() * 0.008, {
         hat: n.behavior === 'fishmage' ? 'fishmage' : (n.behavior === 'gladiator' ? 'gladiator' : null),
         shine: n.shine,
         stun: n.stun,
+        chilled: n.chilled,
         emoji: n.emoji,
         label: n.name
       });
@@ -6508,15 +7901,26 @@ html, body {
       }
     }
 
-    // 9. Boss
+    // 9. Boss (with 3-phase aura, Murzik ears, Alsyn shield, Danil Invincible suit)
     if (b && b.hp > 0) {
-      const bCol = b.shineFlash > 0 ? '#fef08a' : (b.id === 'tamasek' ? '#7e22ce' : (b.id === 'sabir' ? '#f59e0b' : '#dc2626'));
-      drawCharacter(b.x, b.y, b.r, bCol, '#fde68a', b.facing, performance.now() * 0.009, {
-        hat: 'crown',
-        auraColor: '#ef4444',
+      const bCol = b.shineFlash > 0 ? '#fef08a'
+        : (b.id === 'tamasek' ? '#7e22ce'
+          : (b.id === 'murzik' ? '#ea580c'
+            : (b.id === 'alsyn' ? '#0e7490'
+              : (b.id === 'danil' ? '#2563eb'
+                : (b.id === 'sabir' ? '#f59e0b' : '#dc2626')))));
+      const bAura = b.phase === 3 ? '#d946ef' : (b.phase === 2 ? '#f97316' : (b.id === 'danil' ? '#facc15' : '#ef4444'));
+      const bHat = b.id === 'murzik' ? 'cat' : (b.id === 'danil' ? 'invincible_boss' : 'crown');
+      drawCharacter(b.x, b.y, b.r, bCol, b.id === 'murzik' ? '#fed7aa' : '#fde68a', b.facing, performance.now() * 0.009, {
+        hat: bHat,
+        auraColor: bAura,
+        phase: b.phase,
+        phaseFlash: b.phaseFlash,
+        shieldActive: b.shieldTimer > 0,
+        chilled: b.chilled,
         stun: b.stun,
         label: b.name,
-        labelColor: '#fca5a5',
+        labelColor: b.phase === 3 ? '#f0abfc' : '#fca5a5',
         speech: b.speech,
         speechTimer: b.speechTimer
       });
@@ -6549,11 +7953,17 @@ html, body {
       });
     }
 
-    // 12. Player (Uses selected playable hero №1–№4)
+    // 12. Player (Playable hero №1–№4 + Full Visual Armor + Custom Sock Skin!)
     const trail = getTrail();
     const activeHero = getHero();
+    const eqArmor = getArmor();
+    const eqArmorStats = getArmorStats(eqArmor);
     drawCharacter(player.x, player.y, 20, activeHero.bodyColor, '#f5c6a5', player.facing, player.walkPhase, {
       hat: activeHero.hasCrown ? 'crown' : null,
+      showFeet: true,
+      armor: eqArmor,
+      armorLvl: eqArmorStats.lvl,
+      armorBroken: eqArmorStats.maxHp > 0 && S.armorHp <= 0,
       legKick: player.legKick,
       legMode: player.legMode,
       heliActive: player.heliActive,

@@ -339,7 +339,8 @@ html, body {
   height: 100%;
   width: 100%;
   background: linear-gradient(90deg, #38bdf8, #facc15);
-  transition: width 0.08s linear;
+  transform-origin: left;
+  transition: transform 0.1s linear;
 }
 .dq-qtext {
   font-size: 12.5px;
@@ -581,6 +582,11 @@ html, body {
 }
 
 .ctx-btn.visible { display: inline-flex; }
+html.low-power .ctx-btn,
+html.low-power #hudTop .hud-pill,
+html.low-power #openJournalBtn {
+  animation: none;
+}
 .ctx-interact { background: linear-gradient(180deg, #a855f7, #6b21a8); }
 .ctx-cutlet { background: linear-gradient(180deg, #fb923c, #c2410c); }
 .ctx-respawn { background: linear-gradient(180deg, #ef4444, #991b1b); }
@@ -946,6 +952,56 @@ html, body {
 .item-btn.equip { background: linear-gradient(180deg, #0ea5e9, #0369a1); }
 .item-btn.active { background: linear-gradient(180deg, #10b981, #047857); }
 .item-btn.disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
+
+/* Keep the receipt on the dealer's panel so it can't cover the next purchase. */
+#shopModal .shop-dealer { position: relative; }
+.shop-receipt {
+  position: absolute;
+  left: 80px;
+  right: 10px;
+  top: 5px;
+  bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--gold);
+  color: #fff3c1;
+  background: #241834;
+  font-size: 13px;
+  font-weight: 800;
+  pointer-events: none;
+}
+.shop-receipt.success { color: #b7ffe7; border-color: var(--green); background: #133035; }
+@media (prefers-reduced-motion: no-preference) {
+  .shop-receipt { animation: receipt-in .22s ease-out; }
+  html:not(.low-power) .just-bought { position: relative; overflow: hidden; }
+  html:not(.low-power) .just-bought::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 52%;
+    background: linear-gradient(105deg, transparent 10%, #fff8ac66 46%, #fffdec85 51%, transparent 76%);
+    animation: purchase-shine .62s ease-out both;
+  }
+  html:not(.low-power) .just-bought .item-swatch { animation: purchase-pop .54s ease-out; }
+}
+@keyframes receipt-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes purchase-shine {
+  from { transform: translateX(-140%); }
+  to { transform: translateX(210%); }
+}
+@keyframes purchase-pop {
+  0% { transform: scale(.8) rotate(-12deg); }
+  35% { transform: translateY(-4px) scale(1.22) rotate(9deg); }
+  70% { transform: scale(.96) rotate(-4deg); }
+}
 
 /* Map cards */
 .map-card {
@@ -1508,6 +1564,25 @@ html, body {
   #btnHeli { width: 62px; height: 62px; right: 78px; bottom: 80px; }
 }
 
+/* Keep the answers clear of the joystick and action buttons on phones. */
+@media (max-width: 700px), (max-height: 650px) {
+  #hudTop.quiz .hud-row:nth-child(2),
+  #hudTop.quiz .hud-row:first-child > :first-child,
+  #hudTop.quiz #openJournalBtn,
+  #hudTop.quiz #openHeroBtn,
+  #hudTop.quiz #openFunBtn { display: none; }
+  #hudTop.quiz, #hudTop.quiz #danilQuizHud { gap: 3px; }
+  #hudTop.quiz #danilQuizHud { padding: 5px 8px; }
+  #hudTop.quiz #bossBarWrap { padding: 4px 8px; }
+  #hudTop.quiz .dq-opt-btn { padding: 5px 6px; }
+}
+@media (max-height: 650px) {
+  #hudTop.quiz .boss-head { display: none; }
+  #hudTop.quiz .dq-qtext { font-size: 11.5px; }
+  #hudTop.quiz #bossBarWrap { padding: 0; }
+  #hudTop.quiz .dq-opts { gap: 3px; }
+}
+
 @media (max-height: 450px) {
   #hudTop { gap: 4px; }
   .hud-pill { font-size: 11px; padding: 3px 7px; }
@@ -1754,7 +1829,9 @@ html, body {
     <div class="modal-scroll">
       <div class="settings-box">
         <button class="item-btn equip" id="settingsSoundBtn">🔊 ЗВУК: ВКЛЮЧЁН</button>
+        <button class="item-btn equip" id="settingsGraphicsBtn">Графика · Авто</button>
         <button class="item-btn equip" id="replayStoryBtn">▶ Повторить вступление</button>
+        <select class="item-btn equip" id="replayScene" aria-label="Повторить встречу" hidden></select>
         <button class="item-btn buy" id="settingsCreditsBtn">🎬 СМОТРЕТЬ ТИТРЫ СОЗДАТЕЛЕЙ</button>
         <div class="journal-card" id="settingsJournal"></div>
       </div>
@@ -1993,6 +2070,10 @@ html, body {
   </div>
 </div>
 
+<script src="heavens.js"></script>
+<script src="villages.js"></script>
+<script src="dialogue.js"></script>
+<script src="encounters.js"></script>
 <script src="prologue.js"></script>
 <script>
 (() => {
@@ -2030,6 +2111,10 @@ html, body {
       stairboss: ['#475569', '#0f172a'],
       streetboss: ['#0d9488', '#042f2e'],
       hitboss: ['#e11d48', '#4c0519'],
+      smith: ['#ef4444', '#290a17'],
+      seraph: ['#bae6fd', '#2563eb'],
+      brewer: ['#5b21b6', '#14b8a6'],
+      miller: ['#854d0e', '#fbbf24'],
       tamasek: ['#a855f7', '#090214'],
       murzik: ['#f97316', '#4c1d95'],
       alsyn: ['#06b6d4', '#1e1b4b'],
@@ -2175,7 +2260,8 @@ html, body {
     } else {
       const shirtByBoss = {
         dezhurny: '#3f6212', gulfara: '#581c87', bathboss: '#c2410c',
-        stairboss: '#334155', streetboss: '#0f766e', hitboss: '#be123c', hero: '#10b981'
+        stairboss: '#334155', streetboss: '#0f766e', hitboss: '#be123c', hero: '#10b981',
+        smith: '#431820', seraph: '#fff7dd', brewer: '#7c3aed', miller: '#bc6e21'
       };
       shirt = shirtByBoss[id] || '#334155';
       extra = `
@@ -2185,6 +2271,8 @@ html, body {
         ${id === 'bathboss' ? '<path d="M24 26 Q44 10 64 26 Z" fill="#fef3c7" stroke="#000" stroke-width="2.5"/>' : ''}
         ${id === 'gulfara' ? '<rect x="27" y="37" width="14" height="8" rx="2" fill="none" stroke="#fde047" stroke-width="2"/><rect x="47" y="37" width="14" height="8" rx="2" fill="none" stroke="#fde047" stroke-width="2"/>' : ''}
         ${id === 'hitboss' ? '<rect x="24" y="24" width="40" height="7" fill="#f43f5e" stroke="#000" stroke-width="2"/>' : ''}
+        ${id === 'smith' ? '<path d="M37 24 Q13 22 17 3 Q25 15 36 11 M51 24 Q75 22 71 3 Q63 15 52 11" fill="#471713" stroke="#fdba74" stroke-width="3"/><path d="M25 67 L42 79 48 69 60 79" fill="none" stroke="#fb923c" stroke-width="4"/>' : ''}
+        ${id === 'seraph' ? '<ellipse cx="44" cy="12" rx="26" ry="7" stroke="#fde047" stroke-width="5" fill="none"/><path d="M26 79 Q3 74 5 41 L26 62 M62 79 Q85 74 83 41 L62 62" fill="#fff" stroke="#7dd3fc" stroke-width="3"/>' : ''}
       `;
     }
 
@@ -2270,6 +2358,10 @@ html, body {
       hit() {
         tone(150, 'sawtooth', 0.18, 0.16, 48);
         tone(95, 'square', 0.15, 0.12, 42, 0.03);
+      },
+      bossHit() {
+        tone(410, 'triangle', 0.10, 0.14, 86);
+        tone(150, 'sine', 0.32, 0.20, 42, 0.025);
       },
       buy() {
         tone(660, 'triangle', 0.08, 0.13);
@@ -2372,7 +2464,9 @@ html, body {
     stairs: 'Босс Лестницы',
     street: 'Босс Улицы',
     embankment: 'Босс Ударов',
-    mk: 'Сабир (МК)'
+    mk: 'Сабир (МК)',
+    inferno: 'Кузнец пекла',
+    paradise: 'Серафим Носков'
   };
 
   const HEROES = [
@@ -2421,11 +2515,15 @@ html, body {
     { id: 'royal_gold', name: 'Золотой царский носок', price: 75000, reqLevel: 9, reqBoss: 'street', color: '#facc15', stripe: '#b45309', trailTint: '#fde047', trailFx: 'gold', pattern: 'royal_gold', speedMult: 1.9, coinMult: 3.15, radiusBonus: 24, stun: false, desc: 'Царский золотой блеск! Огромный доход +215% шлейфмонеток!' },
     { id: 'diamond', name: 'Алмазный пиксельный носок', price: 115000, reqLevel: 10, reqBoss: 'embankment', color: '#22d3ee', stripe: '#0284c7', trailTint: '#67e8f9', trailFx: 'voxel', pattern: 'diamond', critChance: 0.25, speedMult: 2.05, coinMult: 3.35, radiusBonus: 28, stun: true, desc: 'В стиле вокселей! Пиксельный след, +25% крит и оглушение!' },
     { id: 'champion320', name: 'Носок Повелителя 320-й', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзив за все 3 стадии Комнаты 320 (Таймасов → Мурзик → Алсын)', color: '#a855f7', stripe: '#fde047', trailTint: '#e879f9', trailFx: 'stars', pattern: 'champion320', critChance: 0.35, dashBonus: 0.25, comboBonus: 1.3, speedMult: 2.35, coinMult: 3.9, radiusBonus: 36, stun: true, desc: 'Королевский скин чемпиона 320-й! Крит 35%, рывок +25% и комбо +30%!' },
-    { id: 'invincible_sock', name: 'Неуязвимый ультимативно-пропитанный носок', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзивный лут за победу над боссом Данилом (ЛАРП-Арена)', color: '#facc15', stripe: '#2563eb', trailTint: '#38bdf8', trailFx: 'invincible', pattern: 'invincible', critChance: 0.40, dashBonus: 0.35, comboBonus: 1.4, speedMult: 2.75, coinMult: 4.8, radiusBonus: 44, stun: true, desc: 'Сине-жёлтая молниеносная пропитка! Максимальная полировка, крит 40% и рывок +35%!' },
+    { id: 'invincible_sock', name: 'Неуязвимый ультимативно-пропитанный носок', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзивный лут за победу над боссом Данилом (ЛАРП-Арена)', color: '#facc15', stripe: '#2563eb', trailTint: '#38bdf8', trailFx: 'invincible', pattern: 'invincible', critChance: 0.20, dashBonus: 0.15, comboBonus: 1.15, speedMult: 1.88, coinMult: 2.45, radiusBonus: 22, stun: false, desc: 'Крит 20%, рывок +15%, комбо +15%. Удобен для уклонений.' },
     { id: 'rematch', name: 'Реванш', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Выполни три заказа Нурика.', color: '#34d3ed', stripe: '#ffcb45', pattern: 'sevens', speedMult: 1.42, coinMult: 1.35, radiusBonus: 7, stun: false, desc: 'Две семёрки. +42% скорости шлифовки и +35% монет.' },
     { id: 'striker', name: 'Дворовые', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Тайник в 319-й и победа в футболе.', color: '#34d399', stripe: '#f0fdf4', pattern: 'adidas', dashBonus: 0.3, speedMult: 1.32, coinMult: 1.25, radiusBonus: 9, stun: false, desc: 'Футбольные гетры. +30% к рывку и +25% монет.' },
-    { id: 'midnight', name: 'Полуночные', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Собери носки в актовом зале и баньке.', color: '#4937a0', stripe: '#82eeff', pattern: 'galaxy', trailFx: 'stars', speedMult: 1.56, coinMult: 1.85, radiusBonus: 16, stun: true, desc: 'Звёздный след, оглушение и ускоренный набор блеска.' }
+    { id: 'midnight', name: 'Полуночные', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Собери носки в актовом зале и баньке.', color: '#4937a0', stripe: '#82eeff', pattern: 'galaxy', trailFx: 'stars', speedMult: 1.56, coinMult: 1.85, radiusBonus: 16, stun: true, desc: 'Звёздный след, оглушение и ускоренный набор блеска.' },
+    { id: 'magma', name: 'Лава', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Победи Кузнеца в Шлифованном аду.', color: '#7f1d1d', stripe: '#fbbf24', pattern: 'magma', trailFx: 'fire', dashBonus: 0.4, speedMult: 2.15, coinMult: 2.75, radiusBonus: 30, stun: false, desc: 'Для резких манёвров. Усиливает рывок и оставляет огненный след.' },
+    { id: 'halo', name: 'Нимб', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Победи Серафима в Носочном раю.', color: '#fef9c3', stripe: '#0ea5e9', pattern: 'halo', trailFx: 'stars', comboBonus: 1.35, speedMult: 2.05, coinMult: 3.1, radiusBonus: 48, stun: false, desc: 'Для боя с толпой. Радиус действий увеличен на 48 пикселей.' }
   ];
+
+  SOCKS.push(...villages.socks);
 
   const TRAILS = [
     { id: 'none', name: 'Базовый след', price: 0, reqLevel: 1, dropOnly: false, color: '#cbd5e1', glow: '#94a3b8', polishMult: 1.0, coinMult: 1.0, style: 'basic', desc: 'Обычный пыльный след от носка (перенимает эффекты скина носка).' },
@@ -2434,7 +2532,7 @@ html, body {
     { id: 'chinese', name: 'Китайский', price: 0, reqLevel: 5, reqBoss: 'school', dropOnly: true, dropHint: 'Открывается «Волшебной пропиткой» (25 000 🪙 в «Особом»)', color: '#ef4444', glow: '#facc15', polishMult: 2.35, coinMult: 2.5, style: 'chinese', desc: 'Красно-золотой след с иероглифами 光福龍 и огромным блеском!' },
     { id: 'mukhametovich', name: 'Шлейф Мухаметовича', price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается с Босса на карте «МК»', color: '#10b981', glow: '#fde047', polishMult: 3.1, coinMult: 3.2, style: 'mukhametovich', antiTamasek: true, desc: 'Королевский след с молниями. Критически важен для боссов в 320 комнате!' },
     { id: 'secret', name: 'Секретный шлейф', price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за 3 стадии босс-раша в комнате 320', color: '#f472b6', glow: '#a855f7', polishMult: 5.0, coinMult: 5.0, style: 'secret', antiTamasek: true, desc: 'Призматический легендарный шлейф! x5 ко всему блеску и монетам!' },
-    { id: 'invincible_trail', name: 'Неуязвимый молниеносный шлейф', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзив за победу над боссом Данилом (ЛАРП-Арена)', color: '#facc15', glow: '#2563eb', polishMult: 6.0, coinMult: 5.8, style: 'invincible', antiTamasek: true, desc: 'Сине-жёлтая аура молний Вилтрума! Максимальный множитель x6 блеска и x5.8 монет!' }
+    { id: 'invincible_trail', name: 'Неуязвимый молниеносный шлейф', price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзив за победу над боссом Данилом (ЛАРП-Арена)', color: '#facc15', glow: '#2563eb', polishMult: 2.8, coinMult: 2.7, style: 'invincible', antiTamasek: true, desc: 'Шлифовка ×2,8 и монеты ×2,7. Пробивает защиту боссов 320-й.' }
   ];
 
   const SKILLS = [
@@ -2454,7 +2552,7 @@ html, body {
     { id: 'mukhametovich_armor', name: 'Броня Мухаметовича', maxHp: 340, price: 0, reqLevel: 10, reqBoss: 'mk', dropOnly: true, dropHint: 'Добывается на карте «МК»', color: '#10b981', accent: '#fde047', visor: '#a7f3d0', style: 'mukhametovich', baseResist: 0.12, markMult: 1.20, antiStun: true, desc: 'Изумрудно-золотые рыцарские латы! Защита от оглушения в 320 комнате!' },
     { id: 'elpatron_armor', name: 'Броня Эль-Патрона', maxHp: 480, price: 65000, reqLevel: 9, reqBoss: 'street', dropOnly: false, color: '#f59e0b', accent: '#1e1b4b', visor: '#38bdf8', style: 'elpatron', baseResist: 0.14, markMult: 1.15, antiStun: false, desc: 'Тяжёлый янтарный доспех! Самая прочная броня в Шкафе Туза.' },
     { id: 'secret_armor', name: 'Секретная броня', maxHp: 750, price: 0, reqLevel: 10, dropOnly: true, dropHint: 'Награда за победу в босс-раше 320 комнаты', color: '#9333ea', accent: '#f0abfc', visor: '#fde047', style: 'secret', baseResist: 0.17, markMult: 1.40, antiStun: true, regen: 4, desc: 'Призматический доспех 320-й! Иммунитет к стану, лёгкий реген и +40% к мечению!' },
-    { id: 'invincible_armor', name: 'Броня Неуязвимого', maxHp: 1100, price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзивная награда за победу над боссом Данилом (ЛАРП-Арена)', color: '#2563eb', accent: '#facc15', visor: '#38bdf8', style: 'invincible', baseResist: 0.20, markMult: 1.50, antiStun: true, regen: 6, desc: 'Сине-жёлтый супергеройский доспех! Надёжная прочность, защита от стана и авто-реген!' }
+    { id: 'invincible_armor', name: 'Броня Неуязвимого', maxHp: 420, price: 0, reqLevel: 1, dropOnly: true, dropHint: 'Эксклюзивная награда за победу над боссом Данилом (ЛАРП-Арена)', color: '#2563eb', accent: '#facc15', visor: '#38bdf8', style: 'invincible', baseResist: 0.12, markMult: 1.15, antiStun: true, regen: 2, desc: 'Защита от оглушения, восстановление 2 ед./с и +15% к мечению.' }
   ];
 
   const ARTIFACTS = [
@@ -2510,12 +2608,26 @@ html, body {
       drops: ['Ударная броня', 'Пэт: Ладья-Челн', 'Осколки Эль-Патрона']
     },
     {
-      id: 'mk', name: 'МК (Финал)', icon: '🏟️', unlockBoss: 'embankment', reqLevel: 13, unlockCost: 220000,
+      id: 'mk', name: 'МК (финал первой главы)', icon: '🏟️', unlockBoss: 'embankment', reqLevel: 13, unlockCost: 220000,
       bossId: 'sabir', bossName: 'Сабир — Шлифованный Босс', bossHp: 28000, bossReward: 6000,
-      coinBase: 95, desc: 'Финальная арена Сабира! Здесь добывается сет Мухаметовича для 320 комнаты.',
+      coinBase: 95, desc: 'Арена Сабира! Добудь сет Мухаметовича для 320-й комнаты и открой путь в Шлифованный ад.',
       drops: ['Броня Мухаметовича', 'Шлейф Мухаметовича', 'Осколки Эль-Патрона']
-    }
+    },
+    {
+      id: 'inferno', name: 'Шлифованный ад', icon: '🌋', optional: true, unlockBoss: 'mk', reqLevel: 13, unlockCost: 300000,
+      bossId: 'smith', bossName: 'Кузнец пекла', bossHp: 38000, bossReward: 9500, sockDrop: 'magma',
+      coinBase: 112, desc: 'Покинь оранжевую полосу до удара молота. Когда Кузнец потеряет половину сил, трещины пойдут крест-накрест. Уходи по диагонали!',
+      drops: ['Носки «Лава»']
+    },
+    {
+      id: 'paradise', name: 'Носочный рай', icon: '🪽', optional: true, unlockBoss: 'inferno', reqLevel: 14, unlockCost: 425000,
+      bossId: 'seraph', bossName: 'Серафим Носков', bossHp: 51000, bossReward: 15000, sockDrop: 'halo',
+      coinBase: 128, desc: 'Над облаками Серафим бьёт лучами по голубым кругам. Когда они заполнятся светом, уходи вверх или вниз!',
+      drops: ['Носки «Нимб»']
+    },
+    ...villages.maps
   ];
+  for (const map of villages.maps) BOSS_LABELS[map.id] = map.bossName;
 
   // =========================================================================
   // 4. PERSISTENT SAVE STATE (localStorage)
@@ -2525,6 +2637,7 @@ html, body {
   function defaultState() {
     return {
       introSeen: false,
+      seenScenes: [],
       ordersDone: 0,
       orderGamePlayed: false,
       foundSocks: [],
@@ -2547,6 +2660,7 @@ html, body {
       armor: 'none',
       ownedArmors: ['none'],
       armorLevels: {},
+      storedArmorHp: {},
       armorHp: 0,
       ownedArtifacts: [],
       equippedArtifacts: [],
@@ -2571,6 +2685,7 @@ html, body {
       arslanCompleted: 0,
       washWins: 0,
       footballWins: 0,
+      graphicsMode: 'auto',
       soundOn: true
     };
   }
@@ -2583,8 +2698,13 @@ html, body {
       if (!raw) return;
       const parsed = JSON.parse(raw);
       S = Object.assign(defaultState(), parsed);
+      S.seenScenes = Object.keys(ENCOUNTERS).filter(id =>
+        Array.isArray(parsed.seenScenes) && parsed.seenScenes.includes(id));
+      if (!['auto', 'lite', 'full'].includes(S.graphicsMode)) S.graphicsMode = 'auto';
       S.skills = Object.assign(defaultState().skills, parsed.skills || {});
-      if (!S.armorLevels || typeof S.armorLevels !== 'object') S.armorLevels = {};
+      if (!S.armorLevels || typeof S.armorLevels !== 'object' || Array.isArray(S.armorLevels)) S.armorLevels = {};
+      if (!S.storedArmorHp || typeof S.storedArmorHp !== 'object' || Array.isArray(S.storedArmorHp)) S.storedArmorHp = {};
+      S.coins = Number.isFinite(Number(S.coins)) ? Math.trunc(Number(S.coins)) : 0;
       if (!Array.isArray(S.foundSocks)) S.foundSocks = [];
       if (!Array.isArray(S.cupResults) || S.cupResults.length > 3 || !S.cupResults.every(won => typeof won === 'boolean')) S.cupResults = [];
       S.ordersDone = clamp(Math.floor(Number(S.ordersDone)) || 0, 0, orders.length);
@@ -2650,6 +2770,8 @@ html, body {
     return false;
   }
   function getHero() {
+    // Keep the player's saved hero for the trip back from Smakaevo.
+    if (world.mapId === 'smakaevo') return HEROES[0];
     const idx = HEROES.findIndex(h => h.id === S.hero);
     if (idx >= 0 && isHeroUnlocked(idx)) return HEROES[idx];
     return HEROES[0];
@@ -2659,7 +2781,7 @@ html, body {
   const getArmor = () => ARMORS.find(x => x.id === S.armor) || ARMORS[0];
   function getArmorLevel(armorId) {
     if (!armorId || armorId === 'none') return 0;
-    return clamp(Number((S.armorLevels && S.armorLevels[armorId]) || 1), 1, 5);
+    return clamp(Math.floor(Number(S.armorLevels[armorId])) || 1, 1, 5);
   }
   function getArmorStats(armorObj = getArmor()) {
     if (!armorObj || armorObj.id === 'none' || armorObj.maxHp <= 0) {
@@ -2673,9 +2795,24 @@ html, body {
     const upgradeCost = lvl >= 5 ? 0 : Math.round(Math.max(1800, baseBase * 0.45) * Math.pow(1.9, lvl - 1));
     return { lvl, maxHp, dmgResist, upgradeCost };
   }
+  // Keep the durability of unequipped pieces. Changing armor must not repair it.
+  function armorDurability(id, maxHp) {
+    const hp = id === S.armor ? S.armorHp : S.storedArmorHp[id];
+    return Number.isFinite(hp) ? clamp(hp, 0, maxHp) : maxHp;
+  }
+
+  function equipArmor(armor) {
+    if (S.armor === armor.id) return;
+    if (S.armor !== 'none') S.storedArmorHp[S.armor] = S.armorHp;
+    S.armorHp = armorDurability(armor.id, getArmorStats(armor).maxHp);
+    S.armor = armor.id;
+    delete S.storedArmorHp[armor.id];
+  }
   const getPet = () => PETS.find(x => x.id === S.pet) || null;
   const hasArtifact = (id) => S.equippedArtifacts.includes(id);
-  const allMainBossesDone = () => MAPS.every(m => S.defeatedBosses.includes(m.id));
+  const mainMaps = MAPS.filter(m => !m.optional);
+  const mainBossCount = () => mainMaps.filter(m => S.defeatedBosses.includes(m.id)).length;
+  const allMainBossesDone = () => mainMaps.every(m => S.defeatedBosses.includes(m.id));
   const xpNeeded = (lvl) => Math.round(90 * Math.pow(1.42, Math.max(0, lvl - 1)));
 
   function grantXp(amount) {
@@ -2724,24 +2861,39 @@ html, body {
   let W = 0, H = 0, DPR = 1;
   let forceRenderOnce = true;
 
-  function resizeCanvas() {
-    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-    W = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 360);
-    H = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 640);
-    canvas.width = Math.floor(W * DPR);
-    canvas.height = Math.floor(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    forceRenderOnce = true;
+  // WebView may report neither hint. In that case start at full quality and
+  // reduce the load only if the device consistently delivers slow frames.
+  const limitedDevice = navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 4;
+  let autoLite = limitedDevice;
+  let slowSeconds = 0;
+  function isLowPower() {
+    return S.graphicsMode === 'lite' || (S.graphicsMode === 'auto' && autoLite);
   }
-  function ensureCanvasSize() {
-    const cw = window.innerWidth || document.documentElement.clientWidth || 0;
-    const ch = window.innerHeight || document.documentElement.clientHeight || 0;
-    if (cw > 0 && ch > 0 && (cw !== W || ch !== H)) {
+  function trackFrameTime(dt) {
+    if (S.graphicsMode !== 'auto' || autoLite) return;
+    slowSeconds = Math.max(0, slowSeconds + (dt > 0.025 ? dt : -dt));
+    if (slowSeconds >= 2) {
+      autoLite = true;
       resizeCanvas();
     }
   }
+
+  function resizeCanvas() {
+    W = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 360);
+    H = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 640);
+    const lite = isLowPower();
+    document.documentElement.classList.toggle('low-power', lite);
+    // Keep game coordinates unchanged. Limit just the backing buffer on large displays.
+    DPR = Math.min(window.devicePixelRatio || 1, lite ? 1 : 1.5,
+      Math.sqrt((lite ? 600000 : 2400000) / (W * H)));
+    const width = Math.max(1, Math.round(W * DPR));
+    const height = Math.max(1, Math.round(H * DPR));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    forceRenderOnce = true;
+  }
   window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
 
   let world = {
     mapId: 'dorm3',
@@ -2844,11 +2996,11 @@ html, body {
       );
       player.x = 180; player.y = 320;
       player.petX = 140; player.petY = 320;
-      spawnBoss('tamasek', 'Тамасек (1/3 • Таймасов)', 610, 320, 20000, 4500);
-      if (world.boss) {
-        world.boss.speech = 'РАУНД 1/3! НЕЕЕЕЕЕЕТ!';
-        world.boss.speechTimer = 3.2;
-      }
+      spawnBoss('tamasek', 'Таймасов', 610, 320, 42000, 4500);
+      Object.assign(world.boss, {
+        chances: TAIMASOV_CHANCES, move: 'press', attackCd: 1.2, attackIndex: 0,
+        damageLeft: 500, speech: 'ПЯТЬ ГОЛОВ — И ТЫ ВЫЛЕТАЕШЬ!', speechTimer: 1.2
+      });
       updateHud();
       return;
     }
@@ -3041,13 +3193,17 @@ html, body {
       player.x = 180; player.y = 580;
     } else if (mapId === 'mk') {
       world.zones.push(
-        { x: 28, y: 28, w: 1504, h: 924, label: 'МК • ФИНАЛЬНАЯ АРЕНА САБИРА', floor: '#1c122e' }
+        { x: 28, y: 28, w: 1504, h: 924, label: 'МК • АРЕНА САБИРА', floor: '#1c122e' }
       );
       addNpc('Элитный Рыбный маг', 600, 320, 'fishmage', '#22d3ee', 4.2);
       addNpc('Элитный Рыбный маг', 640, 680, 'fishmage', '#22d3ee', 4.2);
       addNpc('Элитный Гладиатор', 920, 340, 'gladiator', '#ef4444', 4.5);
       addNpc('Элитный Гладиатор', 940, 660, 'gladiator', '#ef4444', 4.5);
       player.x = 180; player.y = 490;
+    } else if (mapId === 'inferno' || mapId === 'paradise') {
+      heavens.build(world, player, addNpc);
+    } else if (villages.isVillage(mapId)) {
+      villages.build(world, player, addNpc);
     }
 
     player.petX = player.x - 42;
@@ -3062,13 +3218,13 @@ html, body {
     updateHud();
   }
 
-  function addNpc(name, x, y, behavior, color, mult = 1) {
+  function addNpc(name, x, y, behavior, color, mult = 1, headgear = null) {
     const isFighter = behavior === 'gladiator' || behavior === 'fishmage';
     const maxHp = isFighter ? Math.round((behavior === 'gladiator' ? 300 : 230) * Math.max(1, mult * 0.65)) : 0;
     world.npcs.push({
       name, x, y, startX: x, startY: y,
       vx: 0, vy: 0, facing: Math.random() * 6.28,
-      behavior, color, mult,
+      behavior, color, mult, headgear,
       r: behavior === 'gladiator' ? 22 : 19,
       hp: maxHp, maxHp,
       respawnTimer: 0,
@@ -3084,6 +3240,7 @@ html, body {
   }
 
   function spawnBoss(id, name, x, y, hp, reward) {
+    if (id === 'double') name = 'Сабир • Двойник';
     world.boss = {
       id, name, x, y,
       vx: 0, vy: 0, facing: Math.PI,
@@ -3156,30 +3313,38 @@ html, body {
   // ===== DANIL LARP INVINCIBLE QUIZ ENGINE (3 STAGES) =====
   const DANIL_QUIZ_BANK = {
     1: [
-      { q: 'Как зовут главного героя комикса и сериала «Неуязвимый»?', opts: ['Марк Грейсон', 'Питер Паркер', 'Кларк Кент', 'Брюс Уэйн'], a: 0 },
-      { q: 'Кто сшил первый жёлто-синий костюм Неуязвимого?', opts: ['Сесил Стедман', 'Арт Розенбаум', 'Робот', 'Дональд Фергюсон'], a: 1 },
-      { q: 'Какой силой обладает Атомная Ева (Саманта Уилкинс)?', opts: ['Телепортация', 'Перестройка материи на атомном уровне', 'Управление временем', 'Невидимость'], a: 1 },
-      { q: 'Кто возглавляет Глобальное Агентство Защиты (GDA)?', opts: ['Сесил Стедман', 'Нолан Грейсон', 'Титан', 'Ангстром Леви'], a: 0 },
-      { q: 'Как называлась главная команда супергероев Земли в 1-й серии?', opts: ['Мстители Земли', 'Стражи Земного Шара', 'Лига Вилтрума', 'Отряд Икс'], a: 1 },
-      { q: 'Как зовут лучшего школьного друга Марка Грейсона?', opts: ['Рекс Сплоуд', 'Уильям Клоквелл', 'Оливер Грейсон', 'Дамиан Даркблад'], a: 1 }
+      { q: 'Кто превращал учеников школы Марка в живые бомбы?', opts: ['Д. А. Синклер', 'Мистер Хайлз', 'Доктор Сейсмик', 'Машиноголовый'], a: 1 },
+      { q: 'Какой астронавт остался на Марсе, когда его место занял Шейпсмит?', opts: ['Дональд Фергюсон', 'Рик Шеридан', 'Расс Ливингстон', 'Зандейл Рэндольф'], a: 2 },
+      { q: 'Кого Д. А. Синклер превратил в реанимена при университете?', opts: ['Рика Шеридана', 'Уильяма Клоквелла', 'Рекса Слоуна', 'Руди Коннерса'], a: 0 },
+      { q: 'Кто создал для Робота тело по образцу ДНК Рекса?', opts: ['Сесил', 'Синклер', 'Доктор Брэндиуорт', 'Близнецы Маулер'], a: 3 },
+      { q: 'Кому Сесил разрешил продолжить проект реанименов для ГАЗ?', opts: ['Ангстрому Леви', 'Д. А. Синклеру', 'Роботу', 'Мистеру Хайлзу'], a: 1 },
+      { q: 'Что происходит с Амандой при превращениях в Девушку-монстра?', opts: ['Она молодеет', 'Она стареет', 'Она теряет память', 'Она лишается голоса'], a: 0 },
+      { q: 'Кто приходится родным братом Дупли-Кейт?', opts: ['Рекс Сплоуд', 'Чёрный Самсон', 'Мульти-Пол', 'Пуленепробиваемый'], a: 2 },
+      { q: 'Зачем Ангстром Леви собрал множество своих двойников у Маулеров?', opts: ['Уничтожить Землю', 'Вернуть им силы', 'Сменить себе тело', 'Объединить их знания'], a: 3 },
+      { q: 'Кто забрал преступную империю Машиноголового после его ареста?', opts: ['Изотоп', 'Титан', 'Комодо', 'Драгон'], a: 1 }
     ],
     2: [
-      { q: 'Как зовут отца Марка (Омни-Мэна) в обычной жизни?', opts: ['Трэгг Грейсон', 'Нолан Грейсон', 'Аллен Грейсон', 'Конквест'], a: 1 },
-      { q: 'Кем работает Аллен Инопланетянин в Коалиции Планет?', opts: ['Оценщиком угроз и защитников планет', 'Императором Вилтрума', 'Инженером GDA', 'Главой Ящериц'], a: 0 },
-      { q: 'Как зовут свирепого львоподобного воина, едва не убившего Марка у Машинхеда?', opts: ['Боевой Зверь (Battle Beast)', 'Люкан', 'Доктор Сейсмик', 'Титан'], a: 0 },
-      { q: 'Чьё ДНК использовал Руди (Робот), чтобы создать себе новое тело?', opts: ['Марка Грейсона', 'Рекса Сплоуда', 'Сесила Стедмана', 'Бессмертного'], a: 1 },
-      { q: 'Какова истинная цель миссии Омни-Мэна на Земле?', opts: ['Спасти Землю от метеорита', 'Подготовить Землю к захвату Империей Вилтрум', 'Найти камень силы', 'Сбежать от налогов'], a: 1 },
-      { q: 'На какой планете Нолан нашёл новую семью и сына Оливера?', opts: ['Тракса (Thraxa)', 'Талескрия', 'Марс', 'Криптон'], a: 0 },
-      { q: 'Какая суперспособность отличает Бессмертного (The Immortal)?', opts: ['Воскрешение после смерти и тысячелетний возраст', 'Лазеры из глаз', 'Чтение мыслей', 'Сжатие до атома'], a: 0 }
+      { q: 'Какую планету Аллен должен был проверить, когда по ошибке прилетел на Землю?', opts: ['Траксу', 'Унопу', 'Урат', 'Талескрию'], a: 2 },
+      { q: 'Где Нолан спрятал сведения о том, что может убить вилтрумитов?', opts: ['В своих романах', 'В сообщении Аллену', 'В архиве ГАЗ', 'В дневнике Дебби'], a: 0 },
+      { q: 'Как зовут мать Оливера, с которой Нолан встретился на Траксе?', opts: ['Тэлия', 'Анисса', 'Урсаал', 'Андресса'], a: 3 },
+      { q: 'Из-за какой особенности вилтрумиты уязвимы к определённым звуковым частотам?', opts: ['Зрение', 'Внутреннее ухо', 'Лёгкие', 'Сердечный ритм'], a: 1 },
+      { q: 'Какие звери с планеты с огромной гравитацией способны разорвать вилтрумита?', opts: ['Секвиды', 'Флаксанцы', 'Рагнары', 'Траксанцы'], a: 2 },
+      { q: 'Кто создал вирус «Бич», опустошивший Вилтрум?', opts: ['Таддеус', 'Крэйгг', 'Трэгг', 'Космическая Пушка'], a: 0 },
+      { q: 'Почему в комиксе Нолан получает право на трон Вилтрума?', opts: ['Он убил регента', 'Его избрала Коалиция', 'Его назначил Таддеус', 'Он сын Аргалла'], a: 3 },
+      { q: 'Чем в комиксе ослабили ядро Вилтрума перед ударом трёх вилтрумитов?', opts: ['Вирусом «Бич»', 'Лучом Космической Пушки', 'Порталом Леви', 'Бомбой Робота'], a: 1 },
+      { q: 'Кто в комиксе пробил Вилтрум насквозь вместе с Марком и Ноланом?', opts: ['Крэйгг', 'Аллен', 'Таддеус', 'Оливер'], a: 2 }
     ],
     3: [
-      { q: 'В чём главная способность злодея Ангстрома Леви?', opts: ['Открывает порталы в альтернативные измерения', 'Управляет гравитацией', 'Замораживает планеты', 'Крадёт память'], a: 0 },
-      { q: 'Как зовут жестокого старого вилтрумита с металлическим протезом руки?', opts: ['Анисса', 'Конквест (Conquest)', 'Крейгг', 'Таддеус'], a: 1 },
-      { q: 'Кто был Великим Регентом и сильнейшим правителем Империи Вилтрум?', opts: ['Трэгг (Thragg)', 'Нолан', 'Аллен', 'Рекс'], a: 0 },
-      { q: 'Какое биологическое оружие едва не истребило вилтрумитов?', opts: ['Вирус Бича (Scourge Virus)', 'Сыворотка Секвидов', 'Яд Флаксанцев', 'Пыльца Траксы'], a: 0 },
-      { q: 'Почему вторжения флаксанцев опасны, но они быстро стареют на Земле?', opts: ['В их измерении время идёт намного быстрее', 'Земной воздух их отравляет', 'Они боятся воды', 'Они зависят от солнца'], a: 0 },
-      { q: 'Какую культовую фразу Омни-Мэн кричит Марку в финале 1 сезона?', opts: ['«Что у тебя останется через 500 лет?!»', '«Я есть Вилтрум!»', '«Никогда не снимай маску!»', '«Земля слишком мала!»'], a: 0 },
-      { q: 'Кто стал носителем марсианского роя Секвидов?', opts: ['Астронавт Расс Ливингстон', 'Шеф-повар Сесила', 'Уильям Клоквелл', 'Арт Розенбаум'], a: 0 }
+      { q: 'Кто в комиксе носит костюм Неуязвимого во время отсутствия Марка?', opts: ['Зандейл Рэндольф', 'Руди Коннерс', 'Оливер Грейсон', 'Рекс Слоун'], a: 0 },
+      { q: 'Чем Рекс взорвал альтернативного Марка во время Войны Неуязвимых?', opts: ['Монетой', 'Протезом руки', 'Собственным скелетом', 'Осколком шлема'], a: 2 },
+      { q: 'Кто в комиксе убил Сесила при захвате власти над Землёй?', opts: ['Бессмертный', 'Ангстром Леви', 'Конквест', 'Робот'], a: 3 },
+      { q: 'Сколько лет прошло для семьи Марка за его отсутствие в арке Reboot?', opts: ['Три года', 'Пять лет', 'Десять лет', 'Двенадцать лет'], a: 1 },
+      { q: 'Как зовут дочь Евы и Марка в комиксе?', opts: ['Терра', 'Андресса', 'Анисса', 'Урсаал'], a: 0 },
+      { q: 'Кто в комиксе приходится сестрой-близнецом Онаану, сыну Трэгга?', opts: ['Терра', 'Анисса', 'Урсаал', 'Тэлия'], a: 2 },
+      { q: 'Почему Боевой Зверь сам ранил себя перед продолжением дуэли с Трэггом?', opts: ['Снял проклятие', 'Уравнял их ранения', 'Обманул Коалицию', 'Активировал броню'], a: 1 },
+      { q: 'Где в комиксе закончился последний поединок Марка с Трэггом?', opts: ['На Траксе', 'В руинах Вилтрума', 'На Луне', 'В Солнце'], a: 3 },
+      { q: 'Что в комиксе помогает Марку ненадолго выдержать жар Солнца в финальной битве?', opts: ['Броня Робота', 'Сыворотка Аллена', 'Щит Евы', 'Костюм Арта'], a: 0 },
+      { q: 'Чей мозг Марк оставляет в живых как советника Бессмертного в финале комикса?', opts: ['Синклера', 'Робота', 'Сесила', 'Ангстрома Леви'], a: 1 }
     ]
   };
 
@@ -3196,12 +3361,14 @@ html, body {
 
   function hideDanilQuiz() {
     danilQuiz.active = false;
+    hudTop.classList.remove('quiz');
     const hud = document.getElementById('danilQuizHud');
     if (hud) hud.classList.remove('visible');
   }
 
   function startDanilQuiz() {
     danilQuiz.active = true;
+    hudTop.classList.add('quiz');
     danilQuiz.stage = 1;
     danilQuiz.stageHits = 0;
     danilQuiz.usedIdx = { 1: [], 2: [], 3: [] };
@@ -3239,6 +3406,7 @@ html, body {
     danilQuiz.curQ = { q: rawQ.q, opts: indexed };
     danilQuiz.maxTimer = st === 1 ? 18 : (st === 2 ? 14 : 10);
     danilQuiz.timer = danilQuiz.maxTimer;
+    danilQuiz.lastTicks = -1;
 
     const stageTitles = {
       1: '🦸 ЛАРП-ВИКТОРИНА • СТАДИЯ 1/3 (ЗЕМЛЯ)',
@@ -3261,14 +3429,17 @@ html, body {
     updateDanilQuizTimerUI();
   }
 
+  const quizClock = document.getElementById('dqTimerPill');
+  const quizBar = document.getElementById('dqTimerFill');
   function updateDanilQuizTimerUI() {
     if (!danilQuiz.active) return;
-    const tp = document.getElementById('dqTimerPill');
-    const tf = document.getElementById('dqTimerFill');
-    const sec = Math.max(0, Math.ceil(danilQuiz.timer));
-    tp.textContent = `⏱️ ${sec}с`;
-    tp.classList.toggle('urgent', danilQuiz.timer <= 4);
-    tf.style.width = `${clamp((danilQuiz.timer / Math.max(1, danilQuiz.maxTimer)) * 100, 0, 100)}%`;
+    const ticks = Math.max(0, Math.ceil(danilQuiz.timer * 10));
+    if (ticks === danilQuiz.lastTicks) return;
+    danilQuiz.lastTicks = ticks;
+    const sec = Math.ceil(ticks / 10);
+    setHudText('quizSeconds', quizClock, `⏱️ ${sec}с`);
+    setHudClass('quizUrgent', quizClock, 'urgent', sec <= 4);
+    quizBar.style.transform = `scaleX(${ticks / (10 * danilQuiz.maxTimer)})`;
   }
 
   function answerDanilQuestion(optIdx, btnEl) {
@@ -3444,8 +3615,9 @@ html, body {
     player.comboTimer = sock.comboBonus ? baseDur * 1.4 : baseDur;
   }
 
-  // 5.2 Hard Performance Caps for 60 FPS on budget smartphones
-  const MAX_PARTICLES = 60;
+  // Only decorative effects scale down. Currency, enemy attacks and warning
+  // indicators have identical limits in both modes.
+  const particleLimit = () => isLowPower() ? 24 : 60;
   const MAX_TRAILS = 28;
   const MAX_FLOAT_TEXTS = 15;
   const MAX_FLOOR_COINS = 45;
@@ -3485,11 +3657,11 @@ html, body {
   }
 
   function addBurst(x, y, color, count = 10, speed = 150) {
-    const spawn = Math.min(count, 12);
+    const spawn = Math.min(count, isLowPower() ? 5 : 12);
+    const limit = particleLimit();
+    const excess = world.particles.length + spawn - limit;
+    if (excess > 0) world.particles.splice(0, excess);
     for (let i = 0; i < spawn; i++) {
-      if (world.particles.length >= MAX_PARTICLES) {
-        world.particles.shift();
-      }
       const a = Math.random() * Math.PI * 2;
       const s = 30 + Math.random() * speed;
       world.particles.push({
@@ -3578,6 +3750,76 @@ html, body {
     return !!b && (b.id === 'danil' || b.id === 'tamasek' || b.id === 'murzik' || b.id === 'alsyn');
   }
 
+  const TAIMASOV_CHANCES = 5;
+
+  // A volley locks onto visible floor markers. One volley can cost only one chance.
+  function tickTaimasov(b, dt) {
+    b.attackCd -= dt;
+    if (b.move === 'recover') {
+      if (b.attackCd > 0) return;
+      b.move = 'press';
+      b.damageLeft = 500;
+      b.attackCd = 1.15 - .17 * b.phase;
+      b.speechTimer = 0;
+      return;
+    }
+    if (b.move === 'press') {
+      b.facing = Math.atan2(player.y - b.y, player.x - b.x);
+      if (dist(player.x, player.y, b.x, b.y) > 60) {
+        const step = (185 + 32 * b.phase) * (b.chilled > 0 ? .65 : 1) * dt;
+        b.x += Math.cos(b.facing) * step;
+        b.y += Math.sin(b.facing) * step;
+        resolveWallCollisions(b, b.r);
+      }
+      if (b.attackCd > 0) return;
+      b.move = 'volley';
+      b.attackCd = b.windup = [0, .96, .82, .70][b.phase];
+      b.range = 72 + 9 * b.phase;
+      b.targets = [{ x: player.x, y: player.y }];
+      const direction = b.facing + (++b.attackIndex % 2 ? Math.PI / 2 : 0);
+      for (let i = 1; i < b.phase; i++) {
+        const offset = (i === 1 ? 1 : -1) * b.range * 1.65;
+        b.targets.push({
+          x: player.x + offset * Math.cos(direction),
+          y: player.y + offset * Math.sin(direction)
+        });
+      }
+      b.speech = 'УДАР!';
+      b.speechTimer = b.windup;
+      AudioEngine.whistle();
+      return;
+    }
+    if (b.attackCd > 0) return;
+
+    let hit = false;
+    for (const target of b.targets) {
+      if (dist(player.x, player.y, target.x, target.y) <= b.range) hit = true;
+      world.rings.push({ x: target.x, y: target.y, r: 8, maxR: b.range, color: '#fc7358', life: .32, maxLife: .32 });
+      addBurst(target.x, target.y, '#ffbe3c', 8, 160);
+    }
+    AudioEngine.bossHit();
+    cam.shake = 8;
+    if (hit && player.dashActive <= 0) {
+      b.chances--;
+      hurtPlayer(90 + b.phase * 20);
+      if (!b.chances) {
+        S.currentMap = 'dorm3';
+        buildWorld('dorm3');
+        saveGame();
+        openDialog('tamasek', 'ТАЙМАСОВ • МАТЧ ОКОНЧЕН',
+          'Пропустил пять ударов! Возвращайся в 320-ю на реванш. Уходи из красных кругов и бей, пока я перевожу дух.');
+        return;
+      }
+      addFloatText(player.x, player.y - 68, 'Осталось шансов ' + b.chances, '#fca5a5', 16);
+    }
+    b.move = 'recover';
+    b.attackCd = 1.65 - .16 * b.phase;
+    b.damageLeft = 5800;
+    b.speech = 'НАДО ОТДЫШАТЬСЯ...';
+    b.speechTimer = b.attackCd;
+    updateHud();
+  }
+
   function checkBossPhaseTransition(b) {
     if (!b || b.hp <= 0 || !bossHasStages(b)) return;
     const ratio = b.hp / Math.max(1, b.maxHp);
@@ -3594,21 +3836,25 @@ html, body {
       addBurst(b.x, b.y, col, 28, 220);
       world.rings.push({ x: b.x, y: b.y, r: 14, maxR: 185, color: col, life: 0.55, maxLife: 0.55 });
       const lines2 = {
-        tamasek: 'СТАДИЯ 2! НЕЕЕЕЕТ, УСКОРЕНИЕ!',
+        tamasek: 'ТЕПЕРЬ БЬЮ С ЛЁТА!',
         murzik: 'СТАДИЯ 2! КОГТИ НАГОТОВЕ! МЯУ!',
         alsyn: 'СТАДИЯ 2! ЭНЕРГОЩИТ И ВОЛНЫ!',
         danil: 'СТАДИЯ 2! ИСПЫТАНИЕ ВИЛТРУМА!'
       };
       const lines3 = {
-        tamasek: 'ЯРОСТЬ 3/3! Я НЕ СДАМСЯ ТАК ПРОСТО!',
+        tamasek: 'ОВЕРТАЙМ!',
         murzik: 'ЯРОСТЬ 3/3! КОШАЧЬЯ ЯРОСТЬ!',
         alsyn: 'ЯРОСТЬ 3/3! ПОЛНАЯ ПЕРЕГРУЗКА АЛСЫНА!',
         danil: 'ЯРОСТЬ 3/3! ФИНАЛ НЕУЯЗВИМОГО!'
       };
       b.speech = (targetPhase === 2 ? lines2[b.id] : lines3[b.id]) || (targetPhase === 2 ? 'СТАДИЯ 2! УДАРНАЯ ВОЛНА!' : 'СТАДИЯ 3 — ЯРОСТЬ!');
       b.speechTimer = 2.6;
-      showToast(targetPhase === 2 ? `⚡ ${b.name}: СТАДИЯ 2/3! Остерегайся ударных волн!` : `🔥 ${b.name}: СТАДИЯ 3/3 (ЯРОСТЬ)! Рывки и призыв помощников!`);
-      if (targetPhase === 3) {
+      if (b.id === 'tamasek') {
+        showToast(targetPhase === 2 ? '⚽ Второй тайм! Уходи из круга до удара.' : '🔥 Овертайм! Больше мячей, меньше времени на отход.');
+      } else {
+        showToast(targetPhase === 2 ? `⚡ ${b.name}: СТАДИЯ 2/3! Остерегайся ударных волн!` : `🔥 ${b.name}: СТАДИЯ 3/3 (ЯРОСТЬ)! Рывки и призыв помощников!`);
+      }
+      if (targetPhase === 3 && b.id !== 'tamasek') {
         spawnBossMinions(b, 2);
         b.summonCd = 9.0;
       }
@@ -3644,9 +3890,13 @@ html, body {
       } else {
         finalDmg *= 0.16;
       }
-      if (b.id === 'tamasek' && (Math.random() < 0.35 || b.speechTimer <= 0)) {
-        b.speech = b.hp < b.maxHp * 0.4 ? 'СДАЮСЬ!' : 'НЕЕЕЕЕЕЕТ!';
-        b.speechTimer = 2.0;
+      if (b.id === 'tamasek') {
+        // Even a maxed helicopter combo must survive several volleys.
+        if (b.damageLeft <= 0) return;
+        if (b.move !== 'recover') finalDmg *= .1;
+        finalDmg = Math.min(finalDmg, b.damageLeft);
+        b.damageLeft -= finalDmg;
+        if (!b.damageLeft) updateHud();
       }
     }
 
@@ -3656,9 +3906,11 @@ html, body {
       addFloatText(b.x, b.y - 48, '🛡️ ЩИТ АЛСЫНА (-70%)', '#22d3ee', 13);
     }
 
-    // Danil LARP Boss: direct sock hits deal light chip damage; Quiz answers deal the massive blows!
+    // A sock can soften Danil, but only a correct answer can clear a quiz stage.
     if (b.id === 'danil') {
-      finalDmg *= 0.28;
+      const floor = Math.floor(b.maxHp * (b.phase === 1 ? .666 : b.phase === 2 ? .333 : 0)) + 1;
+      finalDmg = Math.min(finalDmg * .28, b.hp - floor);
+      if (finalDmg <= 0) return;
     }
 
     // Dorm 3 boss: bonus from behind!
@@ -3673,7 +3925,7 @@ html, body {
       }
     }
 
-    if (isPolish && sock.stun) {
+    if (isPolish && sock.stun && b.id !== 'tamasek') {
       b.stun = Math.max(b.stun, 1.3);
     }
 
@@ -3725,7 +3977,7 @@ html, body {
       updateHud();
       openDialog('murzik', 'СТАДИЯ 2/3 • МУРЗИК (МУРАТШИН)',
         `«Таймасов сдулся, но комната 320 не сдаётся! (+${fmtNum(reward)} 🪙, броня подлатана +30%). Теперь сразись со мной — берегись кошачьих прыжков и когтей!»`,
-        () => {
+        () => playScene('murzik', () => {
           world.room320Stage = 2;
           spawnBoss('murzik', 'Мурзик (2/3 • Муратшин)', 620, 320, 26000, 6500);
           if (world.boss) {
@@ -3734,7 +3986,7 @@ html, body {
           }
           AudioEngine.claw();
           updateHud();
-        }
+        })
       );
       return;
     }
@@ -3746,7 +3998,7 @@ html, body {
       updateHud();
       openDialog('alsyn', 'СТАДИЯ 3/3 • АЛСЫН (ФИНАЛ 320-Й)',
         `«Мурзик повержен! (+${fmtNum(reward)} 🪙, броня подлатана +35%). Я — Алсын, последний страж комнаты 320! Мои энергощиты и ударные волны сотрут тебя в пыль!»`,
-        () => {
+        () => playScene('alsyn', () => {
           world.room320Stage = 3;
           spawnBoss('alsyn', 'Алсын (3/3 • Финал 320)', 620, 320, 34000, 15000);
           if (world.boss) {
@@ -3755,7 +4007,7 @@ html, body {
           }
           AudioEngine.shield();
           updateHud();
-        }
+        })
       );
       return;
     }
@@ -3774,9 +4026,8 @@ html, body {
       if (!S.ownedTrails.includes('secret')) { S.ownedTrails.push('secret'); S.trail = 'secret'; rewards.push('✨ Секретный шлейф'); }
       if (!S.ownedArmors.includes('secret_armor')) {
         S.ownedArmors.push('secret_armor');
-        S.armor = 'secret_armor';
         S.armorLevels['secret_armor'] = Math.max(1, S.armorLevels['secret_armor'] || 1);
-        S.armorHp = getArmorStats(ARMORS.find(a => a.id === 'secret_armor')).maxHp;
+        equipArmor(ARMORS.find(a => a.id === 'secret_armor'));
         rewards.push('🛡️ Секретная броня');
       }
       // 3. Free +1 Armor Temper Level!
@@ -3843,10 +4094,9 @@ html, body {
       }
       if (!S.ownedArmors.includes('invincible_armor')) {
         S.ownedArmors.push('invincible_armor');
-        S.armor = 'invincible_armor';
         S.armorLevels['invincible_armor'] = Math.max(1, S.armorLevels['invincible_armor'] || 1);
-        S.armorHp = getArmorStats(ARMORS.find(a => a.id === 'invincible_armor')).maxHp;
-        rewards.push('🛡️ Броня Неуязвимого (1100 прочн.)');
+        equipArmor(ARMORS.find(a => a.id === 'invincible_armor'));
+        rewards.push('🛡️ Броня Неуязвимого (420 прочн.)');
       } else {
         S.armorHp = getArmorStats().maxHp;
       }
@@ -3873,6 +4123,12 @@ html, body {
     if (firstKill) S.defeatedBosses.push(world.mapId);
 
     const dropNotes = [];
+    const defeatedMap = MAPS.find(m => m.id === world.mapId);
+    const rewardSockId = defeatedMap && defeatedMap.sockDrop;
+    if (rewardSockId && !S.ownedSocks.includes(rewardSockId)) {
+      S.ownedSocks.push(rewardSockId);
+      dropNotes.push('🧦 ' + SOCKS.find(item => item.id === rewardSockId).name);
+    }
     if ((world.mapId === 'school' || world.mapId === 'banya') && !S.ownedArtifacts.includes('curd_chunk')) {
       S.ownedArtifacts.push('curd_chunk');
       S.equippedArtifacts.push('curd_chunk');
@@ -3906,8 +4162,7 @@ html, body {
       if (!S.ownedArmors.includes('mukhametovich_armor')) {
         S.ownedArmors.push('mukhametovich_armor');
         if (checkGearReq(ARMORS.find(a => a.id === 'mukhametovich_armor')).ok) {
-          S.armor = 'mukhametovich_armor';
-          S.armorHp = getArmorStats(ARMORS.find(a => a.id === 'mukhametovich_armor')).maxHp;
+          equipArmor(ARMORS.find(a => a.id === 'mukhametovich_armor'));
         }
         dropNotes.push('🛡️ Броня Мухаметовича');
       }
@@ -3925,7 +4180,7 @@ html, body {
       }
     }
 
-    const bossPortrait = b.id;
+    const bossPortrait = b.id === 'double' ? 'sabir' : b.id;
     const bossTitle = b.name;
     const defeatedSabir = world.mapId === 'mk';
     world.boss = null;
@@ -3933,15 +4188,23 @@ html, body {
     updateHud();
 
     let extraTxt = dropNotes.length ? '\nПолучен лут: ' + dropNotes.join(', ') + '!' : '';
+    if (b.id === 'double' && firstKill) {
+      extraTxt += '\nСабир снимает вторую семёрку с рукава. «Ладно, Нурик. На этот раз этаж мою я».';
+    }
+    const nextMap = MAPS.find(m => m.optional && m.unlockBoss === world.mapId);
+    if (firstKill && nextMap) {
+      extraTxt += '\n' + nextMap.icon + ' На карте тебя ждёт «' + nextMap.name + '».';
+    }
     if (world.mapId === 'school' && isHeroUnlocked(1)) {
       extraTxt += '\n🦸 В меню «Герои» открыт Ярик (№2)!';
     }
-    if (allMainBossesDone()) {
+    if (!rewardSockId && allMainBossesDone()) {
       extraTxt += '\n🚪 СЕКРЕТНАЯ КОМНАТА 320 на 3-м этаже Общежития ОТКРЫТА! Внутри ждёт 3-стадийный босс-раш: Таймасов → Мурзик → Алсын!';
     }
     openDialog(bossPortrait, bossTitle + ' — ОТШЛИФОВАН!',
       `Миссия выполнена! Босс сверкает как зеркало! Награда: +${fmtNum(reward)} 🪙 и +${bossXp} XP.${extraTxt}`,
-      defeatedSabir ? () => openCredits(true, '🏆 САБИР ПОВЕРЖЕН! ТЫ — ЛЕГЕНДА ШЛЕЙФА!') : null
+      defeatedSabir ? () => openCredits(true, '🏆 ПЕРВАЯ ГЛАВА ПРОЙДЕНА! ДАЛЬШЕ — ШЛИФОВАННЫЙ АД') :
+        b.id === 'double' && firstKill ? () => openCredits(true, '🃏 СМАКАЕВО • РЕВАНШ НУРИКА!') : null
     );
   }
 
@@ -4436,10 +4699,10 @@ html, body {
       ]
     }
   ];
-  const hidingPlaces = pairs.flatMap(pair => {
+  const hidingPlaces = [].concat(...pairs.map(pair => {
     const sock = SOCKS.find(item => item.id === pair.id);
     return pair.pieces.filter(piece => piece.map).map(piece => ({ ...piece, color: sock.color }));
-  });
+  }));
 
   function unlockPairs() {
     for (const pair of pairs) {
@@ -4456,7 +4719,7 @@ html, body {
     if (S.foundSocks.includes(key)) return;
     S.foundSocks.push(key);
     AudioEngine.legendary();
-    const message = orders[S.ordersDone]?.done()
+    const message = orders[S.ordersDone] && orders[S.ordersDone].done()
       ? 'Носок найден! Вернись к Нурику за наградой.'
       : 'Носок найден! Загляни в журнал коллекции.';
     showToast(message);
@@ -4667,6 +4930,7 @@ html, body {
 
   function openShop() {
     AudioEngine.unlock();
+    if (!S.seenScenes.includes('tuz')) return playScene('tuz', openShop);
     AudioEngine.blip();
     closeAllModals('shopModal');
     document.getElementById('shopTuzPortrait').innerHTML = makePortrait('tuz');
@@ -4679,13 +4943,69 @@ html, body {
     if (sc) sc.scrollTop = 0;
   }
 
+  function clearShopNotice() {
+    const receipt = document.querySelector('#shopModal .shop-receipt');
+    if (receipt) receipt.remove();
+  }
+
+  function shopNotice(message, success = false) {
+    const dealer = document.querySelector('#shopModal .shop-dealer');
+    clearShopNotice();
+    const receipt = document.createElement('div');
+    receipt.className = 'shop-receipt' + (success ? ' success' : '');
+    receipt.setAttribute('role', 'status');
+    receipt.textContent = message;
+    dealer.appendChild(receipt);
+    setTimeout(() => receipt.remove(), 1800);
+  }
+
+  function buyShopItem(card, cost, label, grant, sound = 'buy') {
+    const grid = document.getElementById('shopGrid');
+    const index = Array.prototype.indexOf.call(grid.children, card);
+    // A rapid second tap may target a card replaced after the first transaction.
+    if (index < 0 || !Number.isSafeInteger(cost) || cost < 0) return;
+    if (S.coins < cost) {
+      shopNotice('Не хватает ' + fmtNum(cost - S.coins) + ' 🪙');
+      return;
+    }
+    S.coins -= cost;
+    grant();
+    saveGame();
+    updateHud();
+    renderShopTab();
+    grid.children[index].classList.add('just-bought');
+    shopNotice(`✓ ${label} · −${cost.toLocaleString('ru-RU')} 🪙`, true);
+    AudioEngine[sound]();
+    haptic(sound === 'levelUp');
+  }
+
+  function selectGear(card, item, inventory, equip) {
+    const req = checkGearReq(item);
+    if (!req.ok) return shopNotice('🔒 Нужно: ' + req.reason);
+    if (inventory.includes(item.id)) {
+      equip();
+      AudioEngine.blip();
+      saveGame();
+      updateHud();
+      renderShopTab();
+      return;
+    }
+    if (item.dropOnly) return shopNotice(item.dropHint);
+    buyShopItem(card, item.price, item.name, () => {
+      inventory.push(item.id);
+      equip();
+    });
+  }
+
   function renderShopTab() {
+    clearShopNotice();
     document.getElementById('shopCoins').textContent = fmtNum(S.coins);
     const grid = document.getElementById('shopGrid');
     grid.innerHTML = '';
 
     if (activeShopTab === 'socks') {
       const sockEmoji = {
+        magma: '🌋', halo: '🪽',
         adidas: '🏁', duck: '🦆', dragon: '🐉', cyber: '🤖', galaxy: '🌌',
         royal_gold: '👑', diamond: '💎', ice: '❄️', champion320: '🏆', invincible: '⚡'
       };
@@ -4718,12 +5038,7 @@ html, body {
           </button>`;
         card.querySelector('button').onclick = () => {
           if (eq) return;
-          if (!req.ok) { showToast('🔒 Нужно: ' + req.reason); return; }
-          if (owned) { S.sock = item.id; AudioEngine.blip(); showToast('🧦 Надет скин: ' + item.name); }
-          else if (!item.dropOnly && S.coins >= item.price) { S.coins -= item.price; S.ownedSocks.push(item.id); S.sock = item.id; AudioEngine.buy(); showToast('🧦 Куплен скин: ' + item.name); }
-          else if (!item.dropOnly) { showToast('Мало шлейфмонеток!'); return; }
-          else return;
-          saveGame(); updateHud(); renderShopTab();
+          selectGear(card, item, S.ownedSocks, () => { S.sock = item.id; });
         };
         grid.appendChild(card);
       });
@@ -4747,13 +5062,7 @@ html, body {
           </button>`;
         card.querySelector('button').onclick = () => {
           if (eq) return;
-          if (!req.ok) { showToast('🔒 Нужно: ' + req.reason); return; }
-          if (owned) { S.trail = item.id; AudioEngine.blip(); }
-          else if (!item.dropOnly && S.coins >= item.price) {
-            S.coins -= item.price; S.ownedTrails.push(item.id); S.trail = item.id;
-            AudioEngine.buy(); showToast('✨ Открыт: ' + item.name);
-          } else return;
-          saveGame(); updateHud(); renderShopTab();
+          selectGear(card, item, S.ownedTrails, () => { S.trail = item.id; });
         };
         grid.appendChild(card);
       });
@@ -4773,9 +5082,8 @@ html, body {
             ${maxed ? '★ МАКСИМУМ' : 'УЛУЧШИТЬ • ' + fmtNum(cost) + ' 🪙'}
           </button>`;
         card.querySelector('button').onclick = () => {
-          if (maxed || S.coins < cost) return;
-          S.coins -= cost; S.skills[sk.id] = lvl + 1;
-          AudioEngine.buy(); saveGame(); updateHud(); renderShopTab();
+          if (maxed) return;
+          buyShopItem(card, cost, sk.name + ' · ур. ' + (lvl + 1), () => { S.skills[sk.id] = lvl + 1; });
         };
         grid.appendChild(card);
       });
@@ -4786,7 +5094,7 @@ html, body {
         const req = checkGearReq(a);
         const stats = getArmorStats(a);
         const maxed = stats.lvl >= 5;
-        const canTemper = owned && !maxed && S.coins >= stats.upgradeCost;
+        const canTemper = owned && req.ok && !maxed && S.coins >= stats.upgradeCost;
         const card = document.createElement('div');
         card.className = 'item-card' + (eq ? ' equipped' : '') + ((!owned && a.dropOnly) || !req.ok ? ' locked-drop' : '');
         card.innerHTML = `
@@ -4798,7 +5106,7 @@ html, body {
             </div>
           </div>
           <div class="badge-row">
-            <span class="tag drop">❤️ Прочность: ${stats.maxHp}</span>
+            <span class="tag drop">❤️ Прочность: ${owned ? Math.ceil(armorDurability(a.id, stats.maxHp)) + '/' : ''}${stats.maxHp}</span>
             <span class="tag">🛡️ Блок урона: -${Math.round(stats.dmgResist * 100)}%</span>
             ${a.antiStun ? '<span class="tag boss-ok">✨ Иммун к стану</span>' : ''}
             ${a.regen ? `<span class="tag boss-ok">💚 Реген +${a.regen}/с</span>` : ''}
@@ -4811,36 +5119,18 @@ html, body {
           </div>`;
         card.querySelector('.eq-btn').onclick = () => {
           if (eq) return;
-          if (!req.ok) { showToast('🔒 Нужно: ' + req.reason); return; }
-          if (owned) {
-            S.armor = a.id;
-            S.armorHp = getArmorStats(a).maxHp;
-            AudioEngine.blip();
-            showToast('🛡️ Надет доспех: ' + a.name);
-          } else if (!a.dropOnly && S.coins >= a.price) {
-            S.coins -= a.price;
-            S.ownedArmors.push(a.id);
-            S.armorLevels[a.id] = 1;
-            S.armor = a.id;
-            S.armorHp = getArmorStats(a).maxHp;
-            AudioEngine.buy();
-            showToast('🛡️ Куплен доспех: ' + a.name);
-          } else return;
-          saveGame(); updateHud(); renderShopTab();
+          selectGear(card, a, S.ownedArmors, () => equipArmor(a));
         };
         const tBtn = card.querySelector('.temper-btn');
         if (tBtn) {
           tBtn.onclick = () => {
             if (!owned || maxed) return;
-            if (S.coins < stats.upgradeCost) { showToast('Не хватает шлейфмонеток для закалки!'); return; }
-            S.coins -= stats.upgradeCost;
-            S.armorLevels[a.id] = stats.lvl + 1;
-            const newStats = getArmorStats(a);
-            if (S.armor === a.id) S.armorHp = newStats.maxHp;
-            AudioEngine.levelUp();
-            haptic(true);
-            showToast(`🔨 ${a.name} закалена до Ур. ${newStats.lvl}/5! Прочность: ${newStats.maxHp}, блок -${Math.round(newStats.dmgResist * 100)}%`);
-            saveGame(); updateHud(); renderShopTab();
+            if (!req.ok) return shopNotice('🔒 Нужно: ' + req.reason);
+            buyShopItem(card, stats.upgradeCost, 'Закалка · ур. ' + (stats.lvl + 1), () => {
+              S.armorLevels[a.id] = stats.lvl + 1;
+              if (S.armor === a.id) S.armorHp = getArmorStats(a).maxHp;
+              else delete S.storedArmorHp[a.id]; // Tempering also repairs stored pieces.
+            }, 'levelUp');
           };
         }
         grid.appendChild(card);
@@ -4890,13 +5180,7 @@ html, body {
           </button>`;
         card.querySelector('button').onclick = () => {
           if (eq) return;
-          if (!req.ok) { showToast('🔒 Нужно: ' + req.reason); return; }
-          if (owned) { S.pet = p.id; AudioEngine.blip(); }
-          else if (!p.dropOnly && S.coins >= p.price) {
-            S.coins -= p.price; S.ownedPets.push(p.id); S.pet = p.id;
-            AudioEngine.buy(); showToast(p.icon + ' Пэт присоединился: ' + p.name);
-          } else return;
-          saveGame(); updateHud(); renderShopTab();
+          selectGear(card, p, S.ownedPets, () => { S.pet = p.id; });
         };
         grid.appendChild(card);
       });
@@ -4915,8 +5199,7 @@ html, body {
           ${S.cutlets > 0 ? '<button class="item-btn active" id="eatCutlet">СЪЕСТЬ</button>' : ''}
         </div>`;
       c1.querySelector('#buyCutlet').onclick = () => {
-        if (S.coins < cutletPrice) return;
-        S.coins -= cutletPrice; S.cutlets += 1; AudioEngine.buy(); saveGame(); updateHud(); renderShopTab();
+        buyShopItem(c1, cutletPrice, 'Рыбная котлета', () => { S.cutlets++; });
       };
       if (c1.querySelector('#eatCutlet')) {
         c1.querySelector('#eatCutlet').onclick = () => { useCutlet(); renderShopTab(); };
@@ -4939,15 +5222,12 @@ html, body {
         </button>`;
       c2.querySelector('button').onclick = () => {
         if (boughtProp) return;
-        if (!propReq.ok) { showToast('🔒 Нужно: ' + propReq.reason); return; }
-        if (S.coins < propPrice) { showToast('Нужно 25 000 шлейфмонеток!'); return; }
-        S.coins -= propPrice;
-        S.magicImpregnationBought = true;
-        if (!S.ownedTrails.includes('chinese')) S.ownedTrails.push('chinese');
-        S.trail = 'chinese';
-        AudioEngine.legendary();
-        showToast('🐉 Волшебная пропитка сработала! Открыт «Китайский» шлейф!');
-        saveGame(); updateHud(); renderShopTab();
+        if (!propReq.ok) return shopNotice('🔒 Нужно: ' + propReq.reason);
+        buyShopItem(c2, propPrice, 'Шлейф «Китайский»', () => {
+          S.magicImpregnationBought = true;
+          S.ownedTrails.push('chinese');
+          S.trail = 'chinese';
+        }, 'legendary');
       };
       grid.appendChild(c2);
 
@@ -4967,10 +5247,8 @@ html, body {
           ${aStats.maxHp === 0 ? 'НЕТ БРОНИ' : (!needRepair ? '✓ БРОНЯ ЦЕЛА' : 'ПОЧИНИТЬ • ' + fmtNum(repCost) + ' 🪙')}
         </button>`;
       c3.querySelector('button').onclick = () => {
-        if (!needRepair || S.coins < repCost) return;
-        S.coins -= repCost; S.armorHp = aStats.maxHp;
-        AudioEngine.buy(); showToast('🛡️ Броня полностью восстановлена!');
-        saveGame(); updateHud(); renderShopTab();
+        if (!needRepair) return;
+        buyShopItem(c3, repCost, 'Броня восстановлена', () => { S.armorHp = aStats.maxHp; });
       };
       grid.appendChild(c3);
     }
@@ -5045,11 +5323,12 @@ html, body {
           openMapModal();
           return;
         }
-        S.currentMap = m.id;
-        buildWorld(m.id);
-        saveGame();
-        document.getElementById('mapModal').classList.remove('open');
-        showToast(`${m.icon} Локация: ${m.name}`);
+        playScene(m.bossId, () => {
+          S.currentMap = m.id;
+          buildWorld(m.id);
+          saveGame();
+          showToast(m.icon + ' ' + m.name);
+        });
       };
       grid.appendChild(card);
     });
@@ -5063,11 +5342,11 @@ html, body {
         <div style="font-weight:900;font-size:15px;color:#fde047">🦸 ЛАРП-Арена • Босс Данил («Неуязвимый»)</div>
         <span class="tag ${S.danilWins > 0 ? 'boss-ok' : 'boss-live'}">${S.danilWins > 0 ? '✓ Побеждён (' + S.danilWins + 'x)' : '⚡ 3 стадии викторины'}</span>
       </div>
-      <div class="item-sub">Особая дуэль по комиксу и сериалу <b>«Неуязвимый»</b>: 3 стадии (Земля → Вилтрум → Финал) с вопросами на время и уклонением от энерговолн Данила!</div>
+      <div class="item-sub">Уворачивайся от волн Данила и отвечай на вопросы о Земле, Вилтруме и финале <b>«Неуязвимого»</b>. Осторожно, есть спойлеры к комиксу!</div>
       <div class="badge-row">
         <span class="tag drop">🧦 Неуязвимый пропитанный носок</span>
-        <span class="tag drop">⚡ Молниеносный шлейф x6</span>
-        <span class="tag drop">🛡️ Броня Неуязвимого (1100)</span>
+        <span class="tag drop">⚡ Молниеносный шлейф ×2,8</span>
+        <span class="tag drop">🛡️ Броня Неуязвимого (420)</span>
       </div>
       <button class="item-btn ${isDanilCur ? 'active' : 'buy'}">${isDanilCur ? '📍 ТЫ НА ЛАРП-АРЕНЕ' : '⚡ ВЫЗВАТЬ ДАНИЛА НА ЛАРП-АРЕНУ!'}</button>`;
     dCard.querySelector('button').onclick = () => {
@@ -5075,13 +5354,13 @@ html, body {
       document.getElementById('mapModal').classList.remove('open');
       openDialog('danil', 'ДАНИЛ • ЛАРП-АРЕНА «НЕУЯЗВИМЫЙ»',
         '«Йоу! Я — Данил! Хочешь легендарную Броню Неуязвимого и ультимативно-пропитанный носок? Пройди 3 стадии викторины по «Неуязвимому» и уворачивайся от моих волн Вилтрума!»',
-        () => buildWorld('danil_arena')
+        () => playScene('danil', () => buildWorld('danil_arena'))
       );
     };
     grid.appendChild(dCard);
 
     // Secret room 320 3-stage boss rush card
-    const doneCount = S.defeatedBosses.length;
+    const doneCount = mainBossCount();
     const ready320 = allMainBossesDone();
     const sCard = document.createElement('div');
     sCard.className = 'map-card secret';
@@ -5107,6 +5386,7 @@ html, body {
     HEROES.forEach((h, idx) => {
       const unlocked = isHeroUnlocked(idx);
       const selected = activeHero.id === h.id;
+      const storyLocked = world.mapId === 'smakaevo' && !selected;
       const card = document.createElement('div');
       card.className = 'hero-card' + (selected ? ' equipped' : '') + (!unlocked ? ' locked-hero' : '');
       card.innerHTML = `
@@ -5127,11 +5407,11 @@ html, body {
           <span class="tag drop">🪙 Монеты +${Math.round((h.coinMult - 1) * 100)}%</span>
         </div>
         ${!unlocked ? `<div class="tag lock" style="margin-top:2px">🔒 Условие: ${h.reqText}</div>` : ''}
-        <button class="item-btn ${selected ? 'active' : (unlocked ? 'equip' : 'disabled')}">
-          ${selected ? '✓ ИГРАЕШЬ ЗА ЭТОГО ГЕРОЯ' : (unlocked ? 'ВЫБРАТЬ ГЕРОЯ ' + h.badge : '🔒 ОТКРЫВАЕТСЯ ПО ОЧЕРЕДИ')}
+        <button class="item-btn ${selected ? 'active' : (unlocked && !storyLocked ? 'equip' : 'disabled')}" ${storyLocked ? 'disabled' : ''}>
+          ${selected ? '✓ ИГРАЕШЬ ЗА ЭТОГО ГЕРОЯ' : storyLocked ? 'В СМАКАЕВО ИГРАЕШЬ ЗА НУРИКА' : (unlocked ? 'ВЫБРАТЬ ГЕРОЯ ' + h.badge : '🔒 ОТКРЫВАЕТСЯ ПО ОЧЕРЕДИ')}
         </button>`;
       card.querySelector('button').onclick = () => {
-        if (!unlocked || selected) return;
+        if (!unlocked || selected || storyLocked) return;
         S.hero = h.id;
         AudioEngine.legendary();
         haptic(false);
@@ -5157,6 +5437,14 @@ html, body {
 
   // ===== SETTINGS & ROOM 320 CONTINUATION JOURNAL MODAL =====
   function renderSettings() {
+    const replay = document.getElementById('replayScene');
+    replay.hidden = !S.seenScenes.length;
+    replay.options.length = 0;
+    replay.add(new Option('▶ Повторить встречу…', ''));
+    for (const id of S.seenScenes) replay.add(new Option(ENCOUNTERS[id].name, id));
+    const label = isLowPower() ? 'Лёгкая · 30 кадр/с' : 'Обычная';
+    document.getElementById('settingsGraphicsBtn').textContent =
+      'Графика · ' + (S.graphicsMode === 'auto' ? 'Авто (' + label + ')' : label);
     const soundBtn = document.getElementById('settingsSoundBtn');
     soundBtn.textContent = S.soundOn ? '🔊 ЗВУК И МУЗЫКА: ВКЛЮЧЕНЫ' : '🔇 ЗВУК И МУЗЫКА: ВЫКЛЮЧЕНЫ';
     soundBtn.className = 'item-btn ' + (S.soundOn ? 'active' : 'disabled');
@@ -5174,7 +5462,9 @@ html, body {
       <div style="font-weight:900;font-size:14px;color:#fde047">📖 ЖУРНАЛ ПРОГРЕССА 5.2</div>
       <div>🦸 Активный герой: <b>${activeHero.badge} ${activeHero.name}</b> (открыто ${unlockedHeroesCount}/4)</div>
       <div>🛡️ Доспех: <b>${curArmor.name}</b> ${curArmorStats.lvl > 0 ? `(Закалка Ур. ${curArmorStats.lvl}/5, блок -${Math.round(curArmorStats.dmgResist * 100)}%)` : ''} • Скины носков: <b>${S.ownedSocks.length}/${SOCKS.length}</b></div>
-      <div>⚔️ Основные боссы побеждены: <b>${S.defeatedBosses.length}/7</b> • Уровень шлейфа: <b>${S.shleifLevel}</b></div>
+      <div>⚔️ Основные боссы побеждены: <b>${mainBossCount()}/7</b> • Уровень шлейфа: <b>${S.shleifLevel}</b></div>
+      <div>🌗 Боссы ада и рая: <b>${['inferno', 'paradise'].filter(id => S.defeatedBosses.includes(id)).length}/2</b></div>
+      <div>🃏 Боссы трёх деревень: <b>${villages.maps.filter(m => S.defeatedBosses.includes(m.id)).length}/3</b></div>
       <div>🦸 ЛАРП-Арена (Данил «Неуязвимый»): <b>${S.danilWins > 0 ? '✅ ПОБЕЖДЁН (' + S.danilWins + 'x)' : '⚡ Доступен в «🗺️ Карта»!'}</b></div>
       <div>🚪 Комната 320 (Таймасов → Мурзик → Алсын): <b>${S.room320Cleared ? '✅ ПРОЙДЕНА (' + S.tamasekWins + 'x)' : (allMainBossesDone() ? '🔓 ДВЕРЬ ОТКРЫТА на 3-м этаже!' : '🔒 Нужно победить всех 7 боссов')}</b></div>
       ${S.room320Cleared ? '<div style="color:#86efac">✨ Продолжение после 320-й: тебе открыт герой №3 Таймасов и №4 Сабир, Носок Повелителя 320-й, закалка брони и бесконечный хардкор-фарм!</div>' : ''}
@@ -5206,6 +5496,14 @@ html, body {
     S.soundOn = !S.soundOn;
     AudioEngine.setEnabled(S.soundOn);
     if (!S.soundOn) AudioEngine.stopCreditsMelody();
+    saveGame();
+    renderSettings();
+  });
+  document.getElementById('settingsGraphicsBtn').addEventListener('click', () => {
+    S.graphicsMode = { auto: 'lite', lite: 'full', full: 'auto' }[S.graphicsMode];
+    autoLite = limitedDevice;
+    slowSeconds = 0;
+    resizeCanvas();
     saveGame();
     renderSettings();
   });
@@ -5257,7 +5555,7 @@ html, body {
         const q = S.arslanQuest;
         const tip = !S.foundSocks.includes('pitch') ? 'В левом нижнем углу моей комнаты кто-то спрятал гетру. Говорят, вторую отдаёт Таймасов за три гола!' : S.room320Cleared
           ? 'Кстати, поздравляю с победой в 320-й! Не забудь забрать новых героев в «🦸 Герои»!'
-          : 'Совет по 320-й: набей сет Мухаметовича на МК, и Тамасек падёт за пару заходов!';
+          : 'В 320-й пригодится шлейф Мухаметовича с МК. Уходи из красных кругов и бей, когда Таймасов выдохнется!';
         openDialog('k_arslan', 'К. АРСЛАН • КОМНАТА 319',
           `«Твой текущий квест: "${q.label}" — прогресс ${q.prog}/${q.goal}. ${tip}»`
         );
@@ -5309,14 +5607,14 @@ html, body {
     } else if (currentInteract.type === 'door320') {
       if (!allMainBossesDone()) {
         openDialog('nurik', 'ДВЕРЬ В КОМНАТУ 320',
-          `Дверь заперта изнутри! Сначала отшлифуй всех основных боссов (${S.defeatedBosses.length}/7 побеждено), чтобы взломать замок.`
+          `Дверь заперта изнутри! Сначала отшлифуй всех основных боссов (${mainBossCount()}/7 побеждено), чтобы взломать замок.`
         );
       } else {
         openDialog('tamasek', 'БОСС-РАШ КОМНАТЫ 320 (3 СТАДИИ)',
           S.room320Cleared
-            ? 'Комната 320 уже пройдена, но троица Таймасов → Мурзик → Алсын готова к реваншу за секретных пэтов и закалку брони! Войти?'
-            : 'Из-за двери 320 слышны крики Тамасека, рычание Мурзика и гул энергощита Алсына! Начать 3-стадийный босс-раш?',
-          () => buildWorld('room320')
+            ? 'Реванш за секретных пэтов и закалку брони! Пять пропущенных ударов Таймасова — и ты за дверью. Войти?'
+            : 'Таймасов, Мурзик и Алсын ждут за дверью. Уходи из красных кругов и бей, пока Таймасов переводит дух. Пропустишь пять ударов — вылетишь из комнаты. Начать бой?',
+          () => playScene('tamasek', () => buildWorld('room320'))
         );
       }
     }
@@ -5328,7 +5626,7 @@ html, body {
     if (!m || world.boss) return;
     const bx = (world.mapId === 'dorm3') ? 1480 : 1260;
     spawnBoss(m.bossId, m.bossName, bx, 560, m.bossHp, m.bossReward);
-    showToast('⚔️ ' + m.bossName + ' снова на арене!');
+    showToast('⚔️ ' + world.boss.name + ' снова на арене!');
     updateHud();
   });
 
@@ -6389,7 +6687,7 @@ html, body {
     const index = S.pendingWheelSector;
     if (!Number.isInteger(index) || !WHEEL_SECTORS[index]) return;
     wheel.animate = null;
-    wheel.angle = landedAngle ?? wheelSectorAngle(index);
+    wheel.angle = landedAngle == null ? wheelSectorAngle(index) : landedAngle;
     S.pendingWheelSector = null;
     applyWheelSector(WHEEL_SECTORS[index]);
   }
@@ -6613,7 +6911,7 @@ html, body {
     if (isVictory) {
       badge.style.display = 'inline-block';
       badge.textContent = customBadge || '🏆 ЛЕГЕНДАРНАЯ ПОБЕДА! МИР ОТШЛИФОВАН! 🏆';
-      title.textContent = '🏆 ФИНАЛЬНЫЕ ТИТРЫ';
+      title.textContent = world.mapId === 'smakaevo' ? '🏆 ФИНАЛЬНЫЕ ТИТРЫ' : '🏆 ТИТРЫ ПОСЛЕ ПОБЕДЫ';
     } else {
       badge.style.display = 'none';
       title.textContent = '🎬 ТИТРЫ СОЗДАТЕЛЕЙ';
@@ -6722,7 +7020,7 @@ html, body {
   }
 
   function updateHud() {
-    setHudClass('orderReady', HUD.journalBtn, 'ready', Boolean(orders[S.ordersDone]?.done()));
+    setHudClass('orderReady', HUD.journalBtn, 'ready', Boolean(orders[S.ordersDone] && orders[S.ordersDone].done()));
     const coinsStr = fmtNum(S.coins);
     setHudText('coins', HUD.coinVal, coinsStr);
 
@@ -6754,7 +7052,8 @@ html, body {
 
     const mapMeta = MAPS.find(m => m.id === world.mapId);
     const locName =
-      world.mapId === 'room320' ? `🚪 Комната 320 • Стадия ${world.room320Stage || 1}/3`
+      world.boss && world.boss.id === 'tamasek' ? `⚽ Шансы ${world.boss.chances}/${TAIMASOV_CHANCES}`
+      : world.mapId === 'room320' ? `🚪 Комната 320 • Стадия ${world.room320Stage || 1}/3`
         : (world.mapId === 'danil_arena' ? '🦸 ЛАРП-Арена • Босс Данил'
           : (world.mapId === 'school_hall' ? '🎭 Школа — Актовый зал' : (mapMeta ? mapMeta.name : '')));
     setHudText('loc', HUD.locNameHud, locName);
@@ -6804,7 +7103,10 @@ html, body {
         if (staged) {
           const ph = world.boss.phase || 1;
           setHudDisplay('bossPhDisp', HUD.bossPhaseTag, 'inline-block');
-          setHudText('bossPhTxt', HUD.bossPhaseTag, ph === 3 ? '🔥 ЯРОСТЬ 3/3' : (ph === 2 ? '⚡ СТАДИЯ 2/3' : 'СТАДИЯ 1/3'));
+          const phaseText = ph === 3 ? '🔥 ЯРОСТЬ 3/3' : (ph === 2 ? '⚡ СТАДИЯ 2/3' : 'СТАДИЯ 1/3');
+          const action = world.boss.move === 'volley' ? 'УХОДИ!' :
+            (world.boss.move === 'recover' && world.boss.damageLeft > 0 ? 'БЕЙ!' : 'БЛОК');
+          setHudText('bossPhTxt', HUD.bossPhaseTag, world.boss.id === 'tamasek' ? ph + '/3 • ' + action : phaseText);
           const phCls = `boss-phase-tag p${ph}`;
           if (hudCache.bossPhCls !== phCls) {
             hudCache.bossPhCls = phCls;
@@ -6843,6 +7145,12 @@ html, body {
   let gamePaused = false;
 
   function step(dt) {
+    // Introduce the dorm boss on approach so the game starts after the prologue.
+    if (world.mapId === 'dorm3' && world.boss && !S.seenScenes.includes('dezhurny') &&
+        dist(player.x, player.y, world.boss.x, world.boss.y) < 330) {
+      playScene('dezhurny');
+      return;
+    }
     // Yarik Event Active Timer (NO 10-minute auto-timer; rare % chance only!)
     if (S.yarikActiveLeft > 0) {
       S.yarikActiveLeft -= dt;
@@ -6942,7 +7250,7 @@ html, body {
     // Spawn trail particles (merges equipped Trail + custom Sock Skin trail effects!)
     trailSpawnCd -= dt;
     if ((Math.hypot(player.vx, player.vy) > 40 || player.polishing || player.heliActive > 0) && trailSpawnCd <= 0) {
-      trailSpawnCd = 0.045;
+      trailSpawnCd = isLowPower() ? 0.09 : 0.045;
       const tr = getTrail();
       const glyphs = ['光', '福', '龍', '滑', '金'];
       const useSockFx = (tr.id === 'none' && (activeSock.trailFx || activeSock.trailTint)) ||
@@ -7139,7 +7447,10 @@ html, body {
       // Danil LARP Invincible Quiz timer tick
       if (b.id === 'danil') tickDanilQuiz(dt);
 
-      if (b.stun > 0) {
+      if (b.id === 'tamasek') {
+        tickTaimasov(b, dt);
+        if (world.boss !== b) return;
+      } else if (b.stun > 0) {
         b.stun -= dt;
       } else {
         const dP = dist(b.x, b.y, player.x, player.y);
@@ -7167,7 +7478,7 @@ html, body {
           b.y += b.dashVy * dt;
           resolveWallCollisions(b, b.r);
           if (Math.random() < 0.55) {
-            if (world.particles.length >= MAX_PARTICLES) world.particles.shift();
+            if (world.particles.length >= particleLimit()) world.particles.shift();
             world.particles.push({
               x: b.x + (Math.random() - 0.5) * 16, y: b.y + (Math.random() - 0.5) * 16,
               vx: -b.dashVx * 0.15, vy: -b.dashVy * 0.15,
@@ -7215,7 +7526,7 @@ html, body {
             const baseChase = b.id === 'murzik' ? 192
               : (b.id === 'alsyn' ? 172
                 : (b.id === 'danil' ? 155
-                  : (b.id === 'tamasek' ? 168 : (b.id === 'sabir' ? 164 : 136))));
+                  : (b.id === 'sabir' ? 164 : 136)));
             const chaseSpd = baseChase * phaseSpd;
             b.facing = angToP;
             const keepDist = b.id === 'danil' ? 155 : 52;
@@ -7235,21 +7546,18 @@ html, body {
             if (b.attackCd <= 0) {
               b.telegraph = 0;
               const cdScale = b.phase === 3 ? 0.8 : (b.phase === 2 ? 0.9 : 1.0);
-              b.attackCd = (b.id === 'murzik' ? 1.4 : (b.id === 'alsyn' ? 1.55 : (b.id === 'tamasek' ? 1.65 : (b.id === 'sabir' ? 1.80 : 1.95)))) * cdScale;
-              const hitRad = b.id === 'alsyn' ? 102 : (b.id === 'tamasek' ? 92 : (b.id === 'murzik' ? 88 : (b.id === 'sabir' ? 78 : 74)));
+              b.attackCd = (b.id === 'murzik' ? 1.4 : (b.id === 'alsyn' ? 1.55 : (b.id === 'sabir' ? 1.80 : 1.95))) * cdScale;
+              const hitRad = b.id === 'alsyn' ? 102 : (b.id === 'murzik' ? 88 : (b.id === 'sabir' ? 78 : 74));
               world.rings.push({ x: b.x, y: b.y, r: 14, maxR: hitRad, color: b.id === 'alsyn' ? '#22d3ee' : '#ef4444', life: 0.35, maxLife: 0.35 });
               if (dP <= hitRad) {
-                const dmg = b.id === 'alsyn' ? 105 : (b.id === 'murzik' ? 92 : (b.id === 'tamasek' ? 88 : (b.id === 'sabir' ? 74 : (b.id === 'danil' ? 68 : 38))));
-                const wantsStun = (b.id === 'tamasek' || b.id === 'sabir' || b.id === 'alsyn' || b.id === 'murzik');
+                const dmg = b.id === 'alsyn' ? 105 : (b.id === 'murzik' ? 92 : (b.id === 'sabir' ? 74 : (b.id === 'danil' ? 68 : 38)));
+                const wantsStun = b.id === 'sabir' || b.id === 'alsyn' || b.id === 'murzik';
                 const canStun = wantsStun && b.stunCd <= 0;
                 if (canStun) b.stunCd = 7.0;
                 if (b.id === 'murzik') AudioEngine.claw();
-                hurtPlayer(dmg, canStun, b.id === 'tamasek' ? 1.85 : 1.25);
+                hurtPlayer(dmg, canStun, 1.25);
               }
-              if (b.id === 'tamasek') {
-                b.speech = Math.random() < 0.55 ? 'НЕЕЕЕЕЕЕТ!' : 'СДАЮСЬ!';
-                b.speechTimer = 1.9;
-              } else if (b.id === 'murzik' && Math.random() < 0.45) {
+              if (b.id === 'murzik' && Math.random() < 0.45) {
                 b.speech = '🐾 ЦАРАП! МЯУ!';
                 b.speechTimer = 1.3;
               }
@@ -7350,6 +7658,12 @@ html, body {
           }
         }
       }
+    }
+
+    if (b && b.hp > 0 && (b.id === 'smith' || b.id === 'seraph')) {
+      heavens.tick(b, player, dt, hurtPlayer, AudioEngine);
+    } else if (b && b.hp > 0 && villages.isVillage(world.mapId)) {
+      villages.tick(world, player, dt, hurtPlayer, AudioEngine);
     }
 
     // Boss Energy Wave Projectiles update & player dodge/hit
@@ -7453,7 +7767,7 @@ html, body {
         type: 'door320',
         label: allMainBossesDone()
           ? (S.room320Cleared ? '🚪 Комната 320 (Босс-Раш 3 стадии)' : '🚪 Войти в Тайную комнату 320!')
-          : `🔒 Комната 320 (${S.defeatedBosses.length}/7 боссов)`
+          : `🔒 Комната 320 (${mainBossCount()}/7 боссов)`
       };
     }
     setHudClass('interactVis', HUD.ctxInteractBtn, 'visible', Boolean(currentInteract));
@@ -7497,7 +7811,23 @@ html, body {
     ctx.clip();
 
     const pat = sock.pattern || 'basic';
-    if (pat === 'sevens') {
+    if (pat === 'magma') {
+      ctx.strokeStyle = sock.stripe;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      for (let x = rx; x < rx + rw + rh; x += 8) {
+        ctx.moveTo(x, ry); ctx.lineTo(x - rh * .6, ry + rh);
+      }
+      ctx.stroke();
+    } else if (pat === 'halo') {
+      ctx.strokeStyle = sock.stripe;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= 8; i++) {
+        ctx.lineTo(rx + rw * i / 8, ry + rh * (.5 + .32 * Math.sin(i * Math.PI / 2)));
+      }
+      ctx.stroke();
+    } else if (pat === 'sevens') {
       ctx.fillStyle = sock.stripe;
       ctx.font = '900 ' + Math.round(rh * .9) + 'px Arial';
       ctx.textAlign = 'center';
@@ -7627,7 +7957,7 @@ html, body {
       ctx.arc(0, 0, auraR, 0, Math.PI * 2);
       ctx.stroke();
       // Orbiting temper sparks for Lv 2-5
-      if (!opts.armorBroken && armLvl >= 2) {
+      if (!isLowPower() && !opts.armorBroken && armLvl >= 2) {
         const t = nowMs * 0.0035;
         ctx.fillStyle = arm.accent || '#fde047';
         ctx.globalAlpha = 0.85;
@@ -7853,6 +8183,10 @@ html, body {
       ctx.strokeStyle = '#facc15';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.roundRect(ex - 10, ey - 4, 20, 7.5, 3); ctx.fill(); ctx.stroke();
+    } else if (opts.hat === 'smith' || opts.hat === 'seraph') {
+      heavens.drawHeadgear(ctx, opts.hat, r, bob);
+    } else if (opts.hat === 'brewer' || opts.hat === 'miller' || opts.hat === 'double') {
+      villages.drawCostume(ctx, opts.hat, r, bob);
     } else if (opts.hat === 'crown') {
       ctx.fillStyle = '#fde047';
       ctx.beginPath();
@@ -7944,8 +8278,43 @@ html, body {
     ctx.restore();
   }
 
+  function drawTaimasovVolley(b) {
+    const progress = 1 - b.attackCd / b.windup;
+    ctx.save();
+    for (const target of b.targets) {
+      ctx.fillStyle = 'rgba(248,44,55,.32)';
+      ctx.strokeStyle = '#ff655b';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(target.x, target.y, b.range, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = '#ffe575';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(target.x, target.y, b.range * progress, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.save();
+      ctx.translate(b.x + (target.x - b.x) * progress,
+        b.y + (target.y - b.y) * progress - Math.sin(Math.PI * progress) * 92);
+      ctx.rotate(progress * Math.PI * 3);
+      ctx.fillStyle = '#fff';
+      ctx.strokeStyle = '#140d20';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#140d20';
+      for (let i = 0; i < 5; i++) {
+        ctx.rotate(Math.PI * .4);
+        ctx.fillRect(-2, -11, 4, 3);
+        ctx.fillRect(0, -9, 1, 6);
+      }
+      ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   function render(nowMs = performance.now()) {
-    ensureCanvasSize();
     ctx.fillStyle = '#141024';
     ctx.fillRect(0, 0, W, H);
 
@@ -8019,7 +8388,7 @@ html, body {
         if (z.x + z.w < viewL || z.x > viewR || z.y + z.h < viewT || z.y > viewB) continue;
         ctx.fillStyle = z.floor;
         ctx.fillRect(z.x, z.y, z.w, z.h);
-        if (z.water) {
+        if (z.water && !isLowPower()) {
           const t = nowMs * 0.002;
           const wyStart = Math.max(z.y + 35, Math.floor((viewT - z.y) / 46) * 46 + z.y + 35);
           const wyEnd = Math.min(z.y + z.h - 20, viewB);
@@ -8076,6 +8445,12 @@ html, body {
       ctx.strokeStyle = '#000';
       ctx.lineWidth = 2;
       ctx.strokeRect(w.x, w.y, w.w, w.h);
+    }
+
+    if (world.mapId === 'inferno' || world.mapId === 'paradise') {
+      heavens.draw(ctx, world, viewL, viewT, viewR, viewB);
+    } else if (villages.isVillage(world.mapId)) {
+      villages.draw(ctx, world, viewL, viewT, viewR, viewB, nowMs, isLowPower());
     }
 
     // Secret Door 320 (culled, lightweight halo instead of shadowBlur)
@@ -8344,8 +8719,9 @@ html, body {
         ctx.fill();
         ctx.restore();
       }
+      if (b.move === 'volley') drawTaimasovVolley(b);
       if (b.telegraph > 0) {
-        const hitRad = b.id === 'alsyn' ? 102 : (b.id === 'tamasek' ? 92 : (b.id === 'murzik' ? 88 : (b.id === 'sabir' ? 78 : 74)));
+        const hitRad = b.id === 'alsyn' ? 102 : (b.id === 'murzik' ? 88 : (b.id === 'sabir' ? 78 : 74));
         ctx.save();
         ctx.fillStyle = `rgba(239,68,68,${0.14 + b.telegraph * 0.28})`;
         ctx.strokeStyle = '#ef4444';
@@ -8386,6 +8762,10 @@ html, body {
       ctx.save();
       for (const wv of world.bossWaves) {
         if (wv.x + wv.r + 12 < viewL || wv.x - wv.r - 12 > viewR || wv.y + wv.r + 12 < viewT || wv.y - wv.r - 12 > viewB) continue;
+        if (wv.card) {
+          villages.card(ctx, wv.x, wv.y, Math.atan2(wv.vy, wv.vx) + wv.life * 5);
+          continue;
+        }
         ctx.globalAlpha = 0.28;
         ctx.fillStyle = wv.color;
         ctx.beginPath(); ctx.arc(wv.x, wv.y, wv.r + 6, 0, Math.PI * 2); ctx.fill();
@@ -8418,7 +8798,7 @@ html, body {
       if (n.respawnTimer > 0) continue;
       if (n.x + 60 < viewL || n.x - 60 > viewR || n.y + 60 < viewT || n.y - 60 > viewB) continue;
       drawCharacter(n.x, n.y, n.r, n.color, n.behavior === 'fishmage' ? '#bae6fd' : '#f5c6a5', n.facing, nowMs * 0.008, {
-        hat: n.behavior === 'fishmage' ? 'fishmage' : (n.behavior === 'gladiator' ? 'gladiator' : null),
+        hat: n.headgear || (n.behavior === 'fishmage' ? 'fishmage' : (n.behavior === 'gladiator' ? 'gladiator' : null)),
         shine: n.shine,
         stun: n.stun,
         chilled: n.chilled,
@@ -8436,19 +8816,22 @@ html, body {
     // 9. Boss (culled)
     if (b && b.hp > 0 && b.x + 120 >= viewL && b.x - 120 <= viewR && b.y + 120 >= viewT && b.y - 120 <= viewB) {
       const bCol = b.shineFlash > 0 ? '#fef08a'
+        : b.id === 'smith' ? '#581d25' : b.id === 'seraph' ? '#fffbeb'
+        : b.id === 'brewer' ? '#7c3aed' : b.id === 'miller' ? '#d97706' : b.id === 'double' ? '#f59e0b'
         : (b.id === 'tamasek' ? '#7e22ce'
           : (b.id === 'murzik' ? '#ea580c'
             : (b.id === 'alsyn' ? '#0e7490'
               : (b.id === 'danil' ? '#2563eb'
                 : (b.id === 'sabir' ? '#f59e0b' : '#dc2626')))));
       const bAura = b.phase === 3 ? '#d946ef' : (b.phase === 2 ? '#f97316' : (b.id === 'danil' ? '#facc15' : '#ef4444'));
-      const bHat = b.id === 'murzik' ? 'cat' : (b.id === 'danil' ? 'invincible_boss' : 'crown');
+      const bHat = b.id === 'smith' || b.id === 'seraph' || villages.isVillage(world.mapId) ? b.id
+        : b.id === 'murzik' ? 'cat' : (b.id === 'danil' ? 'invincible_boss' : 'crown');
       drawCharacter(b.x, b.y, b.r, bCol, b.id === 'murzik' ? '#fed7aa' : '#fde68a', b.facing, nowMs * 0.009, {
         hat: bHat,
         auraColor: bAura,
         phase: b.phase,
         phaseFlash: b.phaseFlash,
-        shieldActive: b.shieldTimer > 0,
+        shieldActive: b.shieldTimer > 0 || (b.id === 'tamasek' && (b.move !== 'recover' || b.damageLeft <= 0)),
         chilled: b.chilled,
         stun: b.stun,
         label: b.name,
@@ -8520,7 +8903,7 @@ html, body {
     }
 
     // 14. Ambient steam (Banya, culled)
-    if (world.ambient.length > 0) {
+    if (world.ambient.length > 0 && !isLowPower()) {
       ctx.fillStyle = 'rgba(255,255,255,0.09)';
       for (const amb of world.ambient) {
         const p = nowMs * 0.001 + amb.phase;
@@ -8562,18 +8945,38 @@ html, body {
     ctx.restore();
   }
 
+  // Throttle drawing independently of controls, collisions and combat clocks.
+  // Advance the deadline by a fixed interval so 60/90/120 Hz screens all pace evenly.
+  const liteInterval = 1000 / 30;
+  let nextDraw = 0;
+  let storyElapsed = 0;
+  function drawDue(now) {
+    if (!isLowPower()) return true;
+    if (now + 1 < nextDraw) return false;
+    nextDraw = (now - nextDraw >= liteInterval ? now : nextDraw) + liteInterval;
+    return true;
+  }
+
   function loop(now) {
     const dt = Math.max(0, Math.min(0.05, (now - lastT) / 1000));
     lastT = now;
-    if (!gamePaused) {
-      if (story.playing) story.tick(dt);
-      const funOpen = HUD.funModal.classList.contains('open');
-      if (!story.playing && !isModalOpen()) {
+    if (!gamePaused && !document.hidden) {
+      if (story.playing) {
+        trackFrameTime(dt);
+        storyElapsed += dt;
+        if (drawDue(now)) {
+          story.tick(storyElapsed);
+          storyElapsed = 0;
+        }
+      } else if (!isModalOpen()) {
+        trackFrameTime(dt);
         step(dt);
-        render(now);
-        forceRenderOnce = false;
+        if (drawDue(now) || forceRenderOnce) {
+          render(now);
+          forceRenderOnce = false;
+        }
       } else {
-        if (funOpen) tickFun(dt);
+        if (HUD.funModal.classList.contains('open')) tickFun(dt);
         if (forceRenderOnce) {
           render(now);
           forceRenderOnce = false;
@@ -8596,7 +8999,7 @@ html, body {
   };
   window.__onAppResume = () => {
     gamePaused = false;
-    forceRenderOnce = true;
+    resizeCanvas();
     lastT = performance.now();
     AudioEngine.resume();
     story.setAppPaused(false);
@@ -8621,17 +9024,27 @@ html, body {
   // 15. INITIALIZATION
   // =========================================================================
   loadSave();
-  const story = createPrologue(AudioEngine, () => {
-    const firstTime = !S.introSeen;
-    S.introSeen = true;
-    saveGame();
-    forceRenderOnce = true;
-    if (firstTime) showToast('📖 Открой журнал или подойди к Нурику за первым заказом!');
-    else openSettingsModal();
-  });
-  document.getElementById('replayStoryBtn').addEventListener('click', () => {
+  resizeCanvas();
+  const story = createStoryPlayer(AudioEngine, isLowPower);
+  function playScene(id, next) {
+    if (story.playing) return;
     closeAllModals();
-    story.start();
+    storyElapsed = 0;
+    story.start(id, () => {
+      if (id && !S.seenScenes.includes(id)) S.seenScenes.push(id);
+      if (!id) S.introSeen = true;
+      saveGame();
+      lastT = performance.now();
+      forceRenderOnce = true;
+      if (next) next();
+    });
+  }
+  document.getElementById('replayStoryBtn').addEventListener('click', () => {
+    playScene(null, openSettingsModal);
+  });
+  document.getElementById('replayScene').addEventListener('change', event => {
+    const id = event.target.value;
+    if (S.seenScenes.includes(id)) playScene(id, openSettingsModal);
   });
 
   if (S.yarikActiveLeft > 0) document.getElementById('yarikBorder').classList.add('active');
@@ -8640,7 +9053,7 @@ html, body {
   updateHud();
   render(performance.now());
 
-  if (!S.introSeen) story.start();
+  if (!S.introSeen) playScene(null, () => showToast('📖 Открой журнал или подойди к Нурику за первым заказом!'));
 
   requestAnimationFrame(loop);
 })();

@@ -1,5 +1,5 @@
 // The local Russian dialogue track is the clock for both the animation and captions.
-function createPrologue(audio, onFinish) {
+function createStoryPlayer(audio, isLowPower) {
   const panel = document.getElementById('introModal');
   const canvas = document.getElementById('storyCanvas');
   const ctx = canvas.getContext('2d', { alpha: false });
@@ -9,8 +9,7 @@ function createPrologue(audio, onFinish) {
   const pause = document.getElementById('storyPause');
   const ink = '#17132b';
   const voice = document.getElementById('storyVoice');
-  const duration = 21.9;
-  const script = [
+  const introScript = [
     [0, '', ''],
     [0.6, 'Сабир', 'Помнишь уговор? Проигравший шлифует весь этаж.'],
     [3.7, 'Нурик', 'Синяя семёрка. УНО! Ну что, крыть нечем?'],
@@ -21,12 +20,13 @@ function createPrologue(audio, onFinish) {
     [17.2, '', ''],
     [18.5, 'Сабир', 'Я же сказал этаж… Ты весь мир отшлифовал!']
   ];
-  const effects = [
+  const introEffects = [
     [4.75, 'cardFlip'], [5.26, 'mark'], [7.6, 'cardFlip'], [8.14, 'hit'],
     [9.95, 'quizBad'], [13.15, 'dash'], [14.1, 'buy'], [15.9, 'helicopter'],
     [16.8, 'phaseShift'], [17.65, 'legendary'], [18.25, 'levelUp']
   ];
   const melody = [165, 247, 330, 392, 370, 247, 294, 247, 147, 220, 294, 370, 330, 247, 220, 196];
+  let sceneId, duration, script, effects, onFinish;
   let playing = false;
   let paused = false;
   let appPaused = false;
@@ -205,16 +205,21 @@ function createPrologue(audio, onFinish) {
   }
 
   // Both players face inward. A shoulder and a bent sleeve follow the card hand.
-  function actor(sabir, handX, handY, throwAmount) {
-    const speaking = script[caption][1] === (sabir ? 'Сабир' : 'Нурик');
+  function actor(sabir, handX, handY, throwAmount, disguised = false) {
+    const right = sabir || disguised;
+    const speaking = sceneId === 'double'
+      ? script[caption][3] === (disguised ? 'double' : sabir ? 'sabir' : 'nurik') && time < script[caption][4]
+      : script[caption][1] === (sabir ? 'Сабир' : 'Нурик');
     const shirt = sabir ? '#ffb333' : '#19b9e8';
     const shade = sabir ? '#ce5828' : '#2056ac';
     const skin = '#ffbd83';
-    const shock = sabir ? ease(16.1, 17) : ease(8, 8.55) - ease(12.4, 13);
+    const shock = sceneId === 'double'
+      ? (right ? 0 : ease(3.9, 4.25) - ease(6.6, 7) + ease(15.91, 16.3) - ease(17.1, 17.6))
+      : (sabir ? ease(16.1, 17) : ease(8, 8.55) - ease(12.4, 13));
     const bob = Math.sin(time * 3 + (sabir ? 0 : 1)) * 3;
     ctx.save();
-    ctx.translate(sabir ? 168 : -168, -56);
-    if (sabir) ctx.scale(-1, 1);
+    ctx.translate(right ? 168 : -168, -56);
+    if (right) ctx.scale(-1, 1);
     // Hood, collar, folds and drawstrings.
     path('M-108 162 Q-116 76-61 58 Q-94 24-64 19 Q0 3 65 34 Q84 48 59 65 Q100 73 107 164Z', shade, 6);
     path('M-73 159 Q-66 74-43 60 L42 47 Q94 63 94 163Z', shirt, 4);
@@ -224,6 +229,10 @@ function createPrologue(audio, onFinish) {
     ctx.save();
     ctx.translate(9 + throwAmount * 15 - shock * 14, bob - shock * 13);
     ctx.rotate(.04 + .14 * throwAmount - .14 * shock + (speaking ? Math.sin(time * 10) * .026 : 0));
+    if (disguised) {
+      path('M-80 61Q-136-25-72-103Q5-169 92-79L75 24L55 52Z', shade, 6);
+      path('M-82 32Q-120-99 4-118Q88-115 91-50L60-63L-64 44Z', shirt, 4);
+    }
     // Hair, three-quarter face, ear and chin.
     path('M-68 5 Q-100-61-49-91 Q-14-115 34-88 L77-93 L68-73 Q100-67 70-32 L49 25Z', sabir ? '#201c30' : '#242b4c', 6);
     path('M-55-39 Q-14-81 54-57 Q74-34 70 4 Q87 15 71 22 Q69 67 21 70 Q-37 70-56 26 Q-84 30-85 0 Q-83-19-60-10Z', skin, 5);
@@ -235,7 +244,8 @@ function createPrologue(audio, onFinish) {
     if (sabir) {
       box(-44, -30, 121, 10, ink, 3);
       path('M-31-30 L24-28 L19 5 Q-6 15-24 2Z M35-28 L78-31 L73 0 Q60 11 42 5Z', '#121428', 5);
-      const flash = ease(6.7, 7.35) - ease(7.36, 7.88);
+      const flash = sceneId === 'double' ? ease(15.2, 15.55) - ease(15.86, 16.1) :
+        ease(6.7, 7.35) - ease(7.36, 7.88);
       path('M-26-26 L9-24 L-17-2 L-22-3Z M43-24 L69-26 L48 1Z', flash > .52 ? '#ffdf90' : '#384163');
       path('M-20-19 L-6-19 M48-19 L59-19', null, 3, '#fff3b7');
     } else {
@@ -353,9 +363,172 @@ function createPrologue(audio, onFinish) {
     }
   }
 
+  // Match cut from the fairground to the card table where the wager began.
+  function fairground(w, h, pan, lite) {
+    box(0, 0, w, h, gradient(0, h * .64, '#171639', '#92446b'));
+    const unit = Math.min(w / 430, h / 485);
+    ctx.save();
+    ctx.translate(w / 2 - pan * .17 * unit, h * .51);
+    ctx.scale(unit, unit);
+    glow(90, -186, 150, '#ff997c72');
+    oval(90, -186, 44, 44, '#ffe8c8');
+    const edge = Math.ceil(w / 2 / unit / 117) + 2;
+    for (let i = -edge; i <= edge; i++) {
+      const x = i * 117;
+      const roof = -53 + 18 * Math.sin(i * 42);
+      box(x, roof, 116, 159, i % 2 ? '#372446' : '#2b2140');
+      box(x + 78, roof - 51, 14, 53, '#231d3b');
+      ctx.save();
+      ctx.translate(x + 58, roof);
+      path('M-65 3L0-56L65 3Z', '#221e40', 3);
+      path('M-67 3L0-56L66 3', null, 5, '#ab6382');
+      for (let k = -1; k <= 1; k++) {
+        const a = k * 31;
+        box(a - 12, 18, 24, 35, ink, 3);
+        box(a - 9, 21, 18, 29, (k + i) % 4 ? '#fbae63' : '#693c61');
+        box(a - 1, 21, 2, 29, ink);
+        box(a - 9, 32, 18, 2, ink);
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+    box(0, h * .6, w, h * .4, gradient(h * .6, h * .4, '#633a55', '#14162d'));
+    ctx.save();
+    ctx.translate(w / 2 - pan * .44 * unit, h * .23);
+    ctx.scale(unit, unit);
+    for (let i = -1; i <= 1; i++) {
+      ctx.save();
+      ctx.translate(680 * i, 0);
+      path('M-340-50 Q0 80 340-50', null, 3);
+      for (let n = -7; n <= 7; n++) {
+        const x = 43 * n, y = 16 - x * x * .00056;
+        const col = n % 3 ? '#ffcd69' : '#66e8fa';
+        if (!lite) glow(x, y + 9, 32, col + '62');
+        box(x - 3, y, 6, 8, ink);
+        oval(x, y + 10, 5, 6, col);
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+    for (let i = 1; i <= (lite ? 12 : 32); i++) {
+      const x = (w + i * w * .618 + Math.sin(time + i) * 13 + time * 6) % w;
+      const y = h * .77 - ((i * 197 + time * (8 + i % 7)) % (h * .77));
+      oval(x, y, 1, 1.8, '#ffd79c9e');
+    }
+  }
+
+  function drawShowdown(w, h, lite) {
+    const memory = time >= 7.83 && time < 10.1;
+    const reveal = 15.26;
+    const rush = ease(13.7, 14.94);
+    const throwCard = ease(22.18, 23.52);
+    const shake = Math.sin(time * 102) * (1 - ramp(reveal, 15.6)) * (time >= reveal);
+    const wide = Math.min(w / 608, h / 490);
+    let focusX = 0, focusY = -15, zoom = .86 + .21 * ease(0, 1.28);
+    if (time >= 1.24 && time < 3.92) {
+      focusX = 141; focusY = -42; zoom = 1.56 + .23 * ease(1.24, 3.74);
+    } else if (time >= 3.92 && time < 6.68) {
+      focusX = -148; focusY = -53; zoom = 1.93 - .21 * ease(3.92, 6.68);
+    } else if (memory) {
+      focusY = 108; zoom = 1.68 + .47 * ease(7.83, 10.1);
+    } else if (time >= 10.1 && time < 13.4) {
+      focusX = -147; focusY = -42; zoom = 1.55 + .52 * ease(10.1, 12.9);
+    } else if (time >= 13.4 && time < 16.23) {
+      focusX = 142 * rush; focusY = -51 * rush;
+      zoom = 1.06 + .78 * rush + .54 * ease(15.32, 16.15);
+    } else if (time >= 16.23 && time < 17.48) {
+      focusX = -148; focusY = -62; zoom = 2.3 - .4 * ease(16.23, 16.8);
+    } else if (time >= 17.48 && time < 20.7) {
+      focusX = 146; focusY = -38; zoom = 1.88 - .35 * ease(17.48, 20.7);
+    } else if (time >= 20.7) {
+      focusX = -84 + throwCard * 84; zoom = 1.33 - throwCard * .36;
+    }
+    fairground(w, h, focusX, lite);
+    ctx.save();
+    ctx.translate(w * .5 + 6 * shake, h * .475);
+    ctx.scale(wide * zoom, wide * zoom);
+    ctx.rotate(.014 * shake - .08 * Math.sin(Math.PI * rush));
+    ctx.translate(-focusX, -focusY);
+    if (memory) {
+      // The exact table, deck and blue seven from the opening.
+      dorm();
+      table();
+      const p = ease(8.15, 8.79);
+      const arc = Math.sin(p * Math.PI);
+      card(-30, 138, .13, 1, '7', '#1670ce');
+      card(160 - p * 184, 37 + p * 90 - arc * 96, -.2 + arc, 1 + arc * .35, '7', '#d88413');
+      ctx.restore();
+      box(0, 0, w, h, '#ffad5836');
+      for (let y = 0; y < h; y += 5) box(0, y, w, 1, '#28163133');
+    } else {
+      const arm = Math.sin(rush * Math.PI);
+      const lift = ease(20.64, 21.76);
+      const x = -115 + arm * 112 + throwCard * 98;
+      const y = 57 - 81 * arm - lift * 60;
+      actor(false, x + 168, y + 56, arm + throwCard);
+      const flick = ease(6.6, 7.78);
+      const rightX = 113 - 74 * Math.sin(flick * Math.PI);
+      actor(time >= reveal, 168 - rightX, 110 - 46 * Math.sin(flick * Math.PI), .27 * shake, time < reveal);
+      table();
+      if (time < 7.83) {
+        const flight = ease(6.98, 7.87);
+        card(rightX * (1 - flight), 21 - 68 * Math.sin(flight * Math.PI),
+          -.22 + flight * 3.45, .94 + 11 * flight ** 5, '7', '#d88413');
+      }
+      if (time < 13.65) sock(x - 6, y - 25, -.36, .64);
+      if (time >= 13.65 && time < 15.37) {
+        const sx = -117 + rush * 290;
+        const sy = 32 - rush * 95 - Math.sin(Math.PI * rush) * 55;
+        for (let i = 0; i < 3; i++) {
+          path('M-100 35 Q-9 ' + (-106 + i * 15) + ' ' + sx + ' ' + (sy + 8 * i),
+            null, 12 - i * 2, ['#00ace9', '#73faff', '#fff4bd'][i]);
+        }
+        sock(sx, sy, -.52 + rush * 7.8, .83);
+      }
+      if (time > 14.97 && time < 16.37) {
+        const blast = ramp(14.97, 16.37);
+        ctx.save();
+        ctx.translate(158, -52);
+        ctx.globalAlpha = 1 - blast;
+        for (let i = 0; i < 16; i++) {
+          ctx.rotate(Math.PI / 8);
+          path('M0 0 L-21 -550 L27 -550Z', i % 2 ? '#ffcf5bb5' : '#cff7ffad');
+          if (i % 2) card(14, -498 * blast, blast * 5 + i, .6 + blast, '7', '#df4049');
+        }
+        ctx.restore();
+        // Empty hood peels off to the right as the seven explodes.
+        ctx.save();
+        ctx.translate(150 + 350 * blast, -54 - Math.sin(Math.PI * blast) * 238);
+        ctx.rotate(blast * 6);
+        path('M-94 24Q-110-100 0-98Q116-101 89 32L4 76Z', '#129edf', 6);
+        oval(0, -6, 75, 66, '#214491', 5);
+        ctx.restore();
+      }
+      if (time > 20.65) {
+        const finalX = x * (1 - throwCard), finalY = y - 22 - Math.sin(Math.PI * throwCard) * 76;
+        glow(finalX, finalY, 100 + 180 * throwCard, '#52c9ffaf');
+        card(finalX, finalY, -.24 + throwCard * 6.55, .81 + .54 * lift + 12 * throwCard ** 5, '7', '#1670ce');
+      }
+      ctx.restore();
+    }
+    if (time < 1.3) {
+      ctx.save();
+      ctx.globalAlpha = 1 - ease(.9, 1.24);
+      const size = Math.min(w / 11, h / 14, 45);
+      label('СМАКАЕВО', w / 2, h * .31, size, '#ffdfa2');
+      ctx.restore();
+    }
+    box(0, h * .65, w, h * .35, gradient(h * .65, h * .35, '#14112c00', '#100d22fa'));
+    const flash = Math.max(0, 1 - Math.abs(time - reveal) * 4.7, 1 - Math.abs(time - 7.83) * 5);
+    if (flash) box(0, 0, w, h, 'rgba(255,244,218,' + flash + ')');
+    box(0, 0, w, h, 'rgba(12,9,24,' + (1 - ease(0, .45) + ease(23.4, duration)) + ')');
+  }
+
   function draw() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    const density = Math.min(2, window.devicePixelRatio || 1);
+    const lite = isLowPower();
+    const density = Math.min(lite ? 1 : 2, window.devicePixelRatio || 1,
+      Math.sqrt((lite ? 360000 : 1800000) / (w * h)));
     const targetW = Math.round(w * density), targetH = Math.round(h * density);
     if (!targetW || !targetH) return;
     if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -364,6 +537,16 @@ function createPrologue(audio, onFinish) {
     }
     ctx.setTransform(density, 0, 0, density, 0, 0);
     ctx.lineJoin = ctx.lineCap = 'round';
+    progress.style.transform = 'scaleX(' + time / duration + ')';
+    if (sceneId === 'double') {
+      drawShowdown(w, h, lite);
+      return;
+    }
+    if (sceneId) {
+      const [, , , actor, end] = script[caption];
+      drawEncounter(ctx, w, h, sceneId, time, duration, time < end ? actor : '', lite ? .6 : 1);
+      return;
+    }
     box(0, 0, w, h, '#17142f');
     const base = Math.min(w / 624, h / 544);
     const impact = Math.sin(time * 110) * 7 * (1 - ramp(8.13, 8.44)) * (time >= 8.13);
@@ -407,7 +590,6 @@ function createPrologue(audio, onFinish) {
       ctx.restore();
     }
     box(0, 0, w, h, 'rgba(13,10,28,' + ease(duration - .63, duration) + ')');
-    progress.style.transform = 'scaleX(' + time / duration + ')';
   }
 
   function showCaption() {
@@ -464,12 +646,14 @@ function createPrologue(audio, onFinish) {
       caption++;
       showCaption();
     }
-    if (cue < effects.length && time >= effects[cue][0]) {
-      audio[effects[cue][1]]();
-      cue++;
+    while (cue < effects.length && time >= effects[cue][0]) {
+      const [at, effect] = effects[cue++];
+      if (time - at < .25) audio[effect]();
     }
     if (time >= beat * .38) {
-      audio.storyNote(melody[beat % melody.length] * (time > 16.8 ? 2 : 1));
+      const pitch = sceneId === 'smith' || sceneId === 'tamasek' ? .67 :
+        (sceneId === 'seraph' || time > 16.8 ? 2 : 1);
+      audio.storyNote(melody[beat % melody.length] * pitch);
       beat = Math.floor(time / .38) + 1;
     }
     draw();
@@ -483,14 +667,43 @@ function createPrologue(audio, onFinish) {
     syncVoice();
   }
 
-  function start() {
+  function start(id, next) {
+    if (playing) return;
+    sceneId = id;
+    onFinish = next;
+    const scene = ENCOUNTERS[id];
+    duration = scene ? (scene.duration || 10.4) : 21.9;
+    script = introScript;
+    effects = introEffects;
+    if (scene) {
+      const actors = scene.actors || [id, 'nurik', id];
+      const starts = scene.starts || [.7, 3.8, 6.7];
+      script = [[0, '', '']];
+      scene.lines.forEach((text, i) => {
+        const actor = actors[i];
+        const name = actor === 'nurik' ? 'Нурик' : actor === 'sabir' ? 'Сабир' :
+          actor === 'double' ? 'Нурислам' : scene.name;
+        script.push([starts[i], name, text, actor, scene.ends[i]]);
+      });
+      script.push([duration - .4, '', '']);
+      effects = scene.effects || [[.35, 'dash'], [8.45, scene.effect]];
+    }
+    panel.setAttribute('aria-label', scene ? 'Встреча • ' + scene.name : 'Последняя карта');
     playing = true;
-    time = cue = caption = beat = 0;
+    time = cue = caption = beat = stalled = 0;
     voiced = audio.isEnabled();
     audio.duckForDialogue(voiced);
-    if (voiced) voice.currentTime = 0;
-    togglePause(false);
+    if (voiced) {
+      const track = scene ? 'voices/' + id + '.mp3' : 'prologue-ru.mp3';
+      if (voice.getAttribute('src') !== track || voice.error) {
+        voice.src = track;
+        voice.load();
+      } else {
+        voice.currentTime = 0;
+      }
+    }
     panel.classList.add('open');
+    togglePause(false);
     draw();
   }
 
@@ -500,7 +713,9 @@ function createPrologue(audio, onFinish) {
     useGameClock();
     panel.classList.remove('open');
     canvas.width = canvas.height = 1;
-    onFinish();
+    const next = onFinish;
+    onFinish = null;
+    next();
   }
 
   pause.addEventListener('click', () => togglePause(!paused));
